@@ -1,0 +1,122 @@
+.case-study__back {
+  margin-bottom: var(--space-5);
+}
+
+.case-study__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.case-study__title {
+  margin-top: var(--space-4);
+  max-width: 22ch;
+}
+
+.case-study__summary {
+  margin-top: var(--space-4);
+  max-width: var(--measure-prose);
+  font-size: var(--text-lead);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.case-study__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+}
+
+.case-study__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.case-study__meta-value {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+}
+
+.case-study__cover {
+  margin-top: var(--space-7);
+}
+
+.case-study__stage-grid {
+  align-items: start;
+  row-gap: var(--space-5);
+}
+
+.case-study__stage-aside {
+  grid-column: 1 / -1;
+}
+
+.case-study__stage-title {
+  margin-top: var(--space-2);
+}
+
+.case-study__stage-body {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.case-study__links-list {
+  grid-column: 1 / -1;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.case-study__pager-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.case-study__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-rule);
+  background-color: var(--color-surface);
+  text-decoration: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.case-study__pager-link:hover {
+  border-color: var(--color-accent);
+}
+
+.case-study__pager-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-h3);
+  color: var(--color-ink);
+}
+
+@media (min-width: 768px) {
+  .case-study__pager-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .case-study__pager-slot--next .case-study__pager-link {
+    text-align: right;
+  }
+}
+
+@media (min-width: 1024px) {
+  .case-study__stage-aside {
+    grid-column: 1 / 5;
+  }
+
+  .case-study__stage-body,
+  .case-study__links-list {
+    grid-column: 5 / 13;
+  }
+}
