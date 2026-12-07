@@ -1,0 +1,14 @@
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.section-label__index {
+  color: var(--color-accent);
+}
+
+.section-label__sep {
+  color: var(--color-muted);
+}
