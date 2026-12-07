@@ -13,15 +13,16 @@ Every UI component, layout, and stylesheet in this repository must follow this s
 Editorial communications portfolio for recruiters, hiring managers, agencies, and HR leads, styled like a
 print brand book and monograph.
 
-**Dials: ENERGY 2 / RHYTHM 3 / MOTION 2**
+**Dials: ENERGY 2 / RHYTHM 3 / MOTION 3**
 
 - **ENERGY 2 (Balanced):** Quiet confidence. Oversized serif headlines, tabular index markers, and crisp
   structure carry the page instead of decorative effects.
 - **RHYTHM 3 (Varied):** Sections alternate composition deliberately so no two consecutive sections share
   the same layout pattern (see §8).
-- **MOTION 2 (Editorial choreography):** A composed hero entrance, vector line drawing, scroll-triggered image
-  reveals, and animated filter reflow. Motion introduces the work and explains changes without delaying access
-  to facts or controls. Lenis is retained. Follow the Anti Slop purpose and accessibility gates in §7.
+- **MOTION 3 (Expressive editorial choreography):** Page-turn navigation, repeatable heading and image
+  entrances, bounded image parallax, floating image hover responses, and filter reflow. The owner explicitly
+  approved this stronger direction after finding MOTION 2 too subtle. Keep the paper, typography, and real
+  content as the identity. Lenis is retained. Follow the Anti Slop purpose and accessibility gates in §7.
 
 ### Identity Motif
 
@@ -200,8 +201,8 @@ Zero Google Fonts links or third-party font CDNs.
 
 ## 7. Motion & Reduced Motion
 
-Match **MOTION 2**. The owner approved stronger editorial motion and retaining Lenis after reviewing the first
-implementation. Every new effect must pass the Anti Slop purpose gate before editing and the delivery gate
+Match **MOTION 3**. The owner approved removing prior motion limits, including floating and parallax,
+provided Anti Slop remains active. Every new effect must pass the Anti Slop purpose gate before editing and the delivery gate
 before handoff. Approval of motion does not relax content truth, layout, contrast, or keyboard requirements.
 
 | Token | Value | Usage |
@@ -216,9 +217,19 @@ before handoff. Approval of motion does not relax content truth, layout, contras
   typing); first-visit ScrollTrigger image-frame openings and typographic section entrances; SVG path drawing
   that organizes real content; GSAP Flip filter reflow; existing control feedback and image-load transitions.
 - **Revisit motion (owner-approved):** when a content group returns from above the viewport, settle its image
-  and typography from a small upward offset. Never replay a closing mask, fade out facts, or animate a focused
+  and typography from a 38px upward offset over 950ms. Never replay a closing mask, fade out facts, or animate a focused
   group. Inner-page navigation uses a short heading and lead entrance, without delaying routing or focus.
   Hover and keyboard focus may interpolate underline position, thickness, and existing control colors.
+- **Page turn:** native route view transitions reveal the incoming page with an 850ms paper-sheet opening;
+  the outgoing page recedes over 500ms. The masthead stays in place. Unsupported browsers navigate normally.
+- **Image depth:** crop existing images within their sized frames at 1.14 scale; scroll moves the crop by
+  at most 36px in each direction on tablet/desktop. This brings project evidence and the owner portrait
+  forward without moving reading text. Native touch scrolling remains intact.
+- **Hover response:** project and portrait figures lift 10px and rotate 1.25 degrees while hovered, returning
+  on pointer leave. Images zoom to 1.2. Controls lift 4px and text links shift 5px to acknowledge interaction.
+  These are finite responses to input, not unattended loops. Touch and reduced motion skip these effects.
+- **Section typography:** section headings and resume role titles reveal over 950ms in both scroll directions.
+  Body prose stays opaque. Keyboard input completes heading entrances.
 - **Vector treatment:** a small SVG branching index connects four actual work disciplines to native filter
   links in the hero metadata rail. It expresses the communications focus and doubles as navigation. Do not
   trace a portrait, invent a logo, or redraw project evidence to create decoration.
@@ -234,8 +245,8 @@ before handoff. Approval of motion does not relax content truth, layout, contras
   route changes. Refresh trigger positions after fonts/layout settle.
 - **Reduced motion:** GSAP page animations and Lenis are disabled, including when the preference changes
   mid-animation. Revert all masks, strokes, transforms, and opacity to the fully readable base state immediately.
-- **Forbidden:** AOS, arbitrary IntersectionObserver reveal systems, generic decorative illustration, floating
-  elements, typewriter text, bounce/spring easing, cursor followers, decorative parallax, and pulsing dots.
+- **Forbidden:** AOS, arbitrary IntersectionObserver reveal systems, generic decorative illustration,
+  typewriter text, cursor followers, unattended decorative loops, and pulsing dots.
 - **Mandatory `base.css` override:**
 
 ```css
@@ -360,7 +371,7 @@ For copy, buzzword, and content-truth bans, see `AGENTS.md §7` and `AGENTS.md �
   gradient blobs, neon glows, or gradient text.
 - Card, button, navbar, or modal shadows (`box-shadow` is allowed only as `box-shadow: none`).
 - Dark mode toggles, `data-theme` attributes, or inverted palettes.
-- AOS, scroll-jacking, decorative parallax, typewriter hero text, or pulsing decorative dots. GSAP ScrollTrigger
+- AOS, scroll-jacking, typewriter hero text, or pulsing decorative dots. GSAP ScrollTrigger
   and Lenis are allowed only under §7.
 - FontAwesome CDN, Lucide icon walls, emoji as UI icons, or icon-in-circle feature grids.
 - Pill-shaped cards, eyebrow capsule badges above headlines, tool-logo image walls, or skill-percentage bars.
