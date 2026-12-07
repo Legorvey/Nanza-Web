@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { scrollPageTo, startSmoothScrolling } from '../../lib/scroll.js';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
+import { layoutCopy } from '../../content/interface.js';
 
 export function PageShell({ children }) {
   const mainRef = useRef(null);
@@ -12,45 +13,47 @@ export function PageShell({ children }) {
   useEffect(() => startSmoothScrolling(), []);
 
   useEffect(() => {
-    const isInitialRoute = previousPathRef.current === null;
     const routeChanged = previousPathRef.current !== pathname;
-    previousPathRef.current = pathname;
+    const shouldFocus = previousPathRef.current !== null && routeChanged;
+    if (routeChanged) scrollPageTo(0, { immediate: true });
 
-    if (routeChanged || !hash) {
-      scrollPageTo(0, { immediate: true });
-      if (routeChanged && !isInitialRoute) {
-        mainRef.current?.focus({ preventScroll: true });
+    const settleRoute = () => {
+      const heading = mainRef.current?.querySelector('h1');
+      if (!heading) return false;
+      previousPathRef.current = pathname;
+      if (shouldFocus) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
       }
-    }
+      if (hash) {
+        let anchor;
+        try {
+          anchor = decodeURIComponent(hash.slice(1));
+        } catch {
+          return true;
+        }
+        const target = document.getElementById(anchor);
+        if (target) scrollPageTo(target, { immediate: routeChanged });
+      }
+      return true;
+    };
 
-    if (hash) {
-      const scrollToAnchor = () => {
-        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-        if (!target) return false;
-        scrollPageTo(target, { immediate: routeChanged });
-        return true;
-      };
-
-      if (scrollToAnchor()) return undefined;
-
-      // A lazy route can still be loading when its hash is first available.
-      const observer = new MutationObserver(() => {
-        if (scrollToAnchor()) observer.disconnect();
-      });
-      observer.observe(mainRef.current, { childList: true, subtree: true });
-      return () => observer.disconnect();
-    }
-
-    return undefined;
+    if (settleRoute()) return undefined;
+    // Wait for the lazy page before assigning its heading focus or resolving a hash.
+    const observer = new MutationObserver(() => {
+      if (settleRoute()) observer.disconnect();
+    });
+    observer.observe(mainRef.current, { childList: true, subtree: true });
+    return () => observer.disconnect();
   }, [pathname, hash]);
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        Skip to main content
+      <a href="#main" className="skip-link">
+        {layoutCopy.skip}
       </a>
       <Header />
-      <main id="main-content" ref={mainRef} tabIndex={-1}>
+      <main id="main" ref={mainRef} tabIndex={-1}>
         {children}
       </main>
       <Footer />

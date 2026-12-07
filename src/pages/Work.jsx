@@ -1,179 +1,127 @@
-import { Link, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { Container } from '../components/layout/Container.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Figure } from '../components/ui/Figure.jsx';
-import { SectionLabel } from '../components/ui/SectionLabel.jsx';
-import { Tag } from '../components/ui/Tag.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import { siteConfig } from '../content/site.config.js';
-import { DISCIPLINES, DISCIPLINE_IDS, getDisciplineLabel } from '../lib/disciplines.js';
-import { getAllProjects, getProjectYears } from '../lib/projects.js';
+import { workCopy } from '../content/interface.js';
+import { DISCIPLINES, getDisciplineLabel } from '../lib/disciplines.js';
+import { getAllProjects } from '../lib/projects.js';
+import { hasCaseStudy, publicText } from '../lib/content.js';
 import './Work.css';
+import { useRef } from 'react';
+import { useArchiveMotion } from '../lib/useArchiveMotion.js';
+import { usePageMotion } from '../lib/usePageMotion.js';
 
 export default function Work() {
-  const [searchParams, setSearchParams] = useSearchParams();
-  const allProjects = getAllProjects();
-  const years = getProjectYears();
-
-  const rawDiscipline = searchParams.get('discipline') || 'all';
-  const activeDiscipline = DISCIPLINE_IDS.includes(rawDiscipline) ? rawDiscipline : 'all';
-
-  const rawYear = searchParams.get('year') || 'all';
-  const activeYear = years.includes(rawYear) ? rawYear : 'all';
-
-  const updateFilter = (key, value) => {
-    const next = new URLSearchParams(searchParams);
-    if (value === 'all') {
-      next.delete(key);
-    } else {
-      next.set(key, value);
-    }
-    setSearchParams(next, { replace: true });
+  const [params, setParams] = useSearchParams();
+  const projects = getAllProjects();
+  const disciplines = DISCIPLINES.filter((d) =>
+    projects.some((p) => p.disciplines.includes(d.id)),
+  );
+  const selected = params.get('discipline');
+  const active = disciplines.some((d) => d.id === selected) ? selected : 'all';
+  const listRef = useRef(null);
+  const openingRef = useRef(null);
+  usePageMotion(openingRef);
+  const captureLayout = useArchiveMotion(listRef, active);
+  const filtered =
+    active === 'all'
+      ? projects
+      : projects.filter((p) => p.disciplines.includes(active));
+  const filter = (id) => {
+    if (id === active) return;
+    captureLayout();
+    setParams(id === 'all' ? {} : { discipline: id }, { replace: true });
   };
-
-  const clearFilters = () => {
-    setSearchParams({}, { replace: true });
-  };
-
-  const filtered = allProjects.filter((project) => {
-    const matchesDiscipline =
-      activeDiscipline === 'all' || project.disciplines.includes(activeDiscipline);
-    const matchesYear = activeYear === 'all' || String(project.year) === activeYear;
-    return matchesDiscipline && matchesYear;
-  });
-
   return (
     <>
-      <title>{`Work | ${siteConfig.name}`}</title>
-      <meta
-        name="description"
-        content="Filterable index of marketing, branding, and HR communications case studies by Nazwa Az Zahra."
-      />
-
-      <section className="work-header section-sm rule-bottom">
+      <title>{`${workCopy.title} | ${siteConfig.name}`}</title>
+      <meta name="description" content={workCopy.description} />
+      <section ref={openingRef} className="work-header section-sm rule-bottom">
         <Container>
-          <SectionLabel index="01">Index</SectionLabel>
-          <h1 className="work-header__title">Selected &amp; archived work</h1>
-          <p className="work-header__lead">
-            Filter case studies by communications discipline or year.
-          </p>
-
+          <h1>{workCopy.title}</h1>
+          <p className="work-header__lead" data-page-lead>{workCopy.lead}</p>
           <div className="work-filters">
             <fieldset className="work-filters__group">
-              <legend className="sr-only">Filter by discipline</legend>
-              <button
-                type="button"
-                className={activeDiscipline === 'all' ? 'work-filter is-active' : 'work-filter'}
-                aria-pressed={activeDiscipline === 'all'}
-                onClick={() => updateFilter('discipline', 'all')}
-              >
-                All
-              </button>
-              {DISCIPLINES.map((discipline) => {
-                const isActive = activeDiscipline === discipline.id;
-                return (
-                  <button
-                    key={discipline.id}
-                    type="button"
-                    className={isActive ? 'work-filter is-active' : 'work-filter'}
-                    aria-pressed={isActive}
-                    onClick={() => updateFilter('discipline', discipline.id)}
-                  >
-                    {discipline.label}
-                  </button>
-                );
-              })}
-            </fieldset>
-
-            {years.length > 0 ? (
-              <fieldset className="work-filters__group">
-                <legend className="sr-only">Filter by year</legend>
+              <legend className="sr-only">{workCopy.filters}</legend>
+              {[{ id: 'all', label: workCopy.all }, ...disciplines].map((d) => (
                 <button
+                  key={d.id}
                   type="button"
-                  className={activeYear === 'all' ? 'work-filter is-active' : 'work-filter'}
-                  aria-pressed={activeYear === 'all'}
-                  onClick={() => updateFilter('year', 'all')}
+                  className="work-filter"
+                  aria-pressed={active === d.id}
+                  onClick={() => filter(d.id)}
                 >
-                  All years
+                  {d.label}
                 </button>
-                {years.map((year) => {
-                  const isActive = activeYear === year;
-                  return (
-                    <button
-                      key={year}
-                      type="button"
-                      className={isActive ? 'work-filter is-active' : 'work-filter'}
-                      aria-pressed={isActive}
-                      onClick={() => updateFilter('year', year)}
-                    >
-                      <span className="tabular-nums">{year}</span>
-                    </button>
-                  );
-                })}
-              </fieldset>
-            ) : null}
+              ))}
+            </fieldset>
+            <output className="work-count label tabular-nums">
+              {workCopy.count(filtered.length)}
+            </output>
           </div>
         </Container>
       </section>
-
-      <section className="section-sm">
+      <section className="section-sm" aria-label={workCopy.title}>
         <Container>
           {filtered.length === 0 ? (
             <div className="work-empty">
-              <p className="work-empty__text">
-                No case studies match the selected filters.
-              </p>
-              <Button variant="secondary" onClick={clearFilters}>
-                Clear filters
+              <p>{workCopy.empty(getDisciplineLabel(active))}</p>
+              <Button variant="secondary" onClick={() => filter('all')}>
+                {workCopy.reset}
               </Button>
             </div>
           ) : (
-            <div className="work-grid">
-              {filtered.map((project, idx) => {
-                const description = project.outcomeLine || project.summary;
-                return (
-                  <article key={project.slug} className="work-card">
-                    <Link
-                      to={`/work/${project.slug}`}
-                      className="work-card__media"
-                      aria-label={`Read case study: ${project.title}`}
-                    >
-                      <Figure
-                        src={project.cover?.src}
-                        alt={project.cover?.alt || project.title}
-                        ratio={project.cover?.ratio || '16:9'}
-                        label={project.cover?.label || project.title}
-                        dimensions={project.cover?.dimensions || '2400x1350'}
-                        priority={idx < 2}
-                      />
-                    </Link>
-
-                    <div className="work-card__meta">
-                      <div className="work-card__tags">
-                        {project.disciplines.map((discipline) => (
-                          <Tag key={discipline}>{getDisciplineLabel(discipline)}</Tag>
-                        ))}
+            <div ref={listRef} className="work-list">
+              {filtered.map((project) => (
+                <article
+                  key={project.slug}
+                  className="work-row editorial-project"
+                  data-flip-id={project.slug}
+                >
+                  <div className="work-row__media">
+                    <span className="label tabular-nums">
+                      {String(project.order).padStart(2, '0')} /{' '}
+                      {project.organization}
+                    </span>
+                    <Figure
+                      src={project.cover?.src}
+                      alt={project.cover?.alt || ''}
+                      ratio="4:3"
+                      width={project.cover?.width}
+                      height={project.cover?.height}
+                      label={project.organization}
+                      dimensions="1600x1200"
+                    />
+                  </div>
+                  <div className="work-row__body" data-project-copy>
+                    <p className="label">
+                      {project.disciplines.map(getDisciplineLabel).join(' / ')}
+                    </p>
+                    <h2>{project.title}</h2>
+                    <p className="work-row__role">{project.role}</p>
+                    <dl className="work-row__facts">
+                      <div>
+                        <dt className="label">{workCopy.objective}</dt>
+                        <dd>{project.objective}</dd>
                       </div>
-                      {project.year ? (
-                        <span className="label tabular-nums">{project.year}</span>
-                      ) : null}
-                    </div>
-
-                    <h2 className="work-card__title">
-                      <Link to={`/work/${project.slug}`} className="work-card__title-link">
-                        {project.title}
-                      </Link>
-                    </h2>
-
-                    <p className="work-card__role">{project.role}</p>
-                    <p className="work-card__summary">{description}</p>
-
-                    <div className="work-card__cta">
-                      <TextLink to={`/work/${project.slug}`}>Read case study</TextLink>
-                    </div>
-                  </article>
-                );
-              })}
+                      <div>
+                        <dt className="label">{workCopy.impact}</dt>
+                        <dd>{project.impact}</dd>
+                      </div>
+                    </dl>
+                    {publicText(project.note) && (
+                      <p className="project-note">{publicText(project.note)}</p>
+                    )}
+                    {hasCaseStudy(project) && (
+                      <TextLink to={`/work/${project.slug}`}>
+                        {workCopy.caseAction(project.title)}
+                      </TextLink>
+                    )}
+                  </div>
+                </article>
+              ))}
             </div>
           )}
         </Container>

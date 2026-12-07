@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import { Route, Routes } from 'react-router';
 import { Container } from './components/layout/Container.jsx';
 import { PageShell } from './components/layout/PageShell.jsx';
+import { layoutCopy } from './content/interface.js';
 
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Work = lazy(() => import('./pages/Work.jsx'));
@@ -12,7 +13,9 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 function RouteFallback() {
   return (
     <Container className="section-sm">
-      <p className="label">Loading</p>
+      <p className="label" aria-live="polite">
+        {layoutCopy.loading}
+      </p>
     </Container>
   );
 }

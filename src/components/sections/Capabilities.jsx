@@ -2,6 +2,7 @@ import { capabilities } from '../../content/capabilities.js';
 import { Container } from '../layout/Container.jsx';
 import { SectionLabel } from '../ui/SectionLabel.jsx';
 import './Capabilities.css';
+import { layoutCopy } from '../../content/interface.js';
 
 export function Capabilities() {
   return (
@@ -9,8 +10,10 @@ export function Capabilities() {
       <Container>
         <div className="grid-12 capabilities__grid">
           <div className="capabilities__intro">
-            <SectionLabel index="02">Capabilities</SectionLabel>
-            <h2 className="capabilities__title">What I do</h2>
+            <SectionLabel index="02">{layoutCopy.capabilities}</SectionLabel>
+            <h2 className="capabilities__title">
+              {layoutCopy.capabilitiesHeading}
+            </h2>
           </div>
 
           <div className="capabilities__rows">
@@ -21,7 +24,9 @@ export function Capabilities() {
                     {cap.index}
                   </span>
                   <h3 className="capabilities__name">{cap.title}</h3>
-                  <p className="capabilities__summary">{cap.summary}</p>
+                  {cap.summary && (
+                    <p className="capabilities__summary">{cap.summary}</p>
+                  )}
                 </div>
 
                 <ul className="capabilities__items">

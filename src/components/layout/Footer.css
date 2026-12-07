@@ -45,6 +45,13 @@
     border-color var(--duration-fast) var(--ease-out);
 }
 
+.site-footer__top {
+  border: 0;
+  padding-inline: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
 .site-footer__copy:hover,
 .site-footer__top:hover {
   background-color: var(--color-surface);
@@ -70,6 +77,7 @@
 }
 
 .site-footer__link {
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -77,13 +85,20 @@
   text-decoration: none;
   color: var(--color-ink);
   border-bottom: 1px solid transparent;
-  transition: color var(--duration-fast) var(--ease-out);
+  text-underline-offset: 0.22em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-base) var(--ease-standard),
+    text-underline-offset var(--duration-base) var(--ease-standard);
 }
 
-.site-footer__link:hover {
+.site-footer__link:hover,
+.site-footer__link:focus-visible {
   color: var(--color-accent);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.32em;
 }
 
 .site-footer__bottom {

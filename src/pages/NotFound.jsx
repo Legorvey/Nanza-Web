@@ -3,25 +3,28 @@ import { Button } from '../components/ui/Button.jsx';
 import { SectionLabel } from '../components/ui/SectionLabel.jsx';
 import { siteConfig } from '../content/site.config.js';
 import './NotFound.css';
+import { notFoundCopy } from '../content/interface.js';
+import { useRef } from 'react';
+import { usePageMotion } from '../lib/usePageMotion.js';
 
 export default function NotFound() {
+  const openingRef = useRef(null);
+  usePageMotion(openingRef);
   return (
     <>
-      <title>{`Page Not Found | ${siteConfig.name}`}</title>
-      <meta name="description" content="The requested page could not be found." />
+      <title>{`${notFoundCopy.title} | ${siteConfig.name}`}</title>
+      <meta name="description" content={notFoundCopy.description} />
 
-      <section className="not-found section">
+      <section ref={openingRef} className="not-found section">
         <Container>
           <div className="not-found__inner">
-            <SectionLabel index="404">Not Found</SectionLabel>
-            <h1 className="not-found__title">Page not found</h1>
-            <p className="not-found__copy">
-              The page you requested does not exist, or the link may have moved.
-            </p>
+            <SectionLabel index="404">{notFoundCopy.label}</SectionLabel>
+            <h1 className="not-found__title">{notFoundCopy.title}</h1>
+            <p className="not-found__copy" data-page-lead>{notFoundCopy.text}</p>
             <div className="not-found__actions">
-              <Button to="/">Return home</Button>
+              <Button to="/">{notFoundCopy.home}</Button>
               <Button variant="secondary" to="/work">
-                Browse work
+                {notFoundCopy.work}
               </Button>
             </div>
           </div>

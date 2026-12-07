@@ -7,8 +7,17 @@ import { education } from '../content/education.js';
 import { experience } from '../content/experience.js';
 import { siteConfig } from '../content/site.config.js';
 import './About.css';
+import { publicText } from '../lib/content.js';
+import { aboutCopy } from '../content/interface.js';
+import { ContactBlock } from '../components/sections/ContactBlock.jsx';
+import { useRef } from 'react';
+import { useEditorialMotion } from '../lib/useEditorialMotion.js';
+import { usePageMotion } from '../lib/usePageMotion.js';
 
 export default function About() {
+  const rootRef = useRef(null);
+  useEditorialMotion(rootRef);
+  usePageMotion(rootRef);
   const { portrait, intro, howIWork, strengths, tools } = aboutContent;
 
   const visibleExperience = experience.filter(
@@ -21,36 +30,36 @@ export default function About() {
   return (
     <>
       <title>{`About | ${siteConfig.name}`}</title>
-      <meta
-        name="description"
-        content="Background, education, working approach, and tools used by Nazwa Az Zahra."
-      />
+      <meta name="description" content={aboutCopy.description} />
 
-      <section className="about-intro section-sm">
+      <section ref={rootRef} className="about-intro section-sm">
         <Container>
           <div className="grid-12 about-intro__grid">
             <div className="about-intro__content">
-              <SectionLabel index="01">Profile</SectionLabel>
-              <h1 className="about-intro__title">{siteConfig.name}</h1>
-              <p className="about-intro__role">{siteConfig.role}</p>
+              <SectionLabel index="01">{aboutCopy.profile}</SectionLabel>
+              <h1 className="about-intro__title">{aboutCopy.title}</h1>
+              <p className="about-intro__role" data-page-lead>{siteConfig.role}</p>
 
               <div className="about-intro__prose">
-                {intro.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
+                {intro
+                  .map(publicText)
+                  .filter(Boolean)
+                  .map((paragraph, idx) => (
+                    <p key={idx}>{paragraph}</p>
+                  ))}
               </div>
 
               <div className="about-intro__actions">
                 <Button href={siteConfig.resume.href} external>
-                  Download resume (PDF)
+                  {siteConfig.home.ctaSecondary}
                 </Button>
                 <Button variant="secondary" to="/work">
-                  See selected work
+                  {siteConfig.home.ctaPrimary}
                 </Button>
               </div>
             </div>
 
-            <div className="about-intro__media">
+            <div className="about-intro__media" data-motion="portrait">
               <Figure
                 src={portrait.src}
                 alt={portrait.alt}
@@ -72,8 +81,10 @@ export default function About() {
           <Container>
             <div className="grid-12 about-band__grid">
               <div className="about-band__aside">
-                <SectionLabel index="02">Process</SectionLabel>
-                <h2 className="about-band__title">How I work</h2>
+                <SectionLabel index="02">{aboutCopy.process}</SectionLabel>
+                <h2 className="about-band__title">
+                  {aboutCopy.processHeading}
+                </h2>
               </div>
 
               <div className="about-band__main">
@@ -99,23 +110,32 @@ export default function About() {
           <Container>
             <div className="grid-12 about-band__grid">
               <div className="about-band__aside">
-                <SectionLabel index="03">Experience</SectionLabel>
-                <h2 className="about-band__title">Roles and teams</h2>
+                <SectionLabel index="03">{aboutCopy.experience}</SectionLabel>
+                <h2 className="about-band__title">
+                  {aboutCopy.experienceHeading}
+                </h2>
               </div>
 
               <div className="about-band__main">
                 <ul className="about-timeline">
                   {visibleExperience.map((item, idx) => (
-                    <li key={`${item.role}-${idx}`} className="about-timeline__item">
+                    <li
+                      key={`${item.role}-${idx}`}
+                      className="about-timeline__item"
+                    >
                       <div className="about-timeline__head">
                         <h3 className="about-timeline__role">{item.role}</h3>
                         {item.period ? (
-                          <span className="label tabular-nums">{item.period}</span>
+                          <span className="label tabular-nums">
+                            {item.period}
+                          </span>
                         ) : null}
                       </div>
                       <p className="about-timeline__org">{item.organization}</p>
                       {item.summary ? (
-                        <p className="about-timeline__summary">{item.summary}</p>
+                        <p className="about-timeline__summary">
+                          {item.summary}
+                        </p>
                       ) : null}
                     </li>
                   ))}
@@ -131,8 +151,10 @@ export default function About() {
           <Container>
             <div className="grid-12 about-band__grid">
               <div className="about-band__aside">
-                <SectionLabel index="04">Education</SectionLabel>
-                <h2 className="about-band__title">Academic background</h2>
+                <SectionLabel index="04">{aboutCopy.education}</SectionLabel>
+                <h2 className="about-band__title">
+                  {aboutCopy.educationHeading}
+                </h2>
               </div>
 
               <div className="about-band__main">
@@ -140,9 +162,13 @@ export default function About() {
                   {education.map((item) => (
                     <li key={item.institution} className="about-timeline__item">
                       <div className="about-timeline__head">
-                        <h3 className="about-timeline__role">{item.institution}</h3>
+                        <h3 className="about-timeline__role">
+                          {item.institution}
+                        </h3>
                         {item.period ? (
-                          <span className="label tabular-nums">{item.period}</span>
+                          <span className="label tabular-nums">
+                            {item.period}
+                          </span>
                         ) : null}
                       </div>
                       <p className="about-timeline__org">{item.program}</p>
@@ -162,14 +188,16 @@ export default function About() {
         <Container>
           <div className="grid-12 about-band__grid">
             <div className="about-band__aside">
-              <SectionLabel index="05">Practice</SectionLabel>
-              <h2 className="about-band__title">Strengths and tools</h2>
+              <SectionLabel index="05">{aboutCopy.practice}</SectionLabel>
+              <h2 className="about-band__title">{aboutCopy.practiceHeading}</h2>
             </div>
 
             <div className="about-band__main">
               <div className="about-lists">
                 <div>
-                  <h3 className="about-lists__heading">Core strengths</h3>
+                  <h3 className="about-lists__heading">
+                    {aboutCopy.strengths}
+                  </h3>
                   <ul className="about-lists__items">
                     {strengths.map((strength) => (
                       <li key={strength}>{strength}</li>
@@ -178,7 +206,7 @@ export default function About() {
                 </div>
 
                 <div>
-                  <h3 className="about-lists__heading">Production tools</h3>
+                  <h3 className="about-lists__heading">{aboutCopy.tools}</h3>
                   <ul className="about-lists__items">
                     {tools.map((tool) => (
                       <li key={tool}>{tool}</li>
@@ -190,6 +218,7 @@ export default function About() {
           </div>
         </Container>
       </section>
+      <ContactBlock />
     </>
   );
 }

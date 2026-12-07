@@ -4,15 +4,16 @@ import { Button } from '../ui/Button.jsx';
 import { Figure } from '../ui/Figure.jsx';
 import { SectionLabel } from '../ui/SectionLabel.jsx';
 import './AboutTeaser.css';
+import { aboutCopy } from '../../content/interface.js';
 
 export function AboutTeaser() {
-  const { portrait, teaser, tools } = aboutContent;
+  const { portrait, teaser, strengths } = aboutContent;
 
   return (
     <section className="about-teaser section rule-top">
       <Container>
         <div className="grid-12 about-teaser__grid">
-          <div className="about-teaser__media">
+          <div className="about-teaser__media" data-motion="portrait">
             <Figure
               src={portrait.src}
               alt={portrait.alt}
@@ -26,15 +27,16 @@ export function AboutTeaser() {
           </div>
 
           <div className="about-teaser__content">
-            <SectionLabel index="03">About</SectionLabel>
-            <h2 className="about-teaser__title">Background and working focus</h2>
+            <SectionLabel index="03">{aboutCopy.title}</SectionLabel>
+            <h2 className="about-teaser__title">{aboutCopy.teaserHeading}</h2>
             <p className="about-teaser__copy">{teaser}</p>
             <p className="about-teaser__tools">
-              <span className="label">Tools:</span> {tools.join(', ')}
+              <span className="label">{aboutCopy.strengths}: </span>
+              {strengths.join(' / ')}
             </p>
             <div className="about-teaser__action">
               <Button variant="secondary" to="/about">
-                Read full profile
+                {aboutCopy.action}
               </Button>
             </div>
           </div>

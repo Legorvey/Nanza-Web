@@ -4,6 +4,7 @@ import { siteConfig } from '../../content/site.config.js';
 import { scrollPageTo } from '../../lib/scroll.js';
 import { Container } from './Container.jsx';
 import './Footer.css';
+import { contactCopy, layoutCopy } from '../../content/interface.js';
 
 export function Footer() {
   const [copyStatus, setCopyStatus] = useState('');
@@ -11,15 +12,17 @@ export function Footer() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
-      setCopyStatus('Email address copied to clipboard.');
+      setCopyStatus(contactCopy.success);
     } catch {
-      setCopyStatus(`Copy unavailable. Email: ${siteConfig.email}`);
+      setCopyStatus(contactCopy.fallback(siteConfig.email));
       window.location.href = `mailto:${siteConfig.email}`;
     }
   };
 
-  const handleBackToTop = () => {
+  const handleBackToTop = (event) => {
+    event.preventDefault();
     scrollPageTo(0);
+    document.querySelector('.site-wordmark')?.focus({ preventScroll: true });
   };
 
   return (
@@ -30,7 +33,10 @@ export function Footer() {
             <p className="site-footer__name">{siteConfig.name}</p>
             <p className="site-footer__role">{siteConfig.role}</p>
             <div className="site-footer__email-row">
-              <a href={`mailto:${siteConfig.email}`} className="site-footer__link">
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="site-footer__link"
+              >
                 {siteConfig.email}
               </a>
               <button
@@ -38,7 +44,7 @@ export function Footer() {
                 className="site-footer__copy"
                 onClick={handleCopyEmail}
               >
-                Copy email
+                {contactCopy.copy}
               </button>
             </div>
             <p className="site-footer__status" aria-live="polite">
@@ -47,11 +53,11 @@ export function Footer() {
           </div>
 
           <div className="site-footer__column">
-            <p className="label site-footer__heading">Pages</p>
+            <p className="label site-footer__heading">{layoutCopy.pages}</p>
             <ul className="site-footer__list">
               <li>
                 <Link to="/" className="site-footer__link">
-                  Home
+                  {layoutCopy.home}
                 </Link>
               </li>
               {siteConfig.nav.map((item) => (
@@ -69,14 +75,14 @@ export function Footer() {
                   className="site-footer__link"
                 >
                   {siteConfig.resume.label}
-                  <span className="sr-only"> (opens in new tab)</span>
+                  <span className="sr-only">{layoutCopy.newTab}</span>
                 </a>
               </li>
             </ul>
           </div>
 
           <div className="site-footer__column">
-            <p className="label site-footer__heading">Elsewhere</p>
+            <p className="label site-footer__heading">{layoutCopy.elsewhere}</p>
             <ul className="site-footer__list">
               {siteConfig.socials.map((social) => (
                 <li key={social.href}>
@@ -87,7 +93,7 @@ export function Footer() {
                     className="site-footer__link"
                   >
                     {social.label}
-                    <span className="sr-only"> (opens in new tab)</span>
+                    <span className="sr-only">{layoutCopy.newTab}</span>
                   </a>
                 </li>
               ))}
@@ -99,13 +105,9 @@ export function Footer() {
           <p className="site-footer__copyright">
             &copy; {new Date().getFullYear()} {siteConfig.name}
           </p>
-          <button
-            type="button"
-            className="site-footer__top"
-            onClick={handleBackToTop}
-          >
-            Back to top
-          </button>
+          <a href="#top" className="site-footer__top" onClick={handleBackToTop}>
+            {layoutCopy.backTop}
+          </a>
         </div>
       </Container>
     </footer>

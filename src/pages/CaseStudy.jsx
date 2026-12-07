@@ -14,20 +14,27 @@ import {
   getProjectBySlug,
 } from '../lib/projects.js';
 import NotFound from './NotFound.jsx';
+import { hasCaseStudy } from '../lib/content.js';
 import './CaseStudy.css';
+import { useRef } from 'react';
+import { usePageMotion } from '../lib/usePageMotion.js';
 
 export default function CaseStudy() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
+  const openingRef = useRef(null);
+  usePageMotion(openingRef, slug);
 
-  if (!project) {
+  if (!project || !hasCaseStudy(project)) {
     return <NotFound />;
   }
 
   const { previous, next } = getAdjacentProjects(slug);
-  const validLinks = (project.links || []).filter((item) => item?.url && item?.label);
+  const validLinks = (project.links || []).filter(
+    (item) => item?.href && item?.label,
+  );
   const metaItems = [
-    { label: 'Client', value: project.client },
+    { label: 'Organization', value: project.organization },
     { label: 'Role', value: project.role },
     { label: 'Year', value: project.year ? String(project.year) : '' },
     { label: 'Duration', value: project.meta?.duration },
@@ -57,7 +64,7 @@ export default function CaseStudy() {
       <meta name="description" content={project.summary} />
 
       <article className="case-study">
-        <header className="case-study__header section-sm">
+        <header ref={openingRef} className="case-study__header section-sm">
           <Container>
             <div className="case-study__back">
               <TextLink to="/work">Back to all work</TextLink>
@@ -70,14 +77,16 @@ export default function CaseStudy() {
             </div>
 
             <h1 className="case-study__title">{project.title}</h1>
-            <p className="case-study__summary">{project.summary}</p>
+            <p className="case-study__summary" data-page-lead>{project.summary}</p>
 
             {metaItems.length > 0 ? (
               <dl className="case-study__meta rule-top">
                 {metaItems.map((item) => (
                   <div key={item.label} className="case-study__meta-item">
                     <dt className="label">{item.label}</dt>
-                    <dd className="case-study__meta-value tabular-nums">{item.value}</dd>
+                    <dd className="case-study__meta-value tabular-nums">
+                      {item.value}
+                    </dd>
                   </div>
                 ))}
               </dl>
@@ -105,7 +114,10 @@ export default function CaseStudy() {
             project.metrics.length > 0;
 
           return (
-            <section key={stage.key} className="case-study__stage section-sm rule-top">
+            <section
+              key={stage.key}
+              className="case-study__stage section-sm rule-top"
+            >
               <Container>
                 <div className="grid-12 case-study__stage-grid">
                   <div className="case-study__stage-aside">
@@ -115,7 +127,9 @@ export default function CaseStudy() {
 
                   <div className="case-study__stage-body">
                     {showMetrics ? <MetricRow items={project.metrics} /> : null}
-                    {blocks.length > 0 ? <BlockRenderer blocks={blocks} /> : null}
+                    {blocks.length > 0 ? (
+                      <BlockRenderer blocks={blocks} />
+                    ) : null}
                   </div>
                 </div>
               </Container>
@@ -133,8 +147,8 @@ export default function CaseStudy() {
                 </div>
                 <ul className="case-study__links-list">
                   {validLinks.map((item) => (
-                    <li key={item.url}>
-                      <TextLink href={item.url} external>
+                    <li key={item.href}>
+                      <TextLink href={item.href} external>
                         {item.label}
                       </TextLink>
                     </li>
@@ -159,7 +173,9 @@ export default function CaseStudy() {
                       className="case-study__pager-link"
                     >
                       <span className="label">Previous project</span>
-                      <span className="case-study__pager-title">{previous.title}</span>
+                      <span className="case-study__pager-title">
+                        {previous.title}
+                      </span>
                     </Link>
                   ) : null}
                 </div>
@@ -171,7 +187,9 @@ export default function CaseStudy() {
                       className="case-study__pager-link"
                     >
                       <span className="label">Next project</span>
-                      <span className="case-study__pager-title">{next.title}</span>
+                      <span className="case-study__pager-title">
+                        {next.title}
+                      </span>
                     </Link>
                   ) : null}
                 </div>

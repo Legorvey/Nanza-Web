@@ -5,6 +5,7 @@ import { Button } from '../ui/Button.jsx';
 import { SectionLabel } from '../ui/SectionLabel.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
 import './ContactBlock.css';
+import { contactCopy } from '../../content/interface.js';
 
 export function ContactBlock() {
   const [copyMessage, setCopyMessage] = useState('');
@@ -12,9 +13,9 @@ export function ContactBlock() {
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(siteConfig.email);
-      setCopyMessage('Email address copied to clipboard.');
+      setCopyMessage(contactCopy.success);
     } catch {
-      setCopyMessage(`Copy unavailable. Email: ${siteConfig.email}`);
+      setCopyMessage(contactCopy.fallback(siteConfig.email));
       window.location.href = `mailto:${siteConfig.email}`;
     }
   };
@@ -24,14 +25,18 @@ export function ContactBlock() {
       <Container>
         <div className="contact-band__surface">
           <div className="contact-band__main">
-            <SectionLabel index="04">Contact</SectionLabel>
-            <h2 className="contact-band__heading">{siteConfig.home.contactHeading}</h2>
+            <SectionLabel index="04">{contactCopy.heading}</SectionLabel>
+            <h2 className="contact-band__heading">
+              {siteConfig.home.contactHeading}
+            </h2>
             <p className="contact-band__line">{siteConfig.home.contactLine}</p>
 
             <div className="contact-band__actions">
-              <Button href={`mailto:${siteConfig.email}`}>Email Nazwa</Button>
+              <Button href={`mailto:${siteConfig.email}`}>
+                {contactCopy.email}
+              </Button>
               <Button variant="secondary" onClick={handleCopy}>
-                Copy email
+                {contactCopy.copy}
               </Button>
             </div>
 
@@ -41,7 +46,7 @@ export function ContactBlock() {
           </div>
 
           <div className="contact-band__channels">
-            <p className="label">Direct channels</p>
+            <p className="label">{contactCopy.channels}</p>
             <ul className="contact-band__list">
               <li>
                 <TextLink href={`mailto:${siteConfig.email}`}>
