@@ -1,26 +1,19 @@
-# Nazwa Az Zahra Portfolio (`nanza-portfolio`)
+# Nazwa Az Zahra portfolio
 
-Editorial communications portfolio covering marketing, branding, and HR / human capital. Built as a content-first React + Vite single-page application where all project data lives in `src/content/` outside UI components.
+An editorial communications portfolio for a Communication Science student at Telkom University. The work covers marketing, branding, content production, and community campaigns.
 
-## Tech Stack
+## Development
 
-- **Framework:** React 19 + Vite 8
-- **Routing:** `react-router` v7 (route-level code splitting with `React.lazy`)
-- **Typography:** Self-hosted `@fontsource-variable/newsreader` and `@fontsource/ibm-plex-sans`
-- **Styling:** Vanilla CSS with custom-property tokens (`src/styles/tokens.css`, `base.css`, `layout.css`, plus co-located component styles)
-- **Linting:** `oxlint` (`react`, `oxc`, `jsx-a11y`, `import` plugins)
-- **Hosting:** Vercel (`vercel.json` SPA fallback rewrites)
+React 19, Vite 8, React Router 7, vanilla CSS, and oxlint. Newsreader and IBM Plex Sans are self-hosted. GSAP handles the hero sequence, SVG discipline index, project and portrait reveals, filter reflow, navigation underlines, and mobile drawer. Lenis provides smooth wheel scrolling while retaining native touch momentum and keyboard scrolling.
 
-## Local Development
-
-Run commands in PowerShell from the repository root:
+Run these separately in PowerShell:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Verify code quality and production build:
+Check and preview the production build:
 
 ```powershell
 npm run lint
@@ -28,54 +21,36 @@ npm run build
 npm run preview
 ```
 
-## Project Structure
+## Content and routes
 
-```text
-public/
-  Resume.pdf                # Linked from Header, Footer, About, and Contact
-  robots.txt
-  sitemap.xml
-  images/
-    favicon.png
-    projects/<slug>/        # Case study images
-src/
-  content/
-    site.config.js          # Name, role, contact, socials, nav, SEO defaults, showPlaceholders
-    capabilities.js         # Marketing, Branding, HR capability lists
-    about.js                # Bio, portrait config, process steps, strengths, tools
-    experience.js           # Experience timeline entries
-    education.js            # Education entries
-    projects/
-      _template.js          # Copy-paste case study schema (ignored by loader)
-      *.js                  # Auto-loaded via import.meta.glob
-  components/
-    layout/                 # Header, Footer, PageShell, Container
-    ui/                     # Button, TextLink, Tag, Figure, Metric, Quote, SectionLabel
-    blocks/                 # Case study blocks (Text, Image, Gallery, Video, Deck, Quote)
-    sections/               # Home sections (Hero, SelectedWork, Capabilities, AboutTeaser, ContactBlock)
-  pages/                    # Home, Work, CaseStudy, About, NotFound
-  lib/                      # projects loader, schema validator, discipline registry
-  styles/                   # Design tokens, base element rules, 12-column grid layout
-```
+- `/`: introduction, three featured projects, capabilities, profile, and contact.
+- `/work`: all six original projects, filtered by discipline. Objectives, roles, and impacts appear inline.
+- `/about`: profile, resume-sourced experience and education, strengths, tools, and contact.
+- `/work/:slug`: available only when a published project includes real prose in `story.approach` or `story.execution`. Current projects are summary-only and these URLs correctly show the 404 page.
+- Unknown routes show a 404 page with working Home and Work links.
 
-## How to Add a Project
+Facts, project records, and interface copy live in `src/content/`. Resume experience and education come from `public/Resume.pdf`. Project roles, objectives, and impacts retain the original site wording, recovered from Git history. Source/timeframe reminders stay in content notes and [PLACEHOLDERS.md](PLACEHOLDERS.md); reminder markers are never rendered.
 
-You do not need to edit any React component to publish a new case study:
+The three former sample project files remain in `src/content/projects/_placeholder-*.js` for reference. The underscore excludes them from the loader, and each is unpublished. HR and Human Capital are excluded from the public portfolio pending owner confirmation. The process section remains hidden until the owner supplies it.
 
-1. Copy `src/content/projects/_template.js` to `src/content/projects/<slug>.js` using lowercase kebab-case.
-2. Set `slug` to match the filename (without `.js`).
-3. Fill in `title`, `client`, `year`, `role`, `disciplines` (subset of `['marketing', 'branding', 'hr']`), `summary`, and `story` stages (`context`, `problem`, `approach`, `execution`, `outcome`, `retrospective`). Empty stages are hidden automatically.
-4. Put images inside `public/images/projects/<slug>/` (WebP or AVIF preferred; see `PLACEHOLDERS.md` for dimensions and size budgets) and reference them as `/images/projects/<slug>/<file>.webp` with descriptive `alt` text.
-5. Set `placeholder: false` and `published: true`.
-6. Once real projects replace the seed placeholders, set `showPlaceholders: false` in `src/content/site.config.js`.
-7. Run `npm run lint` and `npm run build`, and check the browser console in `npm run dev` for any schema validator warnings.
+## Add a project
 
-## Deployment (Vercel)
+1. Copy `src/content/projects/_template.js` to `<slug>.js`. The lowercase kebab-case slug must match the filename.
+2. Fill in `title`, `organization`, `role`, `disciplines`, `summary`, `objective`, and `impact`. Summary is at most 160 characters. Allowed disciplines: `marketing`, `branding`, `content`, `campaign`.
+3. Add only confirmed facts. Omit unknown years, metrics, quotes, and links. Each metric needs a source and timeframe in `note`.
+4. Put approved images in `public/images/projects/<slug>/`. The list uses a 4:3 frame; target 1600x1200. Missing images use typographic covers. No stock or generated substitutes.
+5. Set `published: true`. For Home, set `featured: true` and ascending `order`.
+6. Add a case-study narrative only when there is real material. Stages appear in order: context, problem, approach, execution, outcome, retrospective. Text, image, gallery, video, and quote blocks are supported. External project links use `{ label, href }`.
+7. Run lint and build, then check the dev console for schema warnings and verify the new entry in the browser. Component edits are unnecessary.
 
-`vercel.json` configures rewrites from `/(.*)` to `/index.html` so deep links such as `/work` and `/work/<slug>` resolve cleanly without 404 errors.
+## Design and motion
 
-## Related Documentation
+[DESIGN.md](DESIGN.md) sets ENERGY 2 / RHYTHM 3 / MOTION 2: warm paper, umber, editorial serif type, tabular indices, hairline rules, asymmetric layouts, and purposeful animation. The owner approved raising motion from 1 to 2 while keeping the editorial focus.
 
-- [DESIGN.md](DESIGN.md): Visual tokens, palette contrast proofs, typography scale, grid rules, and banned patterns.
-- [AGENTS.md](AGENTS.md): Rules and CLI workflow for AI agents editing this repository.
-- [PLACEHOLDERS.md](PLACEHOLDERS.md): Checklist of missing images and unconfirmed owner content.
+The hero reveals two complete phrases and draws an SVG index linking to the four Work filters. Project frames open horizontally, the portrait opens vertically, and capability lists have a brief typographic sequence. GSAP Flip animates archive rows into their filtered positions. Facts and controls remain available without waiting for an animation; text retains its normal contrast. Entrances run once and finish in under two seconds. No parallax, pinning, loops, or forced scroll stops are used.
+
+Lenis and ScrollTrigger share the GSAP ticker. React cleanup reverts scoped animations and removes listeners, triggers, and ticker callbacks. Live changes to `prefers-reduced-motion` disable page animation, remove all masks/transforms, and destroy Lenis; the base stylesheet also reduces CSS transitions. Direct hash visits skip the hero entrance, and route positioning remains immediate. No new animation dependency was needed beyond the existing GSAP and Lenis packages.
+
+[MOTION-REVIEW.md](MOTION-REVIEW.md) records Anti Slop's preflight purpose checks and delivery evidence for the motion pass. Local screenshots, browser logs, and the animation recording stay in the ignored `.antislop-review/` directory.
+
+Vercel's SPA rewrite is configured in `vercel.json`. Check [PLACEHOLDERS.md](PLACEHOLDERS.md) before publishing, particularly the deployment domain and social preview image. [REVIEW.md](REVIEW.md) records the verification results and control checks for this revision. Lighthouse and field Web Vitals have not been measured.

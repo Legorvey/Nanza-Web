@@ -13,14 +13,15 @@ Every UI component, layout, and stylesheet in this repository must follow this s
 Editorial communications portfolio for recruiters, hiring managers, agencies, and HR leads, styled like a
 print brand book and monograph.
 
-**Dials: ENERGY 2 / RHYTHM 3 / MOTION 1**
+**Dials: ENERGY 2 / RHYTHM 3 / MOTION 2**
 
 - **ENERGY 2 (Balanced):** Quiet confidence. Oversized serif headlines, tabular index markers, and crisp
   structure carry the page instead of decorative effects.
 - **RHYTHM 3 (Varied):** Sections alternate composition deliberately so no two consecutive sections share
   the same layout pattern (see §8).
-- **MOTION 1 (Hover and structural feedback only):** Subtle underline transitions, crisp hover/active states,
-  and clean filter updates. No scroll-triggered fade-ups, no parallax, no bounce easing, no typewriter text (see §7).
+- **MOTION 2 (Editorial choreography):** A composed hero entrance, vector line drawing, scroll-triggered image
+  reveals, and animated filter reflow. Motion introduces the work and explains changes without delaying access
+  to facts or controls. Lenis is retained. Follow the Anti Slop purpose and accessibility gates in §7.
 
 ### Identity Motif
 
@@ -199,18 +200,42 @@ Zero Google Fonts links or third-party font CDNs.
 
 ## 7. Motion & Reduced Motion
 
-Match **MOTION 1** strictly. Motion provides immediate control feedback only.
+Match **MOTION 2**. The owner approved stronger editorial motion and retaining Lenis after reviewing the first
+implementation. Every new effect must pass the Anti Slop purpose gate before editing and the delivery gate
+before handoff. Approval of motion does not relax content truth, layout, contrast, or keyboard requirements.
 
 | Token | Value | Usage |
 |---|---|---|
 | `--duration-fast` | `150ms` | Color, background, and border hover/active transitions |
 | `--duration-base` | `220ms` | Link underline transitions, mobile drawer open/close |
+| `--duration-reveal` | `850ms` | Project image openings and section entrances |
+| `--duration-hero` | `1100ms` | Hero phrase reveal and vector index drawing |
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | All allowed state transitions |
 
-- **Allowed:** button/link hover and active transitions, focus ring appearance, mobile drawer open/close, restrained
-  image opacity reveal after load (never hiding above-the-fold hero visuals).
-- **Forbidden:** scroll-triggered animations (AOS, IntersectionObserver reveals), parallax, floating elements,
-  typewriter text, bounce/spring easing, pulsing dots.
+- **Allowed, with a written purpose:** GSAP timelines for complete hero phrases (not character-by-character
+  typing); first-visit ScrollTrigger image-frame openings and typographic section entrances; SVG path drawing
+  that organizes real content; GSAP Flip filter reflow; existing control feedback and image-load transitions.
+- **Revisit motion (owner-approved):** when a content group returns from above the viewport, settle its image
+  and typography from a small upward offset. Never replay a closing mask, fade out facts, or animate a focused
+  group. Inner-page navigation uses a short heading and lead entrance, without delaying routing or focus.
+  Hover and keyboard focus may interpolate underline position, thickness, and existing control colors.
+- **Vector treatment:** a small SVG branching index connects four actual work disciplines to native filter
+  links in the hero metadata rail. It expresses the communications focus and doubles as navigation. Do not
+  trace a portrait, invent a logo, or redraw project evidence to create decoration.
+- **Scroll:** keep Lenis, native touch momentum, keyboard scrolling, anchors, and route positioning. Coordinate
+  Lenis and ScrollTrigger on one animation clock. No scroll snapping, forced section stops, horizontal takeover,
+  pinned reading sequences, or competing smooth-scroll implementations.
+- **Choreography:** reveal a heading, image, or index deliberately; do not apply the same fade-up to every
+  element. Keep entrance sequences under two seconds and never loop. Animate transforms and opacity where
+  possible; use small image masks and SVG strokes only where their visual purpose is documented.
+- **Resilience:** base CSS renders complete content without animation. Keep buttons and links available from
+  the first frame. Finish any relevant reveal when a keyboard user focuses its content. Skip hero entrances
+  for direct anchor navigation. Clean up timelines, event listeners, ticker callbacks, and ScrollTriggers on
+  route changes. Refresh trigger positions after fonts/layout settle.
+- **Reduced motion:** GSAP page animations and Lenis are disabled, including when the preference changes
+  mid-animation. Revert all masks, strokes, transforms, and opacity to the fully readable base state immediately.
+- **Forbidden:** AOS, arbitrary IntersectionObserver reveal systems, generic decorative illustration, floating
+  elements, typewriter text, bounce/spring easing, cursor followers, decorative parallax, and pulsing dots.
 - **Mandatory `base.css` override:**
 
 ```css
@@ -219,6 +244,7 @@ Match **MOTION 1** strictly. Motion provides immediate control feedback only.
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-property: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -239,7 +265,8 @@ Five bands, each with a distinct composition (no two adjacent bands share a layo
    - Left (8 cols): single `<h1>` (`--text-display`), at most two concise supporting sentences (`--text-lead`, max `52ch`),
      and two explicit actions: primary `"See selected work"` (`/work`) and secondary `"Download resume (PDF)"` (`/Resume.pdf`).
    - Right (4 cols, aligned to baseline or separated by a 1px vertical/top rule): verified factual metadata only
-     (University, focus areas). No eyebrow badge above the `<h1>`, no welcome splash screen, no availability line until confirmed.
+     (University, focus areas). The approved SVG discipline index may link to Work filters. No eyebrow badge
+     above the `<h1>`, no welcome splash screen, no availability line until confirmed.
 2. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
    - Full-width rows separated by `1px solid var(--color-rule)` (NOT a 3-column card grid).
    - Each featured row combines tabular index (`01`, `02`, `03`), `4:3` `<Figure>` thumbnail, project title, organization,
@@ -333,7 +360,8 @@ For copy, buzzword, and content-truth bans, see `AGENTS.md §7` and `AGENTS.md �
   gradient blobs, neon glows, or gradient text.
 - Card, button, navbar, or modal shadows (`box-shadow` is allowed only as `box-shadow: none`).
 - Dark mode toggles, `data-theme` attributes, or inverted palettes.
-- Scroll-animation libraries (AOS), scroll-jacking, parallax, typewriter hero text, or pulsing decorative dots.
+- AOS, scroll-jacking, decorative parallax, typewriter hero text, or pulsing decorative dots. GSAP ScrollTrigger
+  and Lenis are allowed only under §7.
 - FontAwesome CDN, Lucide icon walls, emoji as UI icons, or icon-in-circle feature grids.
 - Pill-shaped cards, eyebrow capsule badges above headlines, tool-logo image walls, or skill-percentage bars.
 - Centered-everything layouts or identical 3-column card grids repeated across sections.
