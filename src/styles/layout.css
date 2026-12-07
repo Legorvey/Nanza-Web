@@ -24,11 +24,26 @@
 .grid-12 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1rem, 2vw, 2rem);
+  gap: var(--grid-gap);
 }
 
 .grid-12 > * {
   min-width: 0;
+}
+
+.editorial-project {
+  position: relative;
+  --rule-progress: 1;
+}
+.editorial-project::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-rule);
+  transform: scaleX(var(--rule-progress));
+  transform-origin: left;
+  pointer-events: none;
 }
 
 @media (min-width: 640px) {

@@ -1,5 +1,6 @@
 import { Figure } from '../ui/Figure.jsx';
 import './ImageBlock.css';
+import { mediaCopy } from '../../content/interface.js';
 
 export function ImageBlock({
   src,
@@ -24,7 +25,7 @@ export function ImageBlock({
         alt={alt}
         ratio={ratio}
         caption={caption}
-        label={label || (layout === 'full' ? 'Full-width visual' : 'Case study figure')}
+        label={label || (layout === 'full' ? mediaCopy.full : mediaCopy.figure)}
         dimensions={dimensions}
         priority={priority}
       />

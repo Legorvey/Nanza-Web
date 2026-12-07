@@ -42,7 +42,7 @@
 }
 
 .figure__placeholder-tag {
-  color: var(--color-accent);
+  color: var(--color-muted);
 }
 
 .figure__placeholder-label {

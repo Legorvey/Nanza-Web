@@ -1,4 +1,5 @@
 import './VideoBlock.css';
+import { mediaCopy } from '../../content/interface.js';
 
 const RATIO_CSS = {
   '16:9': 'var(--ratio-16-9)',
@@ -19,18 +20,24 @@ function getEmbedUrl(rawUrl) {
     const parsed = new URL(rawUrl);
     if (parsed.hostname.includes('youtu.be')) {
       const id = parsed.pathname.replace('/', '');
-      return id ? { kind: 'iframe', src: `https://www.youtube.com/embed/${id}` } : null;
+      return id
+        ? { kind: 'iframe', src: `https://www.youtube.com/embed/${id}` }
+        : null;
     }
     if (parsed.hostname.includes('youtube.com')) {
       if (parsed.pathname.startsWith('/embed/')) {
         return { kind: 'iframe', src: rawUrl };
       }
       const id = parsed.searchParams.get('v');
-      return id ? { kind: 'iframe', src: `https://www.youtube.com/embed/${id}` } : null;
+      return id
+        ? { kind: 'iframe', src: `https://www.youtube.com/embed/${id}` }
+        : null;
     }
     if (parsed.hostname.includes('vimeo.com')) {
       const id = parsed.pathname.split('/').filter(Boolean).pop();
-      return id ? { kind: 'iframe', src: `https://player.vimeo.com/video/${id}` } : null;
+      return id
+        ? { kind: 'iframe', src: `https://player.vimeo.com/video/${id}` }
+        : null;
     }
   } catch {
     return null;
@@ -39,9 +46,15 @@ function getEmbedUrl(rawUrl) {
   return null;
 }
 
-export function VideoBlock({ url, title = 'Project video', caption, ratio = '16:9' }) {
+export function VideoBlock({
+  url,
+  title = mediaCopy.video,
+  caption,
+  ratio = '16:9',
+}) {
   const aspectRatio = RATIO_CSS[ratio] || RATIO_CSS['16:9'];
   const media = getEmbedUrl(url);
+  if (!media) return null;
 
   return (
     <figure className="block-video">
@@ -70,7 +83,9 @@ export function VideoBlock({ url, title = 'Project video', caption, ratio = '16:
           </div>
         )}
       </div>
-      {caption ? <figcaption className="block-video__caption">{caption}</figcaption> : null}
+      {caption ? (
+        <figcaption className="block-video__caption">{caption}</figcaption>
+      ) : null}
     </figure>
   );
 }

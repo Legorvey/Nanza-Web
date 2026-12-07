@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import './TextLink.css';
+import { layoutCopy } from '../../content/interface.js';
 
 export function TextLink({
   to,
@@ -28,7 +29,7 @@ export function TextLink({
       {...props}
     >
       {children}
-      {external && <span className="sr-only"> (opens in new tab)</span>}
+      {external && <span className="sr-only">{layoutCopy.newTab}</span>}
     </a>
   );
 }

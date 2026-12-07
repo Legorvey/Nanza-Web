@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Figure.css';
+import { mediaCopy } from '../../content/interface.js';
 
 const RATIO_META = {
   '16:9': { css: 'var(--ratio-16-9)', width: 1600, height: 900 },
@@ -18,7 +19,7 @@ export function Figure({
   ratio = '16:9',
   caption,
   priority = false,
-  label = 'Image slot',
+  label = mediaCopy.slot,
   dimensions,
   width,
   height,
@@ -50,9 +51,13 @@ export function Figure({
         {showPlaceholder ? (
           <div className="figure__placeholder">
             <div className="figure__placeholder-inner">
-              <span className="figure__placeholder-tag label">IMAGE {ratio}</span>
+              <span className="figure__placeholder-tag label">
+                {mediaCopy.image} {ratio}
+              </span>
               <span className="figure__placeholder-label">{label}</span>
-              <span className="figure__placeholder-dims tabular-nums">{sizeHint}</span>
+              <span className="figure__placeholder-dims tabular-nums">
+                {sizeHint}
+              </span>
               {alt ? <span className="sr-only">{alt}</span> : null}
             </div>
           </div>
@@ -70,12 +75,16 @@ export function Figure({
             onLoad={() => setLoadedSrc(src)}
             onError={() => setFailedSrc(src)}
             style={{ objectPosition }}
-            className={isLoaded ? 'figure__img is-loaded' : 'figure__img'}
+            className={
+              isLoaded || priority ? 'figure__img is-loaded' : 'figure__img'
+            }
           />
         )}
       </div>
 
-      {caption ? <figcaption className="figure__caption">{caption}</figcaption> : null}
+      {caption ? (
+        <figcaption className="figure__caption">{caption}</figcaption>
+      ) : null}
     </figure>
   );
 }

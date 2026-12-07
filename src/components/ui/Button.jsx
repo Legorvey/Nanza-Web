@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import './Button.css';
+import { layoutCopy } from '../../content/interface.js';
 
 export function Button({
   variant = 'primary',
@@ -12,7 +13,9 @@ export function Button({
   children,
   ...props
 }) {
-  const classes = ['btn', `btn--${variant}`, className].filter(Boolean).join(' ');
+  const classes = ['btn', `btn--${variant}`, className]
+    .filter(Boolean)
+    .join(' ');
 
   if (to) {
     return (
@@ -32,7 +35,7 @@ export function Button({
         {...props}
       >
         {children}
-        {external && <span className="sr-only"> (opens in new tab)</span>}
+        {external && <span className="sr-only">{layoutCopy.newTab}</span>}
       </a>
     );
   }
