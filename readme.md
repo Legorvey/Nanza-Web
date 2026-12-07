@@ -1,89 +1,81 @@
-<div align="center">
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS" />
-</div>
+# Nazwa Az Zahra Portfolio (`nanza-portfolio`)
 
-<h1 align="center">Nazwa Az Zahra - Creative Portfolio</h1>
-
-<p align="center">
-  <strong>The official web portfolio for Nazwa Az Zahra, Creative Marketer & Content Strategist.</strong>
-</p>
-
-<p align="center">
-  A premium, interactive web application built to showcase selected projects, skills, and professional experience.
-</p>
-
-<hr />
-
-## Key Features
-
-- **UI/UX:** Premium design with glassmorphism effects, rich color palette, and micro-interactions.
-- **Tech Stack:** Built with React and Vite for blazing-fast performance.
-- **Dark Mode:** Fully functional Light/Dark theme toggle with local storage persistence.
-- **Interactivity:** Dynamic project filtering and animated typewriter hero section.
-- **Animations:** Scroll-revealed sections powered by AOS (Animate On Scroll).
-- **Component Design:** Modular component-based architecture for maintainability.
+Editorial communications portfolio covering marketing, branding, and HR / human capital. Built as a content-first React + Vite single-page application where all project data lives in `src/content/` outside UI components.
 
 ## Tech Stack
 
-### Core
-- **Framework:** React
-- **Build Tool:** Vite
-- **Language:** JavaScript
-- **Styling:** Vanilla CSS (CSS Variables for Theming)
+- **Framework:** React 19 + Vite 8
+- **Routing:** `react-router` v7 (route-level code splitting with `React.lazy`)
+- **Typography:** Self-hosted `@fontsource-variable/newsreader` and `@fontsource/ibm-plex-sans`
+- **Styling:** Vanilla CSS with custom-property tokens (`src/styles/tokens.css`, `base.css`, `layout.css`, plus co-located component styles)
+- **Linting:** `oxlint` (`react`, `oxc`, `jsx-a11y`, `import` plugins)
+- **Hosting:** Vercel (`vercel.json` SPA fallback rewrites)
 
-### UI & Aesthetics
-- **Animations:** AOS (Animate On Scroll)
-- **Icons:** FontAwesome (via CDN)
-- **Typography:** Google Fonts (Outfit, Plus Jakarta Sans)
+## Local Development
 
-## Getting Started
+Run commands in PowerShell from the repository root:
 
-To run the project locally, follow these steps:
-
-### 1. Clone the repository
-```bash
-git clone <your-repo-url>
-cd Nanza-Portfolio
-```
-
-### 2. Install dependencies
-```bash
+```powershell
 npm install
-```
-
-### 3. Start the Development Server
-```bash
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) with your browser to see the result. The application will hot-reload as you make changes.
+Verify code quality and production build:
 
-## Design Philosophy
-
-The web platform features:
-- A rich `--primary-brown` (#794A34) base theme with warm cream accents.
-- CSS-driven glassmorphism for depth on the navigation and content cards.
-- Scroll-revealed sections from Hero to Contact, highlighting key projects and skills.
-- A seamless Dark Mode that elegantly inverts colors while maintaining visual hierarchy.
+```powershell
+npm run lint
+npm run build
+npm run preview
+```
 
 ## Project Structure
 
 ```text
-Nanza-Portfolio/
-├── public/            # Static assets (images, Resume.pdf)
-├── src/               # React Source Code
-│   ├── components/    # Reusable UI elements (Navbar, Hero, Projects, etc.)
-│   ├── App.jsx        # Main application layout
-│   ├── main.jsx       # React entry point
-│   └── index.css      # Global styles and theme variables
-├── index.html         # Vite HTML entry point
-└── package.json       # Project dependencies
+public/
+  Resume.pdf                # Linked from Header, Footer, About, and Contact
+  robots.txt
+  sitemap.xml
+  images/
+    favicon.png
+    projects/<slug>/        # Case study images
+src/
+  content/
+    site.config.js          # Name, role, contact, socials, nav, SEO defaults, showPlaceholders
+    capabilities.js         # Marketing, Branding, HR capability lists
+    about.js                # Bio, portrait config, process steps, strengths, tools
+    experience.js           # Experience timeline entries
+    education.js            # Education entries
+    projects/
+      _template.js          # Copy-paste case study schema (ignored by loader)
+      *.js                  # Auto-loaded via import.meta.glob
+  components/
+    layout/                 # Header, Footer, PageShell, Container
+    ui/                     # Button, TextLink, Tag, Figure, Metric, Quote, SectionLabel
+    blocks/                 # Case study blocks (Text, Image, Gallery, Video, Deck, Quote)
+    sections/               # Home sections (Hero, SelectedWork, Capabilities, AboutTeaser, ContactBlock)
+  pages/                    # Home, Work, CaseStudy, About, NotFound
+  lib/                      # projects loader, schema validator, discipline registry
+  styles/                   # Design tokens, base element rules, 12-column grid layout
 ```
 
-<hr />
-<p align="center">
-  Built with passion for <b>Nazwa Az Zahra</b>.
-</p>
+## How to Add a Project
+
+You do not need to edit any React component to publish a new case study:
+
+1. Copy `src/content/projects/_template.js` to `src/content/projects/<slug>.js` using lowercase kebab-case.
+2. Set `slug` to match the filename (without `.js`).
+3. Fill in `title`, `client`, `year`, `role`, `disciplines` (subset of `['marketing', 'branding', 'hr']`), `summary`, and `story` stages (`context`, `problem`, `approach`, `execution`, `outcome`, `retrospective`). Empty stages are hidden automatically.
+4. Put images inside `public/images/projects/<slug>/` (WebP or AVIF preferred; see `PLACEHOLDERS.md` for dimensions and size budgets) and reference them as `/images/projects/<slug>/<file>.webp` with descriptive `alt` text.
+5. Set `placeholder: false` and `published: true`.
+6. Once real projects replace the seed placeholders, set `showPlaceholders: false` in `src/content/site.config.js`.
+7. Run `npm run lint` and `npm run build`, and check the browser console in `npm run dev` for any schema validator warnings.
+
+## Deployment (Vercel)
+
+`vercel.json` configures rewrites from `/(.*)` to `/index.html` so deep links such as `/work` and `/work/<slug>` resolve cleanly without 404 errors.
+
+## Related Documentation
+
+- [DESIGN.md](DESIGN.md): Visual tokens, palette contrast proofs, typography scale, grid rules, and banned patterns.
+- [AGENTS.md](AGENTS.md): Rules and CLI workflow for AI agents editing this repository.
+- [PLACEHOLDERS.md](PLACEHOLDERS.md): Checklist of missing images and unconfirmed owner content.
