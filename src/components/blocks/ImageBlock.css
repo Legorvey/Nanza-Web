@@ -1,0 +1,7 @@
+.block-image--contained {
+  max-width: 52rem;
+}
+
+.block-image--full {
+  width: 100%;
+}

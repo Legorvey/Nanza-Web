@@ -1,0 +1,11 @@
+.block-text {
+  max-width: var(--measure-prose);
+}
+
+.block-text__heading {
+  margin-bottom: var(--space-3);
+}
+
+.block-text__body {
+  color: var(--color-ink);
+}
