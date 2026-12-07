@@ -1,0 +1,121 @@
+@media (prefers-reduced-motion: no-preference) {
+  .figure__img {
+    translate: 0 var(--image-drift, 0px);
+    scale: var(--image-scale, 1.14);
+  }
+
+  #main {
+    view-transition-name: page;
+    background-color: var(--color-paper);
+  }
+
+  .site-header {
+    view-transition-name: masthead;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 800ms;
+    animation-timing-function: var(--ease-standard);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-old(masthead) {
+    animation: none;
+    opacity: 0;
+  }
+
+  ::view-transition-new(root),
+  ::view-transition-new(masthead) {
+    animation: none;
+  }
+
+  ::view-transition-group(page) {
+    overflow: clip;
+    animation: none;
+  }
+
+  ::view-transition-old(page) {
+    animation: page-depart 500ms var(--ease-standard) both;
+  }
+
+  ::view-transition-new(page) {
+    animation: page-arrive 850ms var(--ease-standard) both;
+  }
+
+  @keyframes page-depart {
+    to { opacity: 0; transform: translateY(-40px) scale(0.97); }
+  }
+
+  @keyframes page-arrive {
+    from { clip-path: inset(0 100% 0 0); transform: translateX(60px); }
+    to { clip-path: inset(0); transform: translateX(0); }
+  }
+
+  .btn,
+  .site-nav__resume,
+  .menu-toggle,
+  .work-filter,
+  .site-footer__copy {
+    transition: color 180ms var(--ease-standard),
+      background-color 250ms var(--ease-standard),
+      border-color 250ms var(--ease-standard),
+      transform 350ms var(--ease-standard);
+  }
+
+  .text-link,
+  .site-footer__link,
+  .discipline-index__link {
+    transition: transform 400ms var(--ease-standard),
+      color 180ms var(--ease-standard),
+      text-decoration-color 220ms var(--ease-standard),
+      text-underline-offset 220ms var(--ease-standard);
+  }
+
+  .about-timeline__item,
+  .capabilities__row,
+  .editorial-project .figure__frame {
+    transition: background-color 350ms var(--ease-standard),
+      border-color 350ms var(--ease-standard);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(:disabled),
+  .site-nav__resume:hover,
+  .menu-toggle:hover,
+  .site-footer__copy:hover,
+  .work-filter:hover:not(:disabled) {
+    transform: translateY(-4px);
+  }
+
+  .btn:active:not(:disabled),
+  .site-nav__resume:active,
+  .menu-toggle:active,
+  .site-footer__copy:active,
+  .work-filter:active:not(:disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  .text-link:hover,
+  .site-footer__link:hover,
+  .discipline-index__link:hover {
+    transform: translateX(5px);
+  }
+
+  .capabilities__row:hover,
+  .about-timeline__item:hover {
+    background-color: var(--color-surface);
+  }
+
+  .editorial-project:hover .figure__frame {
+    border-color: var(--color-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

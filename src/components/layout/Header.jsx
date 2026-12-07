@@ -8,6 +8,7 @@ import {
   useNavLinkMotion,
 } from '../../lib/useNavigationMotion.js';
 import { layoutCopy } from '../../content/interface.js';
+import { supportsPageTransition } from '../../lib/navigation.js';
 
 export function Header() {
   const [openRoute, setOpenRoute] = useState(null);
@@ -51,7 +52,7 @@ export function Header() {
   return (
     <header id="top" className="site-header">
       <Container className="site-header__inner">
-        <Link to="/" className="site-wordmark">
+        <Link to="/" viewTransition={supportsPageTransition()} className="site-wordmark">
           {siteConfig.name}
         </Link>
 
@@ -60,11 +61,12 @@ export function Header() {
             {siteConfig.nav.map((item) => (
               <li key={item.to}>
                 {item.to.includes('#') ? (
-                  <Link to={item.to} className="site-nav__link">
+                  <Link to={item.to} viewTransition={supportsPageTransition()} className="site-nav__link">
                     {item.label}
                   </Link>
                 ) : (
                   <NavLink
+                    viewTransition={supportsPageTransition()}
                     to={item.to}
                     data-nav-link
                     className={({ isActive }) =>
@@ -121,6 +123,7 @@ export function Header() {
               <li key={item.to}>
                 {item.to.includes('#') ? (
                   <Link
+                    viewTransition={supportsPageTransition()}
                     to={item.to}
                     className="mobile-nav__link"
                     onClick={closeMenu}
@@ -129,6 +132,7 @@ export function Header() {
                   </Link>
                 ) : (
                   <NavLink
+                    viewTransition={supportsPageTransition()}
                     to={item.to}
                     onClick={closeMenu}
                     className={({ isActive }) =>

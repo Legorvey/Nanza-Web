@@ -6,9 +6,9 @@ export function attachScrollReveal(element, timeline, targets, context) {
   const replay = context.add(null, () => {
     timeline.progress(1).pause();
     revisit?.kill();
-    revisit = gsap.fromTo(targets, { y: -12 }, {
+    revisit = gsap.fromTo(targets, { y: -38 }, {
       y: 0,
-      duration: 0.65,
+      duration: 0.95,
       ease: motion.ease,
       overwrite: 'auto',
       clearProps: 'transform',

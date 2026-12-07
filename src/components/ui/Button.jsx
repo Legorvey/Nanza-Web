@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import './Button.css';
 import { layoutCopy } from '../../content/interface.js';
+import { supportsPageTransition } from '../../lib/navigation.js';
 
 export function Button({
   variant = 'primary',
@@ -19,7 +20,7 @@ export function Button({
 
   if (to) {
     return (
-      <Link to={to} className={classes} {...props}>
+      <Link to={to} viewTransition={supportsPageTransition()} className={classes} {...props}>
         {children}
       </Link>
     );

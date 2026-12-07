@@ -3,10 +3,12 @@ import { Flip } from 'gsap/Flip';
 import { gsap, ScrollTrigger, motion } from './motion.js';
 import { createProjectReveal } from './projectReveal.js';
 import { attachScrollReveal } from './scrollReveal.js';
+import { useNavigationType } from 'react-router';
 
 gsap.registerPlugin(Flip);
 
 export function useArchiveMotion(rootRef, filter) {
+  const navigationType = useNavigationType();
   const stateRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -52,6 +54,9 @@ export function useArchiveMotion(rootRef, filter) {
           animations.push(timeline);
         });
 
+        if (!previousState && navigationType !== 'POP' && document.startViewTransition)
+          animations.forEach((animation) => animation.progress(1).pause());
+
         const finish = () =>
           animations.forEach((animation) => animation.finishReveal ? animation.finishReveal() : animation.progress(1));
         root.addEventListener('focusin', finish);
@@ -67,7 +72,7 @@ export function useArchiveMotion(rootRef, filter) {
       alive = false;
       media.revert();
     };
-  }, [rootRef, filter]);
+  }, [rootRef, filter, navigationType]);
 
   return () => {
     stateRef.current = window.matchMedia('(prefers-reduced-motion: reduce)')

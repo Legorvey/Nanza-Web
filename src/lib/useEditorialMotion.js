@@ -2,8 +2,10 @@ import { useLayoutEffect } from 'react';
 import { gsap, ScrollTrigger, motion } from './motion.js';
 import { createProjectReveal } from './projectReveal.js';
 import { attachScrollReveal } from './scrollReveal.js';
+import { useNavigationType } from 'react-router';
 
 export function useEditorialMotion(rootRef) {
+  const navigationType = useNavigationType();
   useLayoutEffect(() => {
     const root = rootRef.current;
     const media = gsap.matchMedia();
@@ -70,6 +72,9 @@ export function useEditorialMotion(rootRef) {
           });
         });
 
+        if (navigationType !== 'POP' && document.startViewTransition)
+          reveals.forEach(({ timeline }) => timeline.progress(1).pause());
+
         const finishFocusedReveal = (event) => {
           reveals.forEach(({ element, timeline }) => {
             if (element.contains(event.target)) timeline.finishReveal();
@@ -92,5 +97,5 @@ export function useEditorialMotion(rootRef) {
       alive = false;
       media.revert();
     };
-  }, [rootRef]);
+  }, [rootRef, navigationType]);
 }

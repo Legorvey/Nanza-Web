@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { DISCIPLINES } from '../../lib/disciplines.js';
 import { heroCopy } from '../../content/interface.js';
 import './DisciplineIndex.css';
+import { supportsPageTransition } from '../../lib/navigation.js';
 
 export function DisciplineIndex() {
   return (
@@ -27,6 +28,7 @@ export function DisciplineIndex() {
         {DISCIPLINES.map((discipline, index) => (
           <li key={discipline.id}>
             <Link
+              viewTransition={supportsPageTransition()}
               className="discipline-index__link"
               to={`/work?discipline=${discipline.id}`}
             >

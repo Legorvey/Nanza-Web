@@ -1,12 +1,15 @@
 import { useLayoutEffect } from 'react';
 import { gsap, motion } from './motion.js';
 import { attachScrollReveal } from './scrollReveal.js';
+import { useNavigationType } from 'react-router';
 
 export function useHeroMotion(rootRef) {
+  const navigationType = useNavigationType();
   useLayoutEffect(() => {
     const root = rootRef.current;
     // A direct anchor visit should reach its content without an offscreen entrance.
     if (window.location.hash) return undefined;
+    if (navigationType !== 'POP' && document.startViewTransition) return undefined;
     const media = gsap.matchMedia();
     media.add(
       '(prefers-reduced-motion: no-preference)',
@@ -56,11 +59,12 @@ export function useHeroMotion(rootRef) {
         );
 
         const complete = attachScrollReveal(root, timeline, phrases, context);
-        root.addEventListener('focusin', complete);
-        return () => root.removeEventListener('focusin', complete);
+        // Automatic route focus keeps the entrance; deliberate keyboard input completes it.
+        root.addEventListener('keydown', complete);
+        return () => root.removeEventListener('keydown', complete);
       },
       root,
     );
     return () => media.revert();
-  }, [rootRef]);
+  }, [rootRef, navigationType]);
 }

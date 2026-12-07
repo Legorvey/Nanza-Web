@@ -1,18 +1,19 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { scrollPageTo, startSmoothScrolling } from '../../lib/scroll.js';
 import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
 import { layoutCopy } from '../../content/interface.js';
+import { useImmersiveMotion } from '../../lib/useImmersiveMotion.js';
 
 export function PageShell({ children }) {
   const mainRef = useRef(null);
   const previousPathRef = useRef(null);
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
 
   useEffect(() => startSmoothScrolling(), []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const routeChanged = previousPathRef.current !== pathname;
     const shouldFocus = previousPathRef.current !== null && routeChanged;
     if (routeChanged) scrollPageTo(0, { immediate: true });
@@ -46,6 +47,8 @@ export function PageShell({ children }) {
     observer.observe(mainRef.current, { childList: true, subtree: true });
     return () => observer.disconnect();
   }, [pathname, hash]);
+
+  useImmersiveMotion(mainRef, pathname + search);
 
   return (
     <>

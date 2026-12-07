@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 import './TextLink.css';
 import { layoutCopy } from '../../content/interface.js';
+import { supportsPageTransition } from '../../lib/navigation.js';
 
 export function TextLink({
   to,
@@ -14,7 +15,7 @@ export function TextLink({
 
   if (to) {
     return (
-      <Link to={to} className={classes} {...props}>
+      <Link to={to} viewTransition={supportsPageTransition()} className={classes} {...props}>
         {children}
       </Link>
     );

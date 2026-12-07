@@ -5,6 +5,7 @@ import { scrollPageTo } from '../../lib/scroll.js';
 import { Container } from './Container.jsx';
 import './Footer.css';
 import { contactCopy, layoutCopy } from '../../content/interface.js';
+import { supportsPageTransition } from '../../lib/navigation.js';
 
 export function Footer() {
   const [copyStatus, setCopyStatus] = useState('');
@@ -56,13 +57,13 @@ export function Footer() {
             <p className="label site-footer__heading">{layoutCopy.pages}</p>
             <ul className="site-footer__list">
               <li>
-                <Link to="/" className="site-footer__link">
+                <Link to="/" viewTransition={supportsPageTransition()} className="site-footer__link">
                   {layoutCopy.home}
                 </Link>
               </li>
               {siteConfig.nav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="site-footer__link">
+                  <Link to={item.to} viewTransition={supportsPageTransition()} className="site-footer__link">
                     {item.label}
                   </Link>
                 </li>
