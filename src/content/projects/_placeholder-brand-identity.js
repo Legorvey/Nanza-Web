@@ -7,11 +7,12 @@ export default {
   disciplines: ['branding'],
   featured: true,
   order: 1,
-  published: true,
+  published: false,
   placeholder: true,
   summary:
     '[PLACEHOLDER] Unified brand positioning, verbal identity guidelines, and launch collateral for a multi-channel consumer rollout.',
-  outcomeLine: '[METRIC: Brand recall or launch reach result, source and period]',
+  outcomeLine:
+    '[METRIC: Brand recall or launch reach result, source and period]',
   cover: {
     src: '',
     alt: 'Placeholder cover for Brand Positioning and Voice System',
@@ -71,7 +72,8 @@ export default {
         layout: 'full',
         label: 'Messaging framework spread',
         dimensions: '2400x1350',
-        caption: '[PLACEHOLDER] Full-width image block showing positioning pillars and tone rules.',
+        caption:
+          '[PLACEHOLDER] Full-width image block showing positioning pillars and tone rules.',
       },
     ],
     execution: [

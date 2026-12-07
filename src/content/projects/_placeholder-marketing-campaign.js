@@ -7,11 +7,12 @@ export default {
   disciplines: ['marketing'],
   featured: true,
   order: 2,
-  published: true,
+  published: false,
   placeholder: true,
   summary:
     '[PLACEHOLDER] End-to-end launch calendar, short-form video scripts, and promotional copy across social and storefront channels.',
-  outcomeLine: '[METRIC: Campaign impressions or conversion result, source and period]',
+  outcomeLine:
+    '[METRIC: Campaign impressions or conversion result, source and period]',
   cover: {
     src: '',
     alt: 'Placeholder cover for Multi-Channel Product Launch Campaign',
@@ -68,7 +69,8 @@ export default {
         layout: 'contained',
         label: 'Campaign calendar frame',
         dimensions: '1600x1200',
-        caption: '[PLACEHOLDER] Contained image block for planning or brief artifacts.',
+        caption:
+          '[PLACEHOLDER] Contained image block for planning or brief artifacts.',
       },
     ],
     execution: [
@@ -104,7 +106,8 @@ export default {
         url: '',
         title: '[PLACEHOLDER] Launch reel video embed',
         ratio: '16:9',
-        caption: '[PLACEHOLDER] Video block accepts YouTube, Vimeo, or direct MP4/WebM URLs.',
+        caption:
+          '[PLACEHOLDER] Video block accepts YouTube, Vimeo, or direct MP4/WebM URLs.',
       },
     ],
     outcome: [

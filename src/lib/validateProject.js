@@ -10,7 +10,14 @@ export const STORY_STAGES = [
 ];
 
 const VALID_STAGE_KEYS = new Set(STORY_STAGES.map((stage) => stage.key));
-const VALID_BLOCK_TYPES = new Set(['text', 'image', 'gallery', 'video', 'deck', 'quote']);
+const VALID_BLOCK_TYPES = new Set([
+  'text',
+  'image',
+  'gallery',
+  'video',
+  'deck',
+  'quote',
+]);
 const KEBAB_CASE_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const PLACEHOLDER_MARKER_RE = /\[(PLACEHOLDER|METRIC|TODO)\b/i;
 
@@ -26,11 +33,21 @@ export function validateProject(project, filePath) {
   const label = filePath || project?.slug || 'unknown-project';
 
   if (!project || typeof project !== 'object') {
-    console.warn(`[ProjectValidator] ${label}: default export must be an object.`);
+    console.warn(
+      `[ProjectValidator] ${label}: default export must be an object.`,
+    );
     return;
   }
 
-  for (const field of ['slug', 'title', 'client', 'role', 'summary']) {
+  for (const field of [
+    'slug',
+    'title',
+    'organization',
+    'role',
+    'summary',
+    'objective',
+    'impact',
+  ]) {
     if (typeof project[field] !== 'string' || project[field].trim() === '') {
       warnings.push(`missing required string field "${field}"`);
     }
@@ -40,6 +57,9 @@ export function validateProject(project, filePath) {
     warnings.push('"published" must be a boolean');
   }
 
+  if (project.summary?.length > 160)
+    warnings.push('summary must be 160 characters or fewer');
+
   if (project.slug) {
     if (!KEBAB_CASE_RE.test(project.slug)) {
       warnings.push(`slug "${project.slug}" should be lowercase kebab-case`);
@@ -47,7 +67,9 @@ export function validateProject(project, filePath) {
     if (filePath) {
       const expectedSlug = getFileSlug(filePath);
       if (expectedSlug && project.slug !== expectedSlug) {
-        warnings.push(`slug "${project.slug}" does not match filename "${expectedSlug}.js"`);
+        warnings.push(
+          `slug "${project.slug}" does not match filename "${expectedSlug}.js"`,
+        );
       }
     }
   }
@@ -57,7 +79,9 @@ export function validateProject(project, filePath) {
   } else {
     project.disciplines.forEach((id) => {
       if (!DISCIPLINE_IDS.includes(id)) {
-        warnings.push(`unknown discipline "${id}" (expected one of: ${DISCIPLINE_IDS.join(', ')})`);
+        warnings.push(
+          `unknown discipline "${id}" (expected one of: ${DISCIPLINE_IDS.join(', ')})`,
+        );
       }
     });
   }
@@ -77,7 +101,9 @@ export function validateProject(project, filePath) {
       }
       blocks.forEach((block, idx) => {
         if (!block || !VALID_BLOCK_TYPES.has(block.type)) {
-          warnings.push(`story.${stageKey}[${idx}] has invalid block type "${block?.type}"`);
+          warnings.push(
+            `story.${stageKey}[${idx}] has invalid block type "${block?.type}"`,
+          );
           return;
         }
         if (block.type === 'image' && block.src && !block.alt) {
@@ -86,7 +112,9 @@ export function validateProject(project, filePath) {
         if (block.type === 'gallery' && Array.isArray(block.items)) {
           block.items.forEach((item, itemIdx) => {
             if (item?.src && !item.alt) {
-              warnings.push(`story.${stageKey}[${idx}].items[${itemIdx}] has src without alt`);
+              warnings.push(
+                `story.${stageKey}[${idx}].items[${itemIdx}] has src without alt`,
+              );
             }
           });
         }
@@ -95,7 +123,9 @@ export function validateProject(project, filePath) {
   }
 
   if (project.published && !project.placeholder) {
-    const serialized = JSON.stringify(project);
+    const serialized = JSON.stringify(project, (key, value) =>
+      key === 'note' ? undefined : value,
+    );
     if (PLACEHOLDER_MARKER_RE.test(serialized)) {
       warnings.push(
         'published non-placeholder project still contains [PLACEHOLDER], [METRIC], or [TODO] text',

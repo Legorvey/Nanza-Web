@@ -1,49 +1,48 @@
-# PLACEHOLDERS.md
+# Items waiting on the owner
 
-Master checklist of missing image assets, unconfirmed facts, and placeholder content waiting on the owner.
+These items are not permission to invent content. Unconfirmed availability, HR services, project dates, and process statements stay out of the UI.
 
-## 1. Image Asset Checklist
+## Facts and copy
 
-Target formats: **WebP** or **AVIF** preferred (JPEG fallback where noted). Keep image dimensions at 2x display size for crisp rendering while staying under the max file size budget.
+- [ ] [TODO: confirm] Whether HR / Human Capital belongs in the portfolio. No HR discipline, service list, or case study is published.
+- [ ] [TODO: confirm] Current availability. No availability line is published.
+- [ ] [TODO: confirm] Years for all six original projects. No project years are inferred from role dates in the resume.
+- [ ] [TODO: confirm] Whether the roles marked present in Resume.pdf remain current. Experience retains the resume's stated periods rather than inventing end dates.
+- [ ] [TODO: confirm] Resume.pdf is the latest approved version. Its experience and education are readable and used. Education says expected graduation 2027 as written in the PDF.
+- [ ] [TODO: confirm] A first-person account of how Nazwa works. `howIWork` is empty and its section is hidden.
+- [ ] [TODO: confirm] Detailed approach/execution prose and approved project links for each project. All six projects currently display objective, role, and impact inline; none links to a thin case-study page.
+- [ ] [TODO: confirm] Instagram's suitability for the professional portfolio. Its original address is retained.
 
-| Slot | Target File Path | Aspect Ratio | Target Dimensions (px) | Format | Max Size | Where It Appears |
-|---|---|---|---|---|---|---|
-| Owner portrait | `public/images/portrait.webp` | `4:5` | `1200x1500` | WebP / AVIF | `250 KB` | Home (`AboutTeaser`), `/about` |
-| Social sharing preview (OG) | `public/images/og.jpg` | `1.91:1` | `1200x630` | JPG / WebP | `300 KB` | `<meta property="og:image">` in `index.html` |
-| Project cover (widescreen) | `public/images/projects/<slug>/cover.webp` | `16:9` | `2400x1350` | WebP / AVIF | `350 KB` | Home (`SelectedWork`), `/work`, `/work/:slug` header |
-| Case study full-width visual | `public/images/projects/<slug>/<name>.webp` | `16:9` or `3:2` | `2400x1350` or `2400x1600` | WebP / AVIF | `350 KB` | `ImageBlock` (`layout: 'full'`) |
-| Case study contained visual | `public/images/projects/<slug>/<name>.webp` | `4:3` or `3:2` | `1600x1200` or `1800x1200` | WebP / AVIF | `250 KB` | `ImageBlock` (`layout: 'contained'`) |
-| 2-column gallery frame | `public/images/projects/<slug>/<name>.webp` | `4:3` | `1600x1200` | WebP / AVIF | `250 KB` | `GalleryBlock` (`columns: 2`) |
-| 3-column square gallery tile | `public/images/projects/<slug>/<name>.webp` | `1:1` | `1200x1200` | WebP / AVIF | `200 KB` | `GalleryBlock` (`columns: 3`) |
-| Portrait campaign / spotlight frame | `public/images/projects/<slug>/<name>.webp` | `4:5` | `1200x1500` | WebP / AVIF | `220 KB` | `GalleryBlock` (`ratio: '4:5'`) |
+## Original claims requiring source and timeframe
 
-**Existing asset note:**
-- `public/images/projects/mimu.jpg` is currently `800x450` (`16:9`). If used as a featured project cover or full-width case study visual, supply a higher-resolution export (`2400x1350` recommended) or keep it in contained layouts only.
+The public wording remains exactly as it appeared in the original project component. MiMu and IKOM carry `note: 'Owner-reported. [TODO: source and timeframe]'`; the UI displays only `Owner-reported.`
 
-## 2. Copy, Links & Configuration Waiting on Confirmation
+- [ ] MiMu: “two active branches”. [TODO: source and timeframe]
+- [ ] MiMu: “highest sales during university Market Day”. [TODO: source and timeframe]
+- [ ] IKOM Channel: “100,000+ views”. [TODO: source and timeframe]
+- [ ] IKOM Channel: “1.5 million impressions”. [TODO: source and timeframe]
+- [ ] OPSY Store: “Expanded reseller networks, improved e-commerce sales growth, and successfully launched a physical storefront.” Confirm supporting materials; no numeric results have been added.
+- [ ] Mealth Wellness, KPM Telkom University, and SDGs 7 Renewable Energy: supply approved supporting work and outcome details without increasing the strength of the existing claims.
 
-- [ ] **Availability line (`src/content/site.config.js`):** Currently `availability.enabled: false` because the previous "Q3 2026 Internships" text is out of date. Set `enabled: true` and provide current availability copy if desired.
-- [ ] **Instagram link (`src/content/site.config.js`):** Confirm whether `https://instagram.com/nanza.azhhr` is professional/portfolio-appropriate for recruiters, or remove it from `socials`.
-- [ ] **Resume file (`public/Resume.pdf`):** Confirm that the PDF at `public/Resume.pdf` is your latest version.
-- [ ] **About narrative (`src/content/about.js`):** Replace the `[PLACEHOLDER]` second intro paragraph and the 3 `[PLACEHOLDER]` items in `howIWork` with your real perspective and process.
-- [ ] **Experience timeline (`src/content/experience.js`):** Replace the 2 `[PLACEHOLDER]` role entries with verified roles, organizations, date ranges, and outcomes from `public/Resume.pdf`.
-- [ ] **Education period (`src/content/education.js`):** Confirm enrollment/graduation years for Telkom University (`period` and optional `notes`).
-- [ ] **Placeholder case studies (`src/content/projects/`):** Replace the 3 seed files (`placeholder-brand-identity.js`, `placeholder-marketing-campaign.js`, `placeholder-hr-employer-branding.js`) with real case studies, then set `showPlaceholders: false` in `src/content/site.config.js` (or delete the placeholder files).
-- [ ] **Production domain (`public/sitemap.xml`):** Replace `https://example.com` with your live Vercel domain once deployed.
+## Images
 
-## 3. Unverified Items Carried From the Original Site
+| Item | Current state | Needed |
+|---|---|---|
+| Portrait | Existing `public/images/foto-nazwa.jpeg`, 902x1414, retained | [TODO: confirm] approval and preferred 4:5 crop; ideally 1200x1500 |
+| MiMu | Existing `public/images/projects/mimu.jpg`, 800x450, retained in contained list frames | Higher-resolution 4:3 export, ideally 1600x1200; confirm descriptive alt text |
+| IKOM Channel | Typographic cover | Approved 4:3 image, 1600x1200 |
+| Mealth Wellness | Typographic cover | Approved 4:3 image, 1600x1200 |
+| OPSY Store | Typographic cover | Approved 4:3 image, 1600x1200 |
+| KPM Telkom University | Typographic cover | Approved 4:3 image, 1600x1200 |
+| SDGs 7 Renewable Energy | Typographic cover | Approved 4:3 image, 1600x1200 |
+| Social preview | No OG image reference until a real asset exists | `public/images/og.jpg`, 1200x630 |
 
-The previous single-page site listed 6 projects without detailed case study documentation or source verification. They were NOT auto-published so unverified claims do not ship:
+Future case-study hero images should be 2400x1350 (minimum 1600x900). Gallery targets: 1800x1200 at 3:2, 1600x1200 at 4:3, or 1200x1200 square. Use WebP or AVIF when available. No generated portraits, logos, or mockups were added.
 
-1. **Social Media Campaign: Matchachie "MiMu"** (Chief Branding Officer & Content Strategist)
-   - Claim needing source/timeframe: *"Expanded from an initial concept into two active branches and achieved the highest sales during university Market Day."*
-2. **Content Strategy: IKOM Channel** (News Producer & Multimedia Staff)
-   - Claim needing source/timeframe: *"Produced content reaching 100,000+ views and 1.5 million impressions."*
-3. **Instagram Marketing Strategy: Mealth Wellness** (Marketing Consultant)
-   - Missing: year, deliverables, metrics, and project images.
-4. **E-Commerce & Retail Strategy: OPSY Store** (Chief Marketing Officer)
-   - Missing: year, specific sales/reseller figures, and project images.
-5. **Digital Communication: KPM Telkom University** (Communication & Information Division)
-   - Missing: year, event names, deliverables, and project images.
-6. **Community Campaign: SDGs 7 Renewable Energy** (Project Initiator & Campaigner)
-   - Missing: year, partner names, community reach figures, and project images.
+## Deployment
+
+- [ ] [TODO: confirm] Production domain for `public/sitemap.xml`, currently `https://example.com`. Do not claim an unconfirmed live URL.
+
+## Retained sample material
+
+The previous three sample case-study files have underscore-prefixed names and `published: false`. They are retained as reference material, excluded from the project loader, and never shown on any route. They are not evidence of Nazwa's work.

@@ -1,6 +1,6 @@
 export const aboutContent = {
   teaser:
-    'Communication Science student at Telkom University working across marketing campaigns, brand positioning, and organizational communications.',
+    'I’m a Communication Science student at Telkom University. My work has taken me from a matcha brand and a wellness community to news production and renewable energy campaigns.',
   portrait: {
     src: '/images/foto-nazwa.jpeg',
     alt: 'Portrait of Nazwa Az Zahra',
@@ -12,29 +12,10 @@ export const aboutContent = {
     dimensions: '902x1414',
   },
   intro: [
-    'I am a Communication Science student at Telkom University focusing on marketing campaigns, brand messaging, and organizational communications.',
-    '[PLACEHOLDER: Replace this paragraph with 2-3 sentences on your specific perspective across marketing, branding, and HR or internal communications.]',
+    'I am a Communication Science student at Telkom University. I work across marketing, branding, content production, and community campaigns.',
+    'At Matchachie “MiMu”, my role spans branding and content strategy. My other work includes news production for IKOM Channel, marketing for Mealth Wellness and OPSY Store, university communications, and a renewable energy community campaign.',
   ],
-  howIWork: [
-    {
-      index: '01',
-      title: '[PLACEHOLDER] Clarify the audience first',
-      body: 'Replace with how you research audience or candidate needs before drafting copy or campaign plans.',
-      placeholder: true,
-    },
-    {
-      index: '02',
-      title: '[PLACEHOLDER] Align message and channel',
-      body: 'Replace with how you match formats, scripts, and visual direction to the channel.',
-      placeholder: true,
-    },
-    {
-      index: '03',
-      title: '[PLACEHOLDER] Review outcomes honestly',
-      body: 'Replace with how you track response and adjust future campaigns.',
-      placeholder: true,
-    },
-  ],
+  howIWork: [],
   strengths: [
     'Content Planning',
     'Branding',

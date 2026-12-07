@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: 'Nazwa Az Zahra',
-  role: 'Communications: Marketing, Branding, and HR',
+  role: 'Marketing, branding, content, and community campaigns',
   email: 'nazraza0408@gmail.com',
   resume: {
     label: 'Resume (PDF)',
@@ -20,26 +20,25 @@ export const siteConfig = {
     enabled: false,
     text: '',
   },
-  showPlaceholders: true,
+  showPlaceholders: false,
   nav: [
     { label: 'Work', to: '/work' },
     { label: 'About', to: '/about' },
-    { label: 'Contact', to: '/#contact' },
   ],
   home: {
-    headline: 'Communications across marketing, branding, and human capital.',
+    headline: 'From brand ideas to public conversations.',
+    headlinePhrases: ['From brand ideas', 'to public conversations.'],
     subheadline:
-      'Communication Science student at Telkom University focused on clear messaging, brand positioning, and audience-first campaigns.',
+      'I’m Nazwa, a Communication Science student at Telkom University. My work spans marketing, branding, content production, and community campaigns.',
     ctaPrimary: 'See selected work',
-    ctaSecondary: 'About Nazwa',
-    contactHeading: 'Available to discuss roles and projects',
-    contactLine:
-      'Send an email or connect on LinkedIn for internships, full-time roles, or campaign collaborations.',
+    ctaSecondary: 'Download resume (PDF)',
+    contactHeading: 'Have a role or project in mind?',
+    contactLine: 'Email me about the work, or connect with me on LinkedIn.',
   },
   seo: {
     titleTemplate: '%s | Nazwa Az Zahra',
     defaultTitle: 'Nazwa Az Zahra | Communications Portfolio',
     description:
-      'Communications portfolio of Nazwa Az Zahra covering marketing, branding, and HR communications.',
+      'Marketing, branding, content production, and community campaigns by Nazwa Az Zahra, a Communication Science student at Telkom University.',
   },
 };

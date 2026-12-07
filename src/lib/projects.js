@@ -1,5 +1,6 @@
 import { siteConfig } from '../content/site.config.js';
 import { STORY_STAGES, validateProject } from './validateProject.js';
+import { hasCaseStudy, publicContent } from './content.js';
 
 const projectModules = import.meta.glob('../content/projects/[!_]*.js', {
   eager: true,
@@ -25,7 +26,10 @@ const loadedProjects = Object.entries(projectModules)
   })
   .filter(Boolean)
   .filter((project) => project.published === true)
-  .filter((project) => siteConfig.showPlaceholders || project.placeholder !== true)
+  .filter(
+    (project) => siteConfig.showPlaceholders || project.placeholder !== true,
+  )
+  .map((project) => publicContent(project))
   .sort(sortProjects);
 
 export { STORY_STAGES };
@@ -44,12 +48,13 @@ export function getProjectBySlug(slug) {
 }
 
 export function getAdjacentProjects(slug) {
-  const index = loadedProjects.findIndex((project) => project.slug === slug);
+  const caseStudies = loadedProjects.filter(hasCaseStudy);
+  const index = caseStudies.findIndex((project) => project.slug === slug);
   if (index === -1) return { previous: null, next: null };
 
   return {
-    previous: index > 0 ? loadedProjects[index - 1] : null,
-    next: index < loadedProjects.length - 1 ? loadedProjects[index + 1] : null,
+    previous: index > 0 ? caseStudies[index - 1] : null,
+    next: index < caseStudies.length - 1 ? caseStudies[index + 1] : null,
   };
 }
 

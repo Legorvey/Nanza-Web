@@ -1,7 +1,8 @@
 export const DISCIPLINES = [
   { id: 'marketing', label: 'Marketing' },
   { id: 'branding', label: 'Branding' },
-  { id: 'hr', label: 'HR & Human Capital' },
+  { id: 'content', label: 'Content' },
+  { id: 'campaign', label: 'Campaigns' },
 ];
 
 export const DISCIPLINE_IDS = DISCIPLINES.map((item) => item.id);

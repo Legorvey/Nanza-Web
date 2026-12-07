@@ -7,11 +7,12 @@ export default {
   disciplines: ['hr', 'branding'],
   featured: true,
   order: 3,
-  published: true,
+  published: false,
   placeholder: true,
   summary:
     '[PLACEHOLDER] Candidate-facing profiles, employee spotlight scripts, and internal onboarding communications for early-career hiring.',
-  outcomeLine: '[METRIC: Qualified applicant lift or completion rate, source and period]',
+  outcomeLine:
+    '[METRIC: Qualified applicant lift or completion rate, source and period]',
   cover: {
     src: '',
     alt: 'Placeholder cover for Employer Branding and Campus Hiring Series',
@@ -67,7 +68,8 @@ export default {
             ratio: '4:5',
             label: 'Employee spotlight portrait',
             dimensions: '1200x1500',
-            caption: '[PLACEHOLDER] Portrait-ratio spotlight format for LinkedIn and Instagram.',
+            caption:
+              '[PLACEHOLDER] Portrait-ratio spotlight format for LinkedIn and Instagram.',
           },
           {
             src: '',
