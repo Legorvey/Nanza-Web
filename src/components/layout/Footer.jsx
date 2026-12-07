@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { siteConfig } from '../../content/site.config.js';
+import { scrollPageTo } from '../../lib/scroll.js';
 import { Container } from './Container.jsx';
 import './Footer.css';
 
@@ -18,7 +19,7 @@ export function Footer() {
   };
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0 });
+    scrollPageTo(0);
   };
 
   return (

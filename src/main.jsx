@@ -6,6 +6,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
+import 'lenis/dist/lenis.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/layout.css';
