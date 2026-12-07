@@ -1,0 +1,339 @@
+# DESIGN.md
+
+Visual direction and design system contract for the Nazwa Az Zahra portfolio (`Nanza-Portfolio`).
+
+Every UI component, layout, and stylesheet in this repository must follow this specification.
+`DESIGN.md` owns visual direction, tokens, components, motion, page blueprints, and visual bans.
+`AGENTS.md` owns process, content truth, copy rules, and verification. Do not duplicate copy rules here.
+
+---
+
+## 1. Design Read & Dials
+
+Editorial communications portfolio for recruiters, hiring managers, agencies, and HR leads, styled like a
+print brand book and monograph.
+
+**Dials: ENERGY 2 / RHYTHM 3 / MOTION 1**
+
+- **ENERGY 2 (Balanced):** Quiet confidence. Oversized serif headlines, tabular index markers, and crisp
+  structure carry the page instead of decorative effects.
+- **RHYTHM 3 (Varied):** Sections alternate composition deliberately so no two consecutive sections share
+  the same layout pattern (see §8).
+- **MOTION 1 (Hover and structural feedback only):** Subtle underline transitions, crisp hover/active states,
+  and clean filter updates. No scroll-triggered fade-ups, no parallax, no bounce easing, no typewriter text (see §7).
+
+### Identity Motif
+
+Three consistent print devices tie every page together:
+
+1. **Tabular index numbers** (`01`, `02`, `03`) marking sections and featured projects.
+2. **1px horizontal hairline rules** (`--color-rule`) organizing content bands instead of boxed cards.
+3. **Asymmetric splits** (`4/8`, `5/7`, sticky metadata rails) with strong left alignment and generous margins.
+
+---
+
+## 2. Theme Decision
+
+**Single warm-light theme. No dark mode toggle.**
+
+- Editorial print and brand-book portfolios read with the highest authority on warm cotton paper stock.
+- Removing the theme toggle avoids split-focus maintenance, eliminates the previous inverted dark palette,
+  and keeps project photography predictable across case studies.
+- Do not render `data-theme`, dark-mode media overrides, or theme-switch controls.
+
+---
+
+## 3. Color Palette (WCAG AA Verified)
+
+Four core palette roles (`paper`, `surface`, `ink`, `accent`) plus three supporting neutrals (`muted`, `rule`, `border`).
+Do not introduce extra hues.
+
+| Token | Value | Role | Verified Contrast |
+|---|---|---|---|
+| `--color-paper` | `#F7F3ED` | Primary page background (warm cotton stock) | Base surface |
+| `--color-surface` | `#EFE9DF` | Recessed surface (image placeholders, callout bands, metric cells, mobile menu) | Tonal step of paper |
+| `--color-ink` | `#1E1714` | Primary text, headings, strong rules, primary button hover fill | `15.99:1` on paper, `14.64:1` on surface (AAA) |
+| `--color-accent` | `#794A34` | Warm umber brand anchor (primary CTA fill, active nav underline, focus ring) | `6.68:1` on paper, `6.12:1` on surface, `6.68:1` paper-on-accent (AA+) |
+| `--color-muted` | `#6A5D55` | Secondary copy, captions, metadata labels, indices | `5.74:1` on paper, `5.25:1` on surface (AA) |
+| `--color-rule` | `rgba(30, 23, 20, 0.14)` | Decorative 1px editorial hairlines and section dividers | Structural only (non-interactive) |
+| `--color-border` | `#877970` | Interactive control borders (secondary buttons, filter buttons, inputs) | `3.80:1` on paper, `3.48:1` on surface (WCAG 1.4.11 PASS) |
+
+### Usage Rules
+
+- Use `--color-accent` sparingly (at most one deliberate focal accent per viewport). Never apply accent color to
+  every heading, rule, and badge at once.
+- Focus rings use `outline: 2px solid var(--color-accent); outline-offset: 3px;` on `:focus-visible` (`6.68:1`
+  against paper, `6.12:1` against surface). Never remove focus outlines without replacing them.
+
+---
+
+## 4. Typography
+
+Self-hosted via `@fontsource-variable/newsreader` and `@fontsource/ibm-plex-sans` (`font-display: swap`).
+Zero Google Fonts links or third-party font CDNs.
+
+- **`--font-display`:** `'Newsreader Variable', 'Newsreader', Georgia, serif` (weights `400` and `500`, normal and
+  italic, `font-optical-sizing: auto`). Chosen for print-grade optical sizing at display scale and calm authority in
+  pull quotes.
+- **`--font-body`:** `'IBM Plex Sans', system-ui, -apple-system, sans-serif` (weights `400`, `500`, `600`). Chosen for
+  neutral grotesk legibility at small metadata sizes and native tabular numerals (`font-variant-numeric: tabular-nums`)
+  on metrics, dates, and indices (`01`, `02`, `2026`).
+
+### Fluid Type Scale (`tokens.css`)
+
+| Token | Value | Line Height / Tracking | Usage |
+|---|---|---|---|
+| `--text-display` | `clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem)` | `1.06` / `-0.02em` | Home hero statement, 404 display |
+| `--text-h1` | `clamp(2rem, 1.4rem + 2.5vw, 3.5rem)` | `1.12` / `-0.02em` | Inner page titles, Case Study title |
+| `--text-h2` | `clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem)` | `1.2` / `-0.015em` | Section headings, Case Study stages |
+| `--text-h3` | `clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem)` | `1.3` / `-0.01em` | Project titles, subsection headings |
+| `--text-lead` | `clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)` | `1.5` / `0` | Standfirsts, summaries, pull leads |
+| `--text-body` | `1rem` (`16px`) | `1.65` / `0` | Body prose (measure capped at `--measure: 62ch`) |
+| `--text-sm` | `0.875rem` (`14px`) | `1.5` / `0` | Captions, metadata, secondary nav |
+| `--text-label` | `0.75rem` (`12px`) | `1.3` / `0.08em` | Uppercase small-caps index labels (`01 / SELECTED WORK`) |
+
+- Set `font-variant-numeric: tabular-nums` on all index numbers, metrics, years, and counts.
+- Cap long-form prose containers at `--measure: 62ch`.
+
+---
+
+## 5. Layout, Grid & Spacing
+
+- **Container:** `--container-max: 1240px`, fluid horizontal gutter `--gutter: clamp(1.25rem, 4vw, 3rem)`.
+- **Desktop grid:** 12-column CSS grid with `--grid-gap: clamp(1rem, 2vw, 2rem)`.
+- **Breakpoints (mobile-first, tested at `360px`, `768px`, `1280px`, `1920px`):**
+  CSS custom properties cannot be used inside `@media` queries, so write literal pixel thresholds consistently:
+  - **Base (`< 640px`):** Single-column stack, compact header with `"Menu"` button, minimum `44x44px` tap targets.
+  - **Tablet (`@media (min-width: 640px)`):** 2-column reflow where content benefits (work index, galleries, capabilities).
+  - **Desktop (`@media (min-width: 1024px)`):** Full 12-column editorial grid with asymmetric splits (`4/8`, `5/7`) and
+    sticky metadata rails.
+
+### Spacing Scale (`tokens.css`)
+
+| Token | Value | Usage |
+|---|---|---|
+| `--space-1` | `0.25rem` (`4px`) | Tight inline gaps |
+| `--space-2` | `0.5rem` (`8px`) | Label-to-content spacing, tag gaps |
+| `--space-3` | `0.75rem` (`12px`) | Control padding, compact list rows |
+| `--space-4` | `1rem` (`16px`) | Paragraph spacing, form/button gaps |
+| `--space-5` | `1.5rem` (`24px`) | Card/row internal spacing, mobile blocks |
+| `--space-6` | `2rem` (`32px`) | Component group separation |
+| `--space-7` | `3rem` (`48px`) | Subsection breaks |
+| `--space-8` | `clamp(3rem, 5vw, 5rem)` | Band padding, page headers |
+| `--space-9` | `clamp(4rem, 7vw, 7.5rem)` | Major section breaks |
+
+### Geometry & Elevation
+
+- **Border radius:** `--radius-none: 0px` for figures, rules, drawers, and layout frames; `--radius-sm: 2px` for
+  buttons, filter controls, and tags. Never use pill-shaped cards or uniform large radii (`>= 12px`).
+- **Elevation:** Flat paper plane (`box-shadow: none`). Hierarchy comes from typography, whitespace, 1px hairline
+  rules, and `--color-surface` tonal shifts.
+
+---
+
+## 6. Components & Interactive States
+
+### Base Interaction Rules (`base.css`)
+
+- Set `cursor: pointer` once in the base layer for enabled interactive controls (`a[href]`, `button`, `summary`,
+  `select`, `label[for]`). Disabled controls use `cursor: not-allowed`, `opacity: 0.45`, and no hover shift.
+- Every control has distinct resting, `:hover`, `:active`, `:focus-visible`, and `:disabled` states that never rely
+  on color alone (combine underline, border weight/color, background fill, or subtle position shift).
+- Mobile tap targets must be at least `44px x 44px` (`min-height: 44px` on buttons, nav links, filter controls,
+  and footer links on touch viewports).
+
+### Header & Mobile Menu Drawer
+
+- Solid `--color-paper` bar with `border-bottom: 1px solid var(--color-rule)` (no blur or transparency).
+  Optional `position: sticky; top: 0; z-index: 20`.
+- Left: wordmark link (`Nazwa Az Zahra`) in `--font-display`, weight `500`. Never use `<h1>` for the navbar brand.
+- Right (`>= 640px`): horizontal text links (`Work`, `About`, `Resume (PDF)`). Active route uses `aria-current="page"`
+  with a `2px solid var(--color-accent)` bottom underline.
+- Mobile (`< 640px`): labeled text button `"Menu"` (`border: 1px solid var(--color-border)`, `--radius-sm`,
+  `min-height: 44px`, `aria-expanded`, `aria-controls`). Opens a full-width `--color-surface` drawer bordered by
+  `--color-rule` listing the same routes as stacked `44px+` rows. Closes on `Escape`, route change, or clicking the
+  toggle again, and returns focus to the `"Menu"` button when closed.
+
+### Buttons & Links
+
+- **Primary button / CTA link:** `--color-accent` background, `--color-paper` text, `1px solid var(--color-accent)`,
+  `--radius-sm`. Hover: `--color-ink` background and border. Active: `transform: translateY(1px)`.
+- **Secondary button / CTA link:** transparent background, `--color-ink` text, `1px solid var(--color-border)`,
+  `--radius-sm`. Hover: `--color-surface` background and `--color-ink` border. Active: `transform: translateY(1px)`.
+- **TextLink:** `--color-ink` (or `--color-accent` for focal links) with `text-decoration: underline`,
+  `text-underline-offset: 0.22em`, `text-decoration-thickness: 1px`. Hover: `text-decoration-thickness: 2px` and
+  color shift to `--color-accent`.
+
+### Filter Controls (Work Page)
+
+- Horizontal wrapping row of `<button type="button" aria-pressed="true|false">` elements with `1px solid var(--color-border)`
+  and `--radius-sm`.
+- Active (`aria-pressed="true"`): `--color-ink` background, `--color-paper` text, `1px solid var(--color-ink)`.
+- Inactive hover: `--color-surface` background, `--color-ink` border.
+
+### Tags & Section Labels
+
+- **SectionLabel:** `--text-label` uppercase in `--color-muted` with tabular index (`01 / SELECTED WORK`), paired with
+  a top `1px solid var(--color-rule)` divider.
+- **Tag:** small-caps `--text-label` in `--color-muted`, either plain text separated by `/` or bordered
+  `1px solid var(--color-rule)` on `--color-surface` with `--radius-sm`. Never pill capsules with status dots.
+
+### Copy-Email Control
+
+- Renders the plain email address (`nazraza0408@gmail.com`) and an explicit action button (`Copy email`) or combined
+  button. On success, updates an `aria-live="polite"` status text inline (`Email copied`) without emoji or floating
+  banners. Falls back to `mailto:nazraza0408@gmail.com` if clipboard access fails.
+
+### Footer
+
+- Separated by a top `1px solid var(--color-rule)`. Editorial colophon layout (2 or 3 asymmetric groups, not a
+  4-column SaaS link tree): owner identity and year, primary + external links (`Work`, `About`, `Resume (PDF)`,
+  `LinkedIn`, `Instagram`, `Email`), and a plain `"Back to top"` link (`href="#top"`). No newsletter form, no dead links.
+
+### Empty & Error States
+
+- **Empty filter state (Work):** plain message naming the empty filter plus a secondary `"Show all work"` button.
+- **NotFound (`*`):** editorial `404` display number, single `<h1>`, one plain sentence, and links to Home and Work.
+
+---
+
+## 7. Motion & Reduced Motion
+
+Match **MOTION 1** strictly. Motion provides immediate control feedback only.
+
+| Token | Value | Usage |
+|---|---|---|
+| `--duration-fast` | `150ms` | Color, background, and border hover/active transitions |
+| `--duration-base` | `220ms` | Link underline transitions, mobile drawer open/close |
+| `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | All allowed state transitions |
+
+- **Allowed:** button/link hover and active transitions, focus ring appearance, mobile drawer open/close, restrained
+  image opacity reveal after load (never hiding above-the-fold hero visuals).
+- **Forbidden:** scroll-triggered animations (AOS, IntersectionObserver reveals), parallax, floating elements,
+  typewriter text, bounce/spring easing, pulsing dots.
+- **Mandatory `base.css` override:**
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
+
+---
+
+## 8. Page Blueprints (RHYTHM 3)
+
+Every page uses `<PageShell>` (skip link to `#main`, `Header`, `<main id="main" tabIndex={-1}>`, `Footer`) and sets a
+unique `<title>` and `<meta name="description">` via React 19 head hoisting.
+
+### Home (`/`)
+
+Five bands, each with a distinct composition (no two adjacent bands share a layout):
+
+1. **Hero (Asymmetric 8/4 editorial opening):**
+   - Left (8 cols): single `<h1>` (`--text-display`), at most two concise supporting sentences (`--text-lead`, max `52ch`),
+     and two explicit actions: primary `"See selected work"` (`/work`) and secondary `"Download resume (PDF)"` (`/Resume.pdf`).
+   - Right (4 cols, aligned to baseline or separated by a 1px vertical/top rule): verified factual metadata only
+     (University, focus areas). No eyebrow badge above the `<h1>`, no welcome splash screen, no availability line until confirmed.
+2. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
+   - Full-width rows separated by `1px solid var(--color-rule)` (NOT a 3-column card grid).
+   - Each featured row combines tabular index (`01`, `02`, `03`), `4:3` `<Figure>` thumbnail, project title, organization,
+     role, and factual impact line. Links to `/work/:slug` only when the project has real case study prose (see `AGENTS.md §8`).
+   - Footer action: `"View all work"` -> `/work`.
+3. **Capabilities (`02 / CAPABILITIES`: recessed `--color-surface` typographic index):**
+   - Disciplines from `src/content/capabilities.js` arranged in clean multi-column typographic lists (tabular index +
+     discipline heading + plain-language service list). No icons, no cards.
+4. **About Teaser (`03 / ABOUT`: asymmetric 5/7 split):**
+   - Left (5 cols): `<Figure ratio="4:5">` portrait slot (renders the recessed typographic placeholder until confirmed).
+   - Right (7 cols): brief factual bio from `src/content/about.js`, core strengths listed cleanly as text, and
+     `"Read more about Nazwa"` -> `/about`.
+5. **Contact Band (`04 / CONTACT`: horizontal ruled band):**
+   - Left (5 cols): calm invitation heading (`<h2>`, no exclamation mark).
+   - Right (7 cols): email address with copy control + `aria-live` confirmation, plus LinkedIn, Instagram, and Resume (PDF).
+
+### Work (`/work`)
+
+- **Header band:** `<h1>` (`Work`) and a single factual lead sentence.
+- **Filter bar:** Discipline filter buttons (`All`, plus active disciplines present in published projects) with
+  `aria-pressed` and a tabular count (`6 projects`).
+- **Project archive:** Ruled editorial rows or 2-column asymmetric list (never identical floating cards). Each item
+  renders `<Figure ratio="4:3">`, organization, discipline tags, title, role, objective, and impact. Projects with
+  full case studies include an explicit link (`Read the <Title> case study`); projects without story prose display
+  their facts inline with no dead link.
+
+### Case Study (`/work/:slug`)
+
+Only reachable for published projects that have real `story.approach` or `story.execution` prose. Unknown slugs or
+summary-only slugs render `NotFound`.
+
+- **Header band:** `"Back to all work"` link, discipline label, `<h1>` title, 1-2 sentence summary, and full-width
+  `16:9` `<Figure>` cover (`loading="eager"`, `fetchPriority="high"`).
+- **Body (Desktop 4-col sticky meta rail + 1-col offset + 7-col prose):**
+  - Left rail: Organization, Role, Disciplines, Year (only if confirmed), external Links (only if `href` is non-empty),
+    and verified Metric cells (`--color-surface`, tabular figures, and visible `note` when present).
+  - Right prose column (`max-width: 62ch`): renders populated `story` stages in fixed order (`Context`, `Problem`,
+    `Approach`, `Execution`, `Outcome`, `Retrospective`) using case study blocks (`Text`, `Image`, `Gallery`, `Video`,
+    `Quote`). Omitted stages render nothing.
+- **End navigation:** link to the next published case study (if one exists) and `"Back to all work"`.
+
+### About (`/about`)
+
+- **Opening split (7/5):** `<h1>` (`About`), factual standfirst, and bio paragraphs (`max-width: 62ch`) alongside a
+  `4:5` portrait `<Figure>`.
+- **Experience & Education:** Clean ruled rows with tabular dates, role/degree, and organization from `experience.js`
+  and `education.js` (sourced strictly from `public/Resume.pdf`). Hide either section completely if its array is empty.
+- **Strengths & Tools:** Plain two-column typographic lists (core strengths and software tools as text, no logo grid
+  and no progress bars).
+- **Action & Contact:** `"Download resume (PDF)"` plus the Contact band.
+
+### Not Found (`*`)
+
+- Editorial frame with `404` (`--text-display`, tabular numerals), `<h1>` (`Page not found`), one concise sentence,
+  and links to Home (`/`) and Work (`/work`).
+
+---
+
+## 9. Image & Placeholder Rules
+
+- **Supported aspect ratios:** `16:9`, `4:3`, `3:2`, `1:1`, `4:5`.
+- **Format & target dimensions** (WebP or AVIF preferred, JPEG fallback):
+
+| Slot | Ratio | Target Size (px) | Loading |
+|---|---|---|---|
+| Case study hero cover | `16:9` | `2400x1350` (min `1600x900`) | `loading="eager"`, `fetchPriority="high"` |
+| Project list thumbnail | `4:3` | `1600x1200` (min `1200x900`) | `loading="lazy"` |
+| Editorial / gallery frame | `3:2` | `1800x1200` | `loading="lazy"` |
+| Portrait / vertical social frame | `4:5` | `1200x1500` | `loading="lazy"` |
+| Square social asset | `1:1` | `1200x1200` | `loading="lazy"` |
+| Social preview (`public/images/og.jpg`) | ~`1.91:1` | `1200x630` | Metadata only |
+
+- **`<Figure>` contract:**
+  - Every image renders inside `<Figure>` with an explicit CSS `aspect-ratio` matching its declared ratio (and `width` /
+    `height` attributes when known) so layout shift is zero (`CLS = 0`).
+  - Images use `object-fit: cover; width: 100%; height: 100%; display: block;` inside an `overflow: hidden` frame with
+    `border-radius: var(--radius-none)`.
+- **Typographic cover / missing-image placeholder:**
+  - When `src` is omitted or an image fails to load (`onError`), `<Figure>` renders a recessed `--color-surface` frame
+    bordered by `1px solid var(--color-rule)` displaying clean editorial slot metadata (for example: index/title or
+    slot name + `4:3 / 1600x1200`) in `--text-label` / `--color-muted`.
+  - Never display broken image icons, generic stock photos, or AI-generated mockups/portraits.
+
+---
+
+## 10. Hard Visual Bans
+
+For copy, buzzword, and content-truth bans, see `AGENTS.md §7` and `AGENTS.md §9`. Visually, do not introduce:
+
+- Glassmorphism (`backdrop-filter`), gradient backgrounds (`linear-gradient`, `radial-gradient`), mesh gradients,
+  gradient blobs, neon glows, or gradient text.
+- Card, button, navbar, or modal shadows (`box-shadow` is allowed only as `box-shadow: none`).
+- Dark mode toggles, `data-theme` attributes, or inverted palettes.
+- Scroll-animation libraries (AOS), scroll-jacking, parallax, typewriter hero text, or pulsing decorative dots.
+- FontAwesome CDN, Lucide icon walls, emoji as UI icons, or icon-in-circle feature grids.
+- Pill-shaped cards, eyebrow capsule badges above headlines, tool-logo image walls, or skill-percentage bars.
+- Centered-everything layouts or identical 3-column card grids repeated across sections.
