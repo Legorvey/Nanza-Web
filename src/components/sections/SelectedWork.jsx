@@ -10,7 +10,7 @@ import { workCopy } from '../../content/interface.js';
 export function SelectedWork({ projects = [] }) {
   if (!projects.length) return null;
   return (
-    <section id="selected-work" tabIndex={-1} className="selected-work section rule-top">
+    <section id="selected-work" tabIndex={-1} className="selected-work section">
       <Container>
         <div className="selected-work__header">
           <div>

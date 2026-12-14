@@ -1,3 +1,10 @@
+.selected-work {
+  padding-top: clamp(2.5rem, 5vw, 5rem);
+  background:
+    radial-gradient(ellipse 72vw 22rem at top left, #f2bccb88, transparent),
+    linear-gradient(to bottom, #fff9f5, var(--color-paper) 28rem);
+}
+
 .selected-work__header {
   display: flex;
   flex-wrap: wrap;

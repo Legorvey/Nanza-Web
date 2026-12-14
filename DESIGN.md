@@ -250,11 +250,15 @@ unique `<title>` and `<meta name="description">` via React 19 head hoisting.
 
 Five bands, each with a distinct composition (no two adjacent bands share a layout):
 
-1. **Phase 2.1 hero.** The owner approved the Phase 2 typographic direction. Center the two-part Newsreader
+1. **Phase 2.2 hero.** The owner approved the Phase 2 typographic direction. Center the two-part Newsreader
    headline in the initial viewport with an italic closing phrase, warm ivory paper and the existing bottom-left
    blush gradient. The masthead uses the viewport width with 4.5vw side gutters and a 16px minimum.
    The opening contains the name, Work, About and the headline. Selected work begins below the fold.
    The headline settles over 650ms and rests immediately under reduced motion.
+   The Phase 2.2 study frames the headline with a print swatch fan and a film fragment at opposite edges.
+   Narrow layouts retain two swatches and two frames. Both objects stay static and decorative.
+   Match the blush and ivory across the fold, then fade to the project archive paper.
+
 
 2. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
    - Full-width rows separated by `1px solid var(--color-rule)` (NOT a 3-column card grid).

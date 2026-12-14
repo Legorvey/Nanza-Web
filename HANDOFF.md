@@ -1,4 +1,14 @@
-# Phase 2.1 hero review
+# Phase 2.2 owner review
+
+The production hero retains the approved headline, entrance and masthead. A print swatch fan and a cropped film strip reference branding and content production. CSS draws each object at the outer edge. The objects ignore pointer input and are hidden from screen readers. Both simplify on small screens.
+
+The blush gradient has the same horizontal radius and source color on both sides of the fold. The incoming wash fades over the Selected Work opening into the existing paper. A shorter top inset brings the archive heading forward. The existing project entrance runs on its original scroll controller.
+
+[Desktop](screenshots/phase-2.2/desktop.png) ? [Mobile](screenshots/phase-2.2/mobile.png) ? [Mid-scroll](screenshots/phase-2.2/transition.png) ? [Recording](screenshots/phase-2.2/hero-to-work.webm)
+
+Chromium checked 360?800, 390?844, 768?1024, 1280?800, 1440?900 and 1920?1080. At all sizes the headline was centered, navigation reached Work and About and returned home, the document fit horizontally, and Selected Work started at the viewport boundary. Reduced motion disabled the entrance. Browser error checks, lint and production build passed. The new edge treatments await owner visual review.
+
+## Archived Phase 2.1 review
 
 The owner approved the typographic direction at `1a1b901`. The homepage now opens with the name, Work and About above the centered Newsreader headline. The 650ms entrance runs directly on the heading. The masthead spans the viewport with 4.5vw side padding and a 16px minimum.
 
