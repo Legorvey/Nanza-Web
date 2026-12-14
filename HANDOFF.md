@@ -1,6 +1,12 @@
-# Nazwa portfolio · Phase 1 owner review
+# Phase 2 production hero review
 
-## Decision pending
+Open the homepage on the local dev server. The owner rejected the three Phase 1 compositions. This revision starts from the production headline and reduces the opening to one introduction and an in-page link.
+
+[Desktop](screenshots/phase-2/desktop.png) ? [Mobile](screenshots/phase-2/mobile.png) ? [Motion recording](screenshots/phase-2/hero.webm)
+
+Lint and production build passed. Chromium placed the first pixel of Selected work at the viewport boundary at 360?800, 390?844, 768?1024, 1280?800, 1440?900 and 1920?1080. All six checks found the CTA inside the viewport, Work and About visible, and zero document overflow. Enter on the CTA scrolled to the project section and moved focus there. Reduced motion disabled the introduction animation. Owner visual approval is pending.
+
+## Archived Phase 1 handoff
 
 Review the three development routes in motion and select the composition, portrait crop and transition to carry forward. The owner approved a warm editorial direction with Fashion Editorial at 50%, Creative Journal at 35% and Contemporary Creative Studio at 15%. These weights describe the mood. Each hero remains a proposal.
 

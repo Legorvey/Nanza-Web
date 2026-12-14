@@ -50,7 +50,7 @@ export function Header() {
   };
 
   return (
-    <header id="top" className="site-header">
+    <header id="top" className={pathname === "/" ? "site-header site-header--home" : "site-header"}>
       <Container className="site-header__inner">
         <Link to="/" viewTransition={supportsPageTransition()} className="site-wordmark">
           {siteConfig.name}
@@ -79,7 +79,7 @@ export function Header() {
                 )}
               </li>
             ))}
-            <li>
+            {pathname !== "/" && <li>
               <a
                 href={siteConfig.resume.href}
                 target="_blank"
@@ -89,7 +89,7 @@ export function Header() {
                 {siteConfig.resume.label}
                 <span className="sr-only">{layoutCopy.newTab}</span>
               </a>
-            </li>
+            </li>}
           </ul>
         </nav>
 

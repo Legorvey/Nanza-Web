@@ -193,3 +193,13 @@
     display: none;
   }
 }
+
+.site-header--home {
+  background: #fff9f5;
+  --color-ink: #402c35;
+  border-bottom: 0;
+}
+.site-header--home .site-nav { display: block; }
+.site-header--home .site-nav__list { gap: clamp(.75rem, 3vw, 2rem); }
+.site-header--home .site-nav__link { min-width: 44px; justify-content: center; }
+.site-header--home .menu-toggle, .site-header--home .mobile-nav { display: none; }

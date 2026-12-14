@@ -26,10 +26,10 @@ export const siteConfig = {
     { label: 'About', to: '/about' },
   ],
   home: {
-    headline: 'From brand ideas to public conversations.',
+    selectedWork: 'Selected work',
     headlinePhrases: ['From brand ideas', 'to public conversations.'],
     subheadline:
-      'I’m Nazwa, a Communication Science student at Telkom University. My work spans marketing, branding, content production, and community campaigns.',
+      'I study Marketing Communication at Telkom University. My work ranges from branding a matcha business to producing news for IKOM Channel.',
     ctaPrimary: 'See selected work',
     ctaSecondary: 'Download resume (PDF)',
     contactHeading: 'Have a role or project in mind?',

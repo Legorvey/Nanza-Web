@@ -20,7 +20,7 @@ The production components and page blueprints in sections 4 to 9 document the ex
 the studies have their own responsive composition, type scale and motion within the shared font and
 accessibility system. The owner will select a direction after browser review.
 
-## 2. Experimental studies
+## 2. Phase 1 studies (archived after owner review)
 
 - Fashion Editorial pairs a large two-line name with a masked portrait and a quieter project credit.
 - Creative Journal places a greeting alongside a portrait, with gentle depth as the project image enters.
@@ -250,12 +250,10 @@ unique `<title>` and `<meta name="description">` via React 19 head hoisting.
 
 Five bands, each with a distinct composition (no two adjacent bands share a layout):
 
-1. **Hero (Asymmetric 8/4 editorial opening):**
-   - Left (8 cols): single `<h1>` (`--text-display`), at most two concise supporting sentences (`--text-lead`, max `52ch`),
-     and two explicit actions: primary `"See selected work"` (`/work`) and secondary `"Download resume (PDF)"` (`/Resume.pdf`).
-   - Right (4 cols, aligned to baseline or separated by a 1px vertical/top rule): verified factual metadata only
-     (University, focus areas). The approved SVG discipline index may link to Work filters. No eyebrow badge
-     above the `<h1>`, no welcome splash screen, no availability line until confirmed.
+1. **Phase 2 hero, pending owner review.** The homepage masthead shows the name, Work and About at every width.
+   Center the existing headline on warm ivory with a diffuse blush corner. Follow it with one brief introduction
+   and a text link to selected work. Use the available viewport below the masthead. The hero needs no portrait,
+   metadata rail or separator. Use a single restrained entrance with a static reduced-motion state.
 2. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
    - Full-width rows separated by `1px solid var(--color-rule)` (NOT a 3-column card grid).
    - Each featured row combines tabular index (`01`, `02`, `03`), `4:3` `<Figure>` thumbnail, project title, organization,
