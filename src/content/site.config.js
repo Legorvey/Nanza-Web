@@ -26,10 +26,7 @@ export const siteConfig = {
     { label: 'About', to: '/about' },
   ],
   home: {
-    selectedWork: 'Selected work',
     headlinePhrases: ['From brand ideas', 'to public conversations.'],
-    subheadline:
-      'I study Marketing Communication at Telkom University. My work ranges from branding a matcha business to producing news for IKOM Channel.',
     ctaPrimary: 'See selected work',
     ctaSecondary: 'Download resume (PDF)',
     contactHeading: 'Have a role or project in mind?',

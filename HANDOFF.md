@@ -1,4 +1,14 @@
-# Phase 2 production hero review
+# Phase 2.1 hero review
+
+The owner approved the typographic direction at `1a1b901`. The homepage now opens with the name, Work and About above the centered Newsreader headline. The 650ms entrance runs directly on the heading. The masthead spans the viewport with 4.5vw side padding and a 16px minimum.
+
+[Desktop](screenshots/phase-2.1/desktop.png) ? [Mobile](screenshots/phase-2.1/mobile.png)
+
+Chromium verified the rendered headline center, equal navigation gutters, zero document overflow and the next section beginning exactly at the fold across 360?800, 390?844, 768?1024, 1280?800, 1440?900 and 1920?1080. Work and About opened their routes and the brand returned home at every size. Reduced motion disabled the entrance. Console and page-error checks were clear. The obsolete hero GSAP selectors were removed. Lint and production build passed.
+
+The supplied 817?1075 formal portrait is retained at its original path for future About and professional profile work. The hero uses typography only.
+
+## Archived Phase 2 review
 
 Open the homepage on the local dev server. The owner rejected the three Phase 1 compositions. This revision starts from the production headline and reduces the opening to one introduction and an in-page link.
 

@@ -50,11 +50,6 @@ export function useImmersiveMotion(rootRef, route) {
           },
         });
       });
-      const aside = root.querySelector('.hero__aside');
-      if (aside) gsap.to(aside, {
-        y: -55, ease: 'none',
-        scrollTrigger: { trigger: aside.closest('.hero'), start: 'top top', end: 'bottom top', scrub: 0.8 },
-      });
     }, root);
 
     media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', (context) => {

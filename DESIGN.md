@@ -18,7 +18,7 @@ scrapbook props, badges and simulated memorabilia.
 
 The production components and page blueprints in sections 4 to 9 document the existing site. In Phase 1
 the studies have their own responsive composition, type scale and motion within the shared font and
-accessibility system. The owner will select a direction after browser review.
+accessibility system. The owner subsequently approved the production hero direction at 1a1b901. Section 8 records its refinement.
 
 ## 2. Phase 1 studies (archived after owner review)
 
@@ -250,10 +250,12 @@ unique `<title>` and `<meta name="description">` via React 19 head hoisting.
 
 Five bands, each with a distinct composition (no two adjacent bands share a layout):
 
-1. **Phase 2 hero, pending owner review.** The homepage masthead shows the name, Work and About at every width.
-   Center the existing headline on warm ivory with a diffuse blush corner. Follow it with one brief introduction
-   and a text link to selected work. Use the available viewport below the masthead. The hero needs no portrait,
-   metadata rail or separator. Use a single restrained entrance with a static reduced-motion state.
+1. **Phase 2.1 hero.** The owner approved the Phase 2 typographic direction. Center the two-part Newsreader
+   headline in the initial viewport with an italic closing phrase, warm ivory paper and the existing bottom-left
+   blush gradient. The masthead uses the viewport width with 4.5vw side gutters and a 16px minimum.
+   The opening contains the name, Work, About and the headline. Selected work begins below the fold.
+   The headline settles over 650ms and rests immediately under reduced motion.
+
 2. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
    - Full-width rows separated by `1px solid var(--color-rule)` (NOT a 3-column card grid).
    - Each featured row combines tabular index (`01`, `02`, `03`), `4:3` `<Figure>` thumbnail, project title, organization,
@@ -313,6 +315,8 @@ summary-only slugs render `NotFound`.
 ---
 
 ## 9. Image & Placeholder Rules
+
+For future About and professional profile work, use the supplied `public/images/nazwa-formal-portrait.png` at its native 817:1075 aspect ratio. Preserve the original facial appearance.
 
 - **Supported aspect ratios:** `16:9`, `4:3`, `3:2`, `1:1`, `4:5`.
 - **Format & target dimensions** (WebP or AVIF preferred, JPEG fallback):
