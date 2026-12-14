@@ -5,8 +5,11 @@ Operating rules for AI coding agents working on the Nazwa Az Zahra portfolio (`N
 Read this file, then `DESIGN.md`, before any edit. `AGENTS.md` covers process, content truth, and copy.
 `DESIGN.md` covers everything visual. If the two ever disagree, stop and ask the owner. Do not pick one yourself.
 
-> **Status: target spec, not built yet.** Section 4 describes the repository as it is today. Sections 5 to 7
-> describe what to build and in what order. Do not assume a file in the target map exists until you have created it.
+**Current phase.** The routed portfolio is built. Phase 1 explores three development-only hero routes.
+The production homepage retains its existing presentation during review. The owner approved the
+direction in DESIGN.md, including selective corner gradients. Each composition requires visual review.
+Keep the existing stack and dependency set. Sections 4 to 6 record the original rebuild.
+Use current files when verifying content or architecture. HANDOFF.md records this phase's scope and checks.
 
 ---
 
@@ -25,7 +28,7 @@ The test before calling anything done:
 **Known facts** (these come from the current site. Use them, do not embellish them):
 
 - Name: Nazwa Az Zahra.
-- Communication Science student at Telkom University.
+- Communication Science student at Telkom University specializing in Marketing Communication.
 - Work so far spans marketing, branding, content production, and community campaigns (see the 6 projects in
   `src/components/Projects.jsx`).
 - Strengths she lists: Content Planning, Branding, Marketing, Copywriting, Scriptwriting, Project Management,
@@ -39,7 +42,7 @@ The test before calling anything done:
 - `[TODO: confirm]` HR / Human Capital as a discipline. No current project shows it. Leave it out until she confirms.
 - `[TODO: confirm]` Current availability. The old site says "Available for Q3 2026 Internships", which is out of date.
   Render no availability line until she confirms.
-- `[TODO: confirm]` Project years, and a portrait photo.
+- `[TODO: confirm]` Project years. The existing portrait is authorized for the development studies.
 
 **Audience:** recruiters, hiring managers, agencies, and HR leads. They skim. Most of them decide within
 30 seconds based on what she did, for whom, and what changed as a result.
@@ -229,10 +232,11 @@ Do not report "done" until all of these pass. List the evidence in your final re
   $files = Get-ChildItem -Path src, index.html -Recurse -File
   Select-String -Path $files -Pattern "—"
   Select-String -Path $files -Pattern "\b(passionate|driven|results-oriented|dynamic|storyteller|creative space|out-of-the-box|thrive|fast-paced|impactful|amazing|touch of elegance|unlock|elevate|craft|journey|synergy|leverage|seamless|cutting-edge|innovative|world-class|explore my works|learn more|get started|discover)\b"
-  Select-String -Path ($files + (Get-Item package.json)) -Pattern "aos|font-awesome|fontawesome|fonts\.googleapis|backdrop-filter|data-theme|linear-gradient|radial-gradient"
+  Select-String -Path ($files + (Get-Item package.json)) -Pattern "aos|font-awesome|fontawesome|fonts\.googleapis|backdrop-filter|data-theme"
   Select-String -Path (Get-ChildItem -Path src -Recurse -File) -Pattern "box-shadow"
   Select-String -Path (Get-ChildItem -Path src/components, src/pages -Recurse -File) -Pattern 'href="#"|\[TODO|\[METRIC|🚀|📋|✅'
   ```
+  Review gradient declarations against DESIGN.md section 3.
   `box-shadow` is allowed only as `box-shadow: none`. Verify `"data-driven"` does not appear unless paired directly with sourced data.
 - [ ] Keyboard only: Tab through every page. Every control is reachable, the focus ring is visible, the menu opens
   and closes with Escape, and the skip link works.

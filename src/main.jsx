@@ -13,7 +13,17 @@ import './styles/layout.css';
 import './styles/motion.css';
 import App from './App.jsx';
 
-const router = createBrowserRouter([{ path: '*', element: <App /> }]);
+const studyRoutes = import.meta.env.DEV
+  ? ['editorial', 'journal', 'studio'].map(variant => ({
+      path: '/prototype/' + variant,
+      hydrateFallbackElement: <></>,
+      lazy: async () => {
+        const { default: HeroStudy } = await import('./prototypes/HeroStudy.jsx');
+        return { element: <HeroStudy key={variant} variant={variant} /> };
+      },
+    }))
+  : [];
+const router = createBrowserRouter([...studyRoutes, { path: '*', element: <App /> }]);
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

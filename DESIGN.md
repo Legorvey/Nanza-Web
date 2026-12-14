@@ -8,66 +8,44 @@ Every UI component, layout, and stylesheet in this repository must follow this s
 
 ---
 
-## 1. Design Read & Dials
+## 1. Approved direction
 
-Editorial communications portfolio for recruiters, hiring managers, agencies, and HR leads, styled like a
-print brand book and monograph.
+Fashion Editorial (50%), Creative Journal (35%) and Contemporary Creative Studio (15%) guide the mood.
+Give one subject the most space in each composition. Use the owner's photography, expressive Newsreader
+display sizes, occasional italic emphasis and IBM Plex Sans for a clear professional introduction.
+Space, alignment and a single purposeful transition should establish the rhythm. Omit ornamental indices,
+scrapbook props, badges and simulated memorabilia.
 
-**Dials: ENERGY 2 / RHYTHM 3 / MOTION 3**
+The production components and page blueprints in sections 4 to 9 document the existing site. In Phase 1
+the studies have their own responsive composition, type scale and motion within the shared font and
+accessibility system. The owner will select a direction after browser review.
 
-- **ENERGY 2 (Balanced):** Quiet confidence. Oversized serif headlines, tabular index markers, and crisp
-  structure carry the page instead of decorative effects.
-- **RHYTHM 3 (Varied):** Sections alternate composition deliberately so no two consecutive sections share
-  the same layout pattern (see §8).
-- **MOTION 3 (Expressive editorial choreography):** Page-turn navigation, repeatable heading and image
-  entrances, bounded image parallax, floating image hover responses, and filter reflow. The owner explicitly
-  approved this stronger direction after finding MOTION 2 too subtle. Keep the paper, typography, and real
-  content as the identity. Lenis is retained. Follow the Anti Slop purpose and accessibility gates in §7.
+## 2. Experimental studies
 
-### Identity Motif
+- Fashion Editorial pairs a large two-line name with a masked portrait and a quieter project credit.
+- Creative Journal places a greeting alongside a portrait, with gentle depth as the project image enters.
+- Contemporary Creative Studio treats the name as a wide typographic masthead and moves the next title with scroll.
 
-Three consistent print devices tie every page together:
+Each route has one hero and a short project section. Preserve native touch and keyboard scrolling.
+Use a scoped GSAP timeline and the existing Lenis clock. Reduced motion shows the resting composition.
+The typography, crops, sequencing and layouts above are proposals.
 
-1. **Tabular index numbers** (`01`, `02`, `03`) marking sections and featured projects.
-2. **1px horizontal hairline rules** (`--color-rule`) organizing content bands instead of boxed cards.
-3. **Asymmetric splits** (`4/8`, `5/7`, sticky metadata rails) with strong left alignment and generous margins.
+## 3. Approved palette and contrast
 
----
+Use Warm Ivory (#FFF9F5) for paper, Blush Pink (#F2BCCB) for expressive areas, Soft Peach (#F4D3BD)
+for secondary warmth, Dark Ink (#402C35) for text and Rose (#B84E69) for selective emphasis.
+A diffuse corner gradient may fade from blush or peach into ivory. Preserve original image colors.
+Avoid full-page animated filters, gradients on type, glowing blobs and repeated gradient panels.
 
-## 2. Theme Decision
+| Foreground | Ivory | Blush | Peach |
+|---|---:|---:|---:|
+| Dark Ink | 12.35:1 | 7.87:1 | 9.14:1 |
+| Functional rose #85374E | 7.58:1 | 4.83:1 | 5.61:1 |
+| Rose | 4.64:1 | 2.96:1 | 3.44:1 |
 
-**Single warm-light theme. No dark mode toggle.**
-
-- Editorial print and brand-book portfolios read with the highest authority on warm cotton paper stock.
-- Removing the theme toggle avoids split-focus maintenance, eliminates the previous inverted dark palette,
-  and keeps project photography predictable across case studies.
-- Do not render `data-theme`, dark-mode media overrides, or theme-switch controls.
-
----
-
-## 3. Color Palette (WCAG AA Verified)
-
-Four core palette roles (`paper`, `surface`, `ink`, `accent`) plus three supporting neutrals (`muted`, `rule`, `border`).
-Do not introduce extra hues.
-
-| Token | Value | Role | Verified Contrast |
-|---|---|---|---|
-| `--color-paper` | `#F7F3ED` | Primary page background (warm cotton stock) | Base surface |
-| `--color-surface` | `#EFE9DF` | Recessed surface (image placeholders, callout bands, metric cells, mobile menu) | Tonal step of paper |
-| `--color-ink` | `#1E1714` | Primary text, headings, strong rules, primary button hover fill | `15.99:1` on paper, `14.64:1` on surface (AAA) |
-| `--color-accent` | `#794A34` | Warm umber brand anchor (primary CTA fill, active nav underline, focus ring) | `6.68:1` on paper, `6.12:1` on surface, `6.68:1` paper-on-accent (AA+) |
-| `--color-muted` | `#6A5D55` | Secondary copy, captions, metadata labels, indices | `5.74:1` on paper, `5.25:1` on surface (AA) |
-| `--color-rule` | `rgba(30, 23, 20, 0.14)` | Decorative 1px editorial hairlines and section dividers | Structural only (non-interactive) |
-| `--color-border` | `#877970` | Interactive control borders (secondary buttons, filter buttons, inputs) | `3.80:1` on paper, `3.48:1` on surface (WCAG 1.4.11 PASS) |
-
-### Usage Rules
-
-- Use `--color-accent` sparingly (at most one deliberate focal accent per viewport). Never apply accent color to
-  every heading, rule, and badge at once.
-- Focus rings use `outline: 2px solid var(--color-accent); outline-offset: 3px;` on `:focus-visible` (`6.68:1`
-  against paper, `6.12:1` against surface). Never remove focus outlines without replacing them.
-
----
+Ratios use WCAG relative luminance. Use ink or functional rose for reading and a visible 2px focus
+outline on all three surfaces. Keep touch controls at least 44px on each axis. The palette is scoped
+to preview routes until the owner approves integration.
 
 ## 4. Typography
 
@@ -367,7 +345,7 @@ summary-only slugs render `NotFound`.
 
 For copy, buzzword, and content-truth bans, see `AGENTS.md §7` and `AGENTS.md §9`. Visually, do not introduce:
 
-- Glassmorphism (`backdrop-filter`), gradient backgrounds (`linear-gradient`, `radial-gradient`), mesh gradients,
+- Glassmorphism (`backdrop-filter`), mesh gradients,
   gradient blobs, neon glows, or gradient text.
 - Card, button, navbar, or modal shadows (`box-shadow` is allowed only as `box-shadow: none`).
 - Dark mode toggles, `data-theme` attributes, or inverted palettes.

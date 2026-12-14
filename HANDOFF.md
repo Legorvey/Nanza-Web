@@ -1,0 +1,46 @@
+# Nazwa portfolio · Phase 1 owner review
+
+## Decision pending
+
+Review the three development routes in motion and select the composition, portrait crop and transition to carry forward. The owner approved a warm editorial direction with Fashion Editorial at 50%, Creative Journal at 35% and Contemporary Creative Studio at 15%. These weights describe the mood. Each hero remains a proposal.
+
+Run `npm run dev` and open the links below on the server's reported port. The production build uses the existing homepage and 404.
+
+| Development preview | Composition and movement | Browser evidence |
+|---|---|---|
+| [Fashion Editorial](http://127.0.0.1:5173/prototype/editorial) | The surname hangs below the oversized first name in italic. A blush corner frames the portrait on the opposite page edge. A short cover wipe opens the photograph. Scroll settles the project artwork and raises the credit beside it. | [Desktop](screenshots/phase-1/editorial-desktop.png) · [Mobile](screenshots/phase-1/editorial-mobile.png) · [Scroll](screenshots/phase-1/editorial-transition.png) |
+| [Creative Journal](http://127.0.0.1:5173/prototype/journal) | A slightly tilted, tall portrait sits beside a first-person greeting. On mobile the two stay together above the introduction. Small portrait drift, a settling peach corner and an incoming project image carry the eye down the page. | [Desktop](screenshots/phase-1/journal-desktop.png) · [Mobile](screenshots/phase-1/journal-mobile.png) · [Scroll](screenshots/phase-1/journal-transition.png) |
+| [Contemporary Creative Studio](http://127.0.0.1:5173/prototype/studio) | IBM Plex Sans and Newsreader share a wide masthead. The name settles from opposite sides above a close portrait and professional introduction. The next title moves horizontally as its rose rule extends with scroll. | [Desktop](screenshots/phase-1/studio-desktop.png) · [Mobile](screenshots/phase-1/studio-mobile.png) · [Scroll](screenshots/phase-1/studio-transition.png) |
+
+Sirnik's opening separates small navigation and supporting text from one dominant statement, then gives the next statement room to assemble during scroll. The studies use that pacing principle with Nazwa's own name, portrait and MiMu credit. Reference reviewed in live Chromium. [Sirnik](https://www.sirnik.co/)
+
+## Repository and implementation
+
+The initial tree was clean on `dev`. React 19 and Vite 8 use React Router, self-hosted Newsreader and IBM Plex Sans, CSS custom properties and a content-driven six-project archive. PageShell owns production navigation, focus, Lenis and immersive motion. The shared scroll utility advances Lenis from GSAP's ticker and forwards scroll to ScrollTrigger.
+
+The preview routes are lazy-loaded siblings of the production route under a Vite development guard. Each mounts the existing scroll utility once and owns its scoped GSAP media context. Unmount and motion-preference changes revert the timelines. The base layout is visible without GSAP. Project artwork uses its full original 800 × 450 frame. The portrait uses proportional crops of the 902 × 1414 source.
+
+| Changed path | Purpose |
+|---|---|
+| AGENTS.md | Current phase, content authorization and gradient verification |
+| DESIGN.md | Approved palette, contrast and scope, experimental compositions |
+| src/main.jsx | Development-only route registration |
+| src/content/heroStudies.js | English preview copy |
+| src/prototypes/HeroStudy.jsx | Preview markup, motion and section navigation |
+| src/prototypes/studies.css | Scoped layout, typography, masks and responsive states |
+| screenshots/phase-1/ | Nine Chromium screenshots linked above |
+| HANDOFF.md | Review record |
+
+## Verification
+
+- Baseline and final `npm run lint` and `npm run build` passed without warnings. The final production JS and CSS filenames and content hashes matched baseline. No dependency changes.
+- All three previews passed Chromium at 1440 × 900, 1280 × 800, 768 × 1024, 390 × 844, 360 × 800 and 1920 × 1080. Checks included document and text overflow, loaded images, heading count, native document flow and wheel scrolling. Desktop, mobile and mid-scroll screenshots were inspected.
+- Keyboard Tab reached all seven links in order on each preview with visible outlines. Skip link moved focus to main. Brand opened Home. Work and About opened their respective routes. Selected work moved focus and scroll to the project. View all work opened the archive. Email Nazwa exposed the approved mailto address. OS mail-client delivery was outside the browser test.
+- Direct section hashes reached the project. Scroll in both directions worked. StrictMode produced one active ScrollTrigger in Editorial and Studio and two in Journal, as designed. Changing to reduced motion removed all study triggers. Sixty animation-frame intervals sampled during each desktop wheel action had zero intervals above 50ms. This is a local Chromium observation. Lighthouse and Web Vitals were not measured.
+- Functional rose contrast against ivory, blush and peach measured 7.58, 4.83 and 5.61 to one respectively. Ink measured 12.35, 7.87 and 9.14 to one. Ratios and usage are documented in DESIGN.md.
+- Final development route and navigation checks reported zero console warnings or errors. Home, Work, About, a summary-only project URL and an unknown URL rendered with one heading. Production mobile menu opened, Escape restored button focus, each Work filter selected correctly and the resume returned HTTP 200. All three production preview paths rendered Page not found.
+- The 1440 × 900 reduced-motion homepage screenshot was byte-identical before and after. Production JS/CSS hashes also matched for the normal-motion code. The initial preview checks exposed a Lenis anchor issue and a lazy-router warning. Both were fixed and the checks repeated.
+
+## Open items
+
+Only MiMu has project artwork. The other five projects and the social preview image still need assets. PLACEHOLDERS.md tracks those items and unresolved content. The supplied portrait is authorized for these experiments. The owner will choose its final treatment. Updated CV and portfolio database synchronization belong to the next content phase. Browser QA used Chromium emulation. Physical-device, Firefox and Safari results are unverified.
