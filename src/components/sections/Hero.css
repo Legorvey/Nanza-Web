@@ -19,65 +19,41 @@
 }
 .hero h1 em { display: block; font-weight: inherit; }
 
-/* A pivoted print swatch book and a short piece of film stock. */
-.hero-swatches, .hero-film {
+/* Ink washes and fine hatching share the paper colour across both drawings. */
+.hero-art {
+  --ink: #49363d;
+  --rose: #a76f7a;
+  --blush: #edbfca;
+  --peach: #f1d2bc;
+  --paper: #fff7ed;
   position: absolute;
+  bottom: clamp(1rem, 2.3vh, 1.8rem);
+  width: min(30vw, 52vh);
+  height: auto;
   pointer-events: none;
-  color: #79505e;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.hero-swatches {
-  left: 5vw;
-  top: 20%;
-  width: clamp(32px, 3.5vw, 60px);
-  aspect-ratio: 1 / 2.5;
-  rotate: -19deg;
+.hero-art--left { left: 1.4vw; }
+.hero-art--right { right: 1.4vw; }
+.hero-art .nib { fill: none; stroke-width: 1.15; }
+.art-placement { transform: var(--placement); }
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero-art { width: min(36vw, 51vh); }
 }
-.hero-swatches i {
-  position: absolute;
-  inset: 0;
-  background: #fff9f5;
-  border: 1px solid;
-  transform-origin: 50% 88%;
+
+@media (max-width: 640px) {
+  .hero-art { width: min(47vw, 50vh); bottom: 2.3vh; }
+  .hero-art--left { left: 0; }
+  .hero-art--right { right: 0; }
+  .art-wide { display: none; }
+  .art-placement { transform: var(--compact); }
 }
-.hero-swatches i::before {
-  content: '';
-  position: absolute;
-  inset: 4% 8% 26%;
-  background: var(--chip);
-}
-.hero-swatches i:nth-child(1) { --chip: #d4b5a7; rotate: -22deg; }
-.hero-swatches i:nth-child(2) { --chip: #f4d3bd; }
-.hero-swatches i:nth-child(3) { --chip: #efbdcc; rotate: 22deg; }
-.hero-swatches i:last-child::after {
-  content: '';
-  position: absolute;
-  left: 45%;
-  bottom: 9%;
-  width: 10%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: currentColor;
-}
-.hero-film {
-  right: -1rem;
-  bottom: 22%;
-  width: clamp(112px, 11vw, 190px);
-  display: flex;
-  gap: 4%;
-  padding: 5px 3px;
-  border-block: 3px dotted currentColor;
-  outline: 1px solid currentColor;
-  outline-offset: 1px;
-  rotate: -17deg;
-  opacity: .64;
-}
-.hero-film i { flex: 1; aspect-ratio: 4 / 3; border: 1px solid; background: #f4d3bd55; }
-.hero-film i:nth-child(2) { background: #f2bccb66; }
-@media (max-width: 700px), (max-height: 550px) {
-  .hero-swatches { width: 24px; left: 8%; top: 9%; }
-  .hero-swatches i:first-child, .hero-film i:last-child { display: none; }
-  .hero-film { width: 70px; bottom: 11%; padding-block: 3px; border-width: 2px; }
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero h1 { animation: hero-settle 650ms ease-out; }
   @keyframes hero-settle {

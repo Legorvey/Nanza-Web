@@ -250,13 +250,25 @@ unique `<title>` and `<meta name="description">` via React 19 head hoisting.
 
 Five bands, each with a distinct composition (no two adjacent bands share a layout):
 
-1. **Phase 2.2 hero.** The owner approved the Phase 2 typographic direction. Center the two-part Newsreader
+1. **Phase 2.3 hero, artwork under owner review.** The owner approved the Phase 2 typographic direction. Center the two-part Newsreader
    headline in the initial viewport with an italic closing phrase, warm ivory paper and the existing bottom-left
    blush gradient. The masthead uses the viewport width with 4.5vw side gutters and a 16px minimum.
    The opening contains the name, Work, About and the headline. Selected work begins below the fold.
    The headline settles over 650ms and rests immediately under reduced motion.
-   The Phase 2.2 study frames the headline with a print swatch fan and a film fragment at opposite edges.
-   Narrow layouts retain two swatches and two frames. Both objects stay static and decorative.
+   Frame the lower left with a camera and wrist strap over a printed magazine, swatch fan and open planning
+   notebook. A pencil crosses the gutter and a curled strip of film brings the eye back across the paper.
+   On the right, a glass of iced matcha sits beside an open envelope. A phone feed, reporting microphone and
+   folded retail carton rise behind it. Use the small MiMu profile mark from the owner's campaign image on
+   the cup. The carton is an unbranded illustration. Keep matcha green local to the drink.
+   Give each drawing a heavier silhouette and finer interior marks for materials such as wire mesh, print
+   stipple and page edges. Use warm paper, flat blush and peach washes and asymmetrical overlaps.
+   Start each side at 30vw on desktop and constrain its height in short windows. At 640px and below,
+   recompose the camera, swatches and film opposite the cup, microphone and envelope at larger relative scales.
+   Keep the drawings decorative and clear of the masthead, headline and fold.
+   The headline leads. Start assembling objects 320ms later, back to front, with a 75ms stagger.
+   Fine mouse input moves foreground objects slightly farther than paper in the back. Objects rest between
+   inputs. As Selected Work enters, move both drawings outward and down and fade them with scroll progress.
+   Scrolling back restores both. Reduced motion uses the complete, static drawings.
    Match the blush and ivory across the fold, then fade to the project archive paper.
 
 

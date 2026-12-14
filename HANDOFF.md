@@ -1,4 +1,58 @@
-# Phase 2.2 owner review
+# Phase 2.3 owner review
+
+The production homepage on local `dev` now frames the approved headline with two original ink-and-pastel still lifes. Owner visual approval is pending.
+
+[Desktop](screenshots/phase-2.3/desktop.png) · [Mobile](screenshots/phase-2.3/mobile.png) · [Both drawings at 2×](screenshots/phase-2.3/artwork-close-up.png) · [Opening](screenshots/phase-2.3/opening.webm) · [Scroll to Selected Work and back](screenshots/phase-2.3/hero-to-selected-work.webm)
+
+### Artwork review
+
+The reference builds two steep silhouettes that taper toward a clear central reading area. Here the camera strap and curling film make a low sweep across the open notebook. On the opposite side the microphone rises above the carton, while the cup and letter bring weight toward the foreground. The drawings use ink, warm paper, flat colour, mesh and limited stippling. [Purplethumb reference](https://www.awwwards.com/inspiration/hero-section-purplethumb-design-studio)
+
+The magazine has a two-colour printed spread, the swatches share a pivot, and the phone shows a small feed. The cup label crops the existing MiMu profile mark directly from `public/images/projects/mimu.jpg`. Its small source is visible at close enlargement. The cup and plain striped carton are editorial interpretations. The mobile compositions keep the camera, swatches and film on the left, and cup, microphone and envelope on the right.
+
+The SVGs live in `src/components/sections/artwork/`. Each object has separate groups for placement, assembly and pointer depth. The entrance finishes in about 1.3 seconds. After that, only pointer input and scroll move the artwork. The hero uses the shared GSAP instance and existing Lenis clock.
+
+### Browser evidence
+
+Chrome checked the following settled layouts. Measured clearance includes the pencil, strap, film and paper corners. The headline's layout box was centered in both axes at every size.
+
+| Viewport | Visible objects per side | Closest artwork edge to viewport | First pixel of Selected Work |
+|---|---:|---:|---:|
+| 1920 × 1080 | 5 | 18px | 1080px |
+| 1440 × 900 | 5 | 15px | 900px |
+| 1280 × 800 | 5 | 14px | 800px |
+| 768 × 1024 | 5 | 20px | 1024px |
+| 390 × 844 | 3 | 10px | 844px |
+| 360 × 800 | 3 | 10px | 800px |
+
+- Visual inspection covered all six sizes, the enlarged drawings and frames from both production-preview recordings. After the first review the envelope moved up, the pencil moved clear of the camera and the desktop drawings gained more clearance at the fold.
+- The home, archive, about and 404 layouts fit horizontally at all six sizes. Checked text boxes fit their containers. The illustrations cleared the headline at every size.
+- Both clusters faded to intermediate opacity, reached zero, returned to the same intermediate value at the same scroll position, then recovered full opacity at the top. The recording shows the wash continuing through the fold.
+- Moving the mouse changed the foreground camera transform on desktop. The three touch emulations retained the resting transform. Initial and live reduced-motion checks restored full opacity and static geometry, including partway down the hero.
+- Navigating to Work removed both hero pointer listeners, all tweens targeting the old artwork, and its ScrollTrigger. Returning home installed one hero trigger. React Strict Mode was active during this test.
+- No console errors, warnings or schema warnings appeared on the four page types, the six summary-only project URLs or the three archived development studies.
+- `npm.cmd run lint` and `npm.cmd run build` passed. The repository copy/style scan found no prohibited matches. The gradient declarations remain confined to the existing corner washes and Selected Work transition.
+- Project facts and the open confirmations in `PLACEHOLDERS.md` carry forward from `81171a0`. Lighthouse and Web Vitals were not measured.
+
+### Control checks
+
+| Control | Browser result |
+|---|---|
+| Skip link | Enter placed focus on main. Keyboard traversal reached every visible control on Home, Work, About and 404 with a visible outline. |
+| Wordmark and Home | Opened the homepage. |
+| Header and footer Work / About | Opened their respective routes. Both homepage links also worked at 360px. |
+| Inner-page mobile Menu | Enter opened the drawer, Tab reached Work, and Escape returned focus to the toggle. |
+| View all work and About teaser | Opened the archive and About routes. |
+| Work filters | All showed 6 projects, Marketing 2, Branding 1, Content 2 and Campaigns 2. The selected filter exposed its pressed state. |
+| Six project URLs | Each rendered the 404 page for a project with an inline summary. |
+| 404 recovery actions | Opened Home and Work respectively. |
+| Resume links | Opened the local PDF in a new tab. The file response contained a PDF signature. |
+| LinkedIn and Instagram | Each opened its configured URL in a new tab. The destination request was intercepted for verification. |
+| Email links | Each used the owner's mailto address. Checking the destination did not require sending mail. |
+| Copy email | Copied the configured address and displayed the live confirmation. |
+| Back to top | Returned the page to the top and focused the wordmark. |
+
+## Archived Phase 2.2 owner review
 
 The production hero retains the approved headline, entrance and masthead. A print swatch fan and a cropped film strip reference branding and content production. CSS draws each object at the outer edge. The objects ignore pointer input and are hidden from screen readers. Both simplify on small screens.
 
