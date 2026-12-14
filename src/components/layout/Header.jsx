@@ -9,6 +9,7 @@ import {
 } from '../../lib/useNavigationMotion.js';
 import { layoutCopy } from '../../content/interface.js';
 import { supportsPageTransition } from '../../lib/navigation.js';
+import { scrollPageTo } from '../../lib/scroll.js';
 
 export function Header() {
   const [openRoute, setOpenRoute] = useState(null);
@@ -49,11 +50,22 @@ export function Header() {
     toggleRef.current?.focus({ preventScroll: true });
   };
 
+  const contactTo = pathname === '/about' ? '/about#contact' : '/#contact';
+
+  const handleContactClick = (event, { fromMobile = false } = {}) => {
+    if (fromMobile) setOpenRoute(null);
+    const target = document.getElementById('contact');
+    if (target && hash === '#contact') {
+      event.preventDefault();
+      scrollPageTo(target);
+    }
+  };
+
   return (
     <header id="top" className={pathname === "/" ? "site-header site-header--home" : "site-header"}>
       <Container className="site-header__inner">
         <Link to="/" viewTransition={supportsPageTransition()} className="site-wordmark">
-          {siteConfig.name}
+          <span className="site-wordmark__text">{siteConfig.name}</span>
         </Link>
 
         <nav ref={navRef} className="site-nav" aria-label={layoutCopy.primary}>
@@ -79,17 +91,32 @@ export function Header() {
                 )}
               </li>
             ))}
-            {pathname !== "/" && <li>
-              <a
-                href={siteConfig.resume.href}
-                target="_blank"
-                rel="noreferrer"
-                className="site-nav__resume"
+            <li>
+              <Link
+                to={contactTo}
+                viewTransition={supportsPageTransition()}
+                className="site-nav__cta"
+                onClick={handleContactClick}
               >
-                {siteConfig.resume.label}
-                <span className="sr-only">{layoutCopy.newTab}</span>
-              </a>
-            </li>}
+                <span>{layoutCopy.contactCta}</span>
+                <svg
+                  className="site-nav__cta-arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 7h9M8 3.5L11.5 7 8 10.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
+            </li>
           </ul>
         </nav>
 
@@ -147,16 +174,30 @@ export function Header() {
               </li>
             ))}
             <li>
-              <a
-                href={siteConfig.resume.href}
-                target="_blank"
-                rel="noreferrer"
-                className="mobile-nav__link"
-                onClick={closeMenu}
+              <Link
+                viewTransition={supportsPageTransition()}
+                to={contactTo}
+                className="mobile-nav__cta"
+                onClick={(event) => handleContactClick(event, { fromMobile: true })}
               >
-                {siteConfig.resume.label}
-                <span className="sr-only">{layoutCopy.newTab}</span>
-              </a>
+                <span>{layoutCopy.contactCta}</span>
+                <svg
+                  className="site-nav__cta-arrow"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2.5 7h9M8 3.5L11.5 7 8 10.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </Link>
             </li>
           </ul>
         </Container>

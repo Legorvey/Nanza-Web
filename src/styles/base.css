@@ -112,8 +112,7 @@ button:not(:disabled):active,
 }
 
 button:not(:disabled),
-.btn,
-.site-nav__resume {
+.btn {
   transition: background-color var(--duration-fast) var(--ease-standard),
     border-color var(--duration-fast) var(--ease-standard),
     color var(--duration-fast) var(--ease-standard),

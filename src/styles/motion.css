@@ -52,7 +52,6 @@
   }
 
   .btn,
-  .site-nav__resume,
   .menu-toggle,
   .work-filter,
   .site-footer__copy {
@@ -81,7 +80,6 @@
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .btn:hover:not(:disabled),
-  .site-nav__resume:hover,
   .menu-toggle:hover,
   .site-footer__copy:hover,
   .work-filter:hover:not(:disabled) {
@@ -89,7 +87,6 @@
   }
 
   .btn:active:not(:disabled),
-  .site-nav__resume:active,
   .menu-toggle:active,
   .site-footer__copy:active,
   .work-filter:active:not(:disabled) {

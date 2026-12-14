@@ -1,4 +1,36 @@
-# Phase 2.3 owner review
+# Phase 2.4 owner review
+
+The global masthead on local `dev` is refined while preserving the owner-approved Phase 2.3 hero artwork, typography, background, headline, motion, full-viewport behavior, and transition into Selected Work. Owner visual approval is requested before updating the favicon or proceeding to another section.
+
+[Desktop](screenshots/phase-2.4/desktop.png) · [Navbar close-up](screenshots/phase-2.4/navbar-close-up.png) · [Mobile](screenshots/phase-2.4/mobile.png) · [Mobile menu](screenshots/phase-2.4/mobile-menu.png)
+
+### Masthead changes
+
+- **Edge-aligned gutters:** Replaced the 4.5vw desktop gutter with responsive horizontal padding (`24–32px` on tablet/desktop `>= 640px`, `16–20px` on mobile `< 640px`).
+- **Wordmark:** Strengthened `Nazwa Az Zahra` to `20–22px` (`clamp(1.25rem, 1.18rem + 0.25vw, 1.375rem)`) in Newsreader (`weight: 500`, `-0.025em` tracking) and prepared `.site-wordmark__text` / `.site-wordmark__mark` structure for a future custom brand mark without altering the favicon.
+- **Navigation & Contact CTA:** Kept `Work` and `About` in `15px` medium-weight IBM Plex Sans with generous spacing (`clamp(1.75rem, 2.4vw, 2.5rem)`), removed the duplicate header Resume button, and added a compact dark-plum (`#402c35`) `"Get in touch"` CTA with warm ivory (`#fff9f5`) text, `4px` radius, and a subtle directional arrow. Clicking `"Get in touch"` scrolls to `#contact` on Home and About, and navigates to `/#contact` from Work, CaseStudy, and 404.
+- **Mobile (`< 640px`):** Preserved the accessible `"Menu"` / `"Close"` drawer globally so mobile bars stay uncrowded (`44px` touch targets, `Escape` dismissal returning focus to the toggle, and `Work`, `About`, and `"Get in touch"` inside the drawer).
+
+### Browser evidence
+
+Chromium checked `vite preview` across all six viewports:
+
+| Viewport | Horizontal padding | Wordmark size | Header height | First pixel of Selected Work | Horizontal overflow |
+|---|---:|---:|---:|---:|---|
+| 1920 × 1080 | 32px | 22px | 72px | 1080px | None |
+| 1440 × 900 | 29px | 22px | 72px | 900px | None |
+| 1280 × 800 | 26px | 22px | 72px | 800px | None |
+| 768 × 1024 | 24px | 20.8px | 72px | 1024px | None |
+| 390 × 844 | 18px | 20px | 72px | 844px | None |
+| 360 × 800 | 16px | 20px | 72px | 800px | None |
+
+- **Hero freeze verified:** Header height remained `72px` at every viewport and Selected Work started at the exact fold boundary (`800px`, `844px`, `1024px`, `800px`, `900px`, `1080px`).
+- **Keyboard & focus:** Tab reached `Skip to main content` -> `Nazwa Az Zahra` -> `Work` -> `About` -> `Get in touch` on desktop with visible `:focus-visible` outlines. At `390 × 844`, opening the menu exposed `Work`, `About`, and `Get in touch` at `44px` height, and `Escape` closed the drawer and returned focus to `.menu-toggle`.
+- **Routes & CTA:** `/work`, `/about`, and `/missing-route` rendered with `1` `<h1>`, zero horizontal overflow, and zero console/runtime errors. Clicking `"Get in touch"` scrolled to `#contact` on Home (`scrollY: 3609`) and navigated from `/work` to `/#contact`.
+- **Reduced motion:** Emulating `prefers-reduced-motion: reduce` set CTA transition duration to `0.01ms` (`1e-05s`) and kept the hero headline at `opacity: 1`.
+- **Lint, build & slop scan:** `npm.cmd run lint` (0 errors, 0 warnings), `npm.cmd run build`, and the `AGENTS.md §11` slop scan passed (`box-shadow` appears only as `box-shadow: none`). Lighthouse and Web Vitals were not measured.
+
+## Archived Phase 2.3 owner review
 
 The production homepage on local `dev` now frames the approved headline with two original ink-and-pastel still lifes. Owner visual approval is pending.
 

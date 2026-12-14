@@ -63,6 +63,7 @@ export const layoutCopy = {
   pages: 'Pages',
   elsewhere: 'Elsewhere',
   home: 'Home',
+  contactCta: 'Get in touch',
   backTop: 'Back to top',
   loading: 'Loading page content',
   capabilities: 'Capabilities',
