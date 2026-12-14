@@ -1,4 +1,34 @@
-# Phase 2.4 owner review
+# Phase 2.5 owner review
+
+The global masthead and hero optical balance on local `dev` are refined while preserving the owner-approved Phase 2.3 hero illustrations, Newsreader headline typography, gradient, scroll continuity, and full-viewport fold positions. Owner visual approval is requested before updating the favicon or proceeding to another section.
+
+[Desktop](screenshots/phase-2.5/desktop.png) · [Navbar close-up](screenshots/phase-2.5/navbar-close-up.png) · [Mobile](screenshots/phase-2.5/mobile.png) · [Mobile menu](screenshots/phase-2.5/mobile-menu.png)
+
+### Masthead & hero refinements
+
+- **Wordmark & navigation typography:** Switched the `Nazwa Az Zahra` wordmark to IBM Plex Sans (`weight: 600`, `17–20px`, `-0.02em` tracking) and preserved the `.site-wordmark__text` / `.site-wordmark__mark` structure for the upcoming custom brand mark. Set `WORK` and `ABOUT` to uppercase `15px` medium-weight IBM Plex Sans (`0.04em` tracking) with a `22px` gap.
+- **Contact CTA:** Styled `"GET IN TOUCH"` in matching uppercase `15px` medium-weight IBM Plex Sans, dark plum (`#402c35`) with warm ivory (`#fff9f5`) text and `4px` radius, and removed the directional arrow and its motion.
+- **Edge alignment:** Tightened desktop/tablet masthead horizontal padding to `18–24px` (`clamp(1.125rem, 1.5vw, 1.5rem)`) while keeping `16–20px` on mobile (`< 640px`).
+- **Hero optical balance:** Lifted `.hero h1` optically using `--hero-optical-lift: 4.5vh` on desktop/tablet and `5.5vh` on mobile (`margin-bottom: calc(var(--hero-optical-lift) * 2)`) without altering font size, line height, keyframes, or the corner illustrations.
+
+### Browser evidence
+
+Chromium checked `vite preview` across all six viewports:
+
+| Viewport | Horizontal padding | Wordmark size | `WORK`/`ABOUT` gap | `h1` gap below header | `h1` gap above artwork | First pixel of Selected Work | Horizontal overflow |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1920 × 1080 | 24px | 20px | 22px | 291px | 40px | 1080px | None |
+| 1440 × 900 | 22px | 19.6px | 22px | 228px | 56px | 900px | None |
+| 1280 × 800 | 19px | 19.2px | 22px | 195px | 50px | 800px | None |
+| 768 × 1024 | 18px | 17.92px | 22px | 336px | 281px | 1024px | None |
+| 390 × 844 | 18px | 17px | (drawer) | 224px | 240px | 844px | None |
+| 360 × 800 | 16px | 17px | (drawer) | 178px | 200px | 800px | None |
+
+- **Header & CTA checks:** Header height remained `72px` at all 6 viewports. `ctaHasSvg` was `false`. Both `WORK`/`ABOUT` and `GET IN TOUCH` rendered in uppercase `15px` medium IBM Plex Sans.
+- **Keyboard, mobile & reduced motion:** Tab reached `Skip to main content` -> `Nazwa Az Zahra` -> `Work` -> `About` -> `Get in touch` with visible `:focus-visible` outlines. Mobile menu opened `Work`, `About`, and `Get in touch` (`44px` height, uppercase), and `Escape` closed the drawer and returned focus to `.menu-toggle`. Clicking `"GET IN TOUCH"` scrolled to `#contact` on Home (`scrollY: 3609`). `/work`, `/about`, and `/missing-route` rendered with `1` `<h1>`, zero horizontal overflow, and `0` console/runtime errors. `prefers-reduced-motion: reduce` set CTA transition duration to `0.01ms` (`1e-05s`) and kept `.hero h1` at `opacity: 1`.
+- **Lint, build & slop scan:** `npm.cmd run lint` (`0` errors, `0` warnings), `npm.cmd run build`, and the `AGENTS.md §11` slop scan passed (`box-shadow` appears only as `box-shadow: none`). Lighthouse and Web Vitals were not measured.
+
+## Archived Phase 2.4 owner review
 
 The global masthead on local `dev` is refined while preserving the owner-approved Phase 2.3 hero artwork, typography, background, headline, motion, full-viewport behavior, and transition into Selected Work. Owner visual approval is requested before updating the favicon or proceeding to another section.
 

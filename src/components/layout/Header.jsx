@@ -98,23 +98,7 @@ export function Header() {
                 className="site-nav__cta"
                 onClick={handleContactClick}
               >
-                <span>{layoutCopy.contactCta}</span>
-                <svg
-                  className="site-nav__cta-arrow"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.5 7h9M8 3.5L11.5 7 8 10.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                {layoutCopy.contactCta}
               </Link>
             </li>
           </ul>
@@ -180,23 +164,7 @@ export function Header() {
                 className="mobile-nav__cta"
                 onClick={(event) => handleContactClick(event, { fromMobile: true })}
               >
-                <span>{layoutCopy.contactCta}</span>
-                <svg
-                  className="site-nav__cta-arrow"
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2.5 7h9M8 3.5L11.5 7 8 10.5"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
+                {layoutCopy.contactCta}
               </Link>
             </li>
           </ul>

@@ -125,10 +125,10 @@ Zero Google Fonts links or third-party font CDNs.
 ### Header & Mobile Menu Drawer
 
 - Solid Warm Ivory (`#fff9f5`) bar with no bottom border (`border-bottom: 0`) and `box-shadow: none`, using `position: sticky; top: 0; z-index: 20` and `--header-height` (`4.5rem`).
-- Edge-aligned full-width container (`max-width: none`): `clamp(1rem, 4.5vw, 1.25rem)` (`16–20px`) horizontal padding on mobile (`< 640px`), and `clamp(1.5rem, 2vw, 2rem)` (`24–32px`) horizontal padding on tablet/desktop (`>= 640px`).
-- Left: wordmark link (`Nazwa Az Zahra`) in `--font-display`, weight `500`, `clamp(1.25rem, 1.18rem + 0.25vw, 1.375rem)` (`20–22px`), Dark Ink (`#402c35`), with a prepared `.site-wordmark__mark` slot for a future owner-supplied custom mark. Never use `<h1>` for the navbar brand.
-- Right (`>= 640px`): horizontal navigation (`Work`, `About`) in `--font-body` `0.9375rem` (`15px`) weight `500` with generous spacing (`clamp(1.75rem, 2.4vw, 2.5rem)`), followed by a single compact Dark Ink (`#402c35`) `"Get in touch"` CTA button with Warm Ivory (`#fff9f5`) text, `4px` radius, and a small directional arrow. Active route uses `aria-current="page"` with a `2px` Functional Rose (`#85374e`) bottom underline. Hovering nav links reveals the underline via GSAP `scaleX`; hovering the CTA shifts to Functional Rose (`#85374e`) and nudges the arrow `3px` right (skipped under reduced motion).
-- Mobile (`< 640px`): labeled text button `"Menu"` (`border: 1px solid rgba(64, 44, 53, 0.14)`, `4px` radius, `min-height: 44px`, `aria-expanded`, `aria-controls`). Opens a full-width Warm Ivory drawer bordered by `rgba(64, 44, 53, 0.14)` listing `Work`, `About`, and the `"Get in touch"` CTA as `44px+` rows. Closes on `Escape`, route change, or clicking the toggle again, and returns focus to the `"Menu"` button when closed.
+- Edge-aligned full-width container (`max-width: none`): `clamp(1rem, 4.5vw, 1.25rem)` (`16–20px`) horizontal padding on mobile (`< 640px`), and `clamp(1.125rem, 1.5vw, 1.5rem)` (`18–24px`) horizontal padding on tablet/desktop (`>= 640px`).
+- Left: wordmark link (`Nazwa Az Zahra`) in `--font-body` (IBM Plex Sans), weight `600`, `clamp(1.0625rem, 1rem + 0.25vw, 1.25rem)` (`17–20px`), `-0.02em` tracking, Dark Ink (`#402c35`), with a prepared `.site-wordmark__mark` slot for a future owner-supplied custom mark. Never use `<h1>` for the navbar brand.
+- Right (`>= 640px`): uppercase horizontal navigation (`WORK`, `ABOUT`) in `--font-body` `0.9375rem` (`15px`) weight `500` (`0.04em` tracking) with `1.375rem` (`22px`) spacing, followed by a single compact Dark Ink (`#402c35`) `"GET IN TOUCH"` CTA button (`0.9375rem` / `15px`, weight `500`, uppercase, `0.04em` tracking) with Warm Ivory (`#fff9f5`) text and `4px` radius (no arrow). Active route uses `aria-current="page"` with a `2px` Functional Rose (`#85374e`) bottom underline. Hovering nav links reveals the underline via GSAP `scaleX`; hovering the CTA shifts to Functional Rose (`#85374e`) (skipped under reduced motion).
+- Mobile (`< 640px`): labeled uppercase button `"MENU"` (`border: 1px solid rgba(64, 44, 53, 0.14)`, `4px` radius, `min-height: 44px`, `aria-expanded`, `aria-controls`). Opens a full-width Warm Ivory drawer bordered by `rgba(64, 44, 53, 0.14)` listing `WORK`, `ABOUT`, and the `"GET IN TOUCH"` CTA as `44px+` rows. Closes on `Escape`, route change, or clicking the toggle again, and returns focus to the `"MENU"` button when closed.
 
 ### Buttons & Links
 
@@ -246,10 +246,10 @@ unique `<title>` and `<meta name="description">` via React 19 head hoisting.
 
 Five bands, each with a distinct composition (no two adjacent bands share a layout):
 
-1. **Approved Phase 2.3 hero with Phase 2.4 masthead.** The owner approved the Phase 2 typographic direction and the Phase 2.3 hero illustrations and composition. Center the two-part Newsreader
+1. **Approved Phase 2.3 hero with Phase 2.5 masthead & optical balance.** The owner approved the Phase 2 typographic direction and the Phase 2.3 hero illustrations and composition. Place the two-part Newsreader
    headline in the initial viewport with an italic closing phrase, warm ivory paper and the existing bottom-left
-   blush gradient. The global masthead uses edge-aligned responsive padding (`16–20px` mobile, `24–32px` tablet/desktop)
-   with the `20–22px` Newsreader wordmark, `Work`, `About`, and the `"Get in touch"` CTA (collapsed into the mobile Menu drawer below `640px`). Selected work begins below the fold.
+   blush gradient, lifted optically (`--hero-optical-lift: 4.5vh` on desktop/tablet, `5.5vh` on mobile) via bottom margin so it balances the weight of the bottom corner illustrations. The global masthead uses edge-aligned responsive padding (`16–20px` mobile, `18–24px` tablet/desktop)
+   with the IBM Plex Sans wordmark, uppercase `WORK`, `ABOUT`, and the `"GET IN TOUCH"` CTA (collapsed into the mobile Menu drawer below `640px`). Selected work begins below the fold.
    The headline settles over 650ms and rests immediately under reduced motion.
    Frame the lower left with a camera and wrist strap over a printed magazine, swatch fan and open planning
    notebook. A pencil crosses the gutter and a curled strip of film brings the eye back across the paper.
