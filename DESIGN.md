@@ -8,17 +8,37 @@ Every UI component, layout, and stylesheet in this repository must follow this s
 
 ---
 
-## 1. Approved direction
+## 1. Approved direction & Phase 3+ principles
 
 Fashion Editorial (50%), Creative Journal (35%) and Contemporary Creative Studio (15%) guide the mood.
 Give one subject the most space in each composition. Use the owner's photography, expressive Newsreader
 display sizes, occasional italic emphasis and IBM Plex Sans for a clear professional introduction.
-Space, alignment and a single purposeful transition should establish the rhythm. Omit ornamental indices,
-scrapbook props, badges and simulated memorabilia.
+Space, alignment and purposeful transitions establish the rhythm. Omit ornamental indices, scrapbook props,
+badges and simulated memorabilia.
 
-The production components and page blueprints in sections 4 to 9 document the existing site. In Phase 1
-the studies have their own responsive composition, type scale and motion within the shared font and
-accessibility system. The owner subsequently approved the production hero direction at 1a1b901. Section 8 records its refinement.
+### Design principles (Phase 3+)
+
+- **One section, one primary purpose.** Separate distinct information into its own section rather than overcrowding one band.
+- **Visual continuity between sections.** Carry paper, surface tones, typography, and selective blush/peach washes deliberately across transitions rather than hard stacking unrelated templates.
+- **Intentional per-section composition.** Give each section its own spatial layout; avoid repetitive cards and generic AI-generated layouts.
+- **Motion must serve the content.** Keep entrances, scroll depth, and pointer responses scoped and readable, never decorative noise.
+- **Preserve authentic photography.** Never alter, upscale, or invent photography or logos.
+- **Hero as quality benchmark.** The owner-approved Phase 2.5 hero and masthead (`1f47562`) are frozen and serve as the quality bar for subsequent sections.
+
+### Retired legacy requirements
+
+Phase 3 retires legacy constraints that conflicted with the Warm Blush Editorial direction:
+
+- Legacy umber-and-tan palette (`#f7f3ed`, `#efe9df`, `#794a34`, `#1e1714`) is retired in `src/styles/tokens.css`.
+- Mandatory numbered section markers (`01 / ...`), mandatory horizontal ruled indexes, and repetitive editorial list compositions are retired for upcoming Phase 4+ sections. Functional borders, accessible labels, and focus indicators remain required.
+
+### Proposed homepage roadmap (Phase 4+)
+
+Planned narrative sequence for future phases (do not reorder or rebuild the current homepage until each phase is approved):
+
+`Hero -> Meet Nazwa -> Selected Work -> Experience -> Behind the Work -> Capabilities -> Education & Recognition -> Contact -> Footer`
+
+Phase 4 will focus exclusively on **Meet Nazwa** and its transition from the approved hero.
 
 ## 2. Phase 1 studies (archived after owner review)
 
@@ -30,22 +50,40 @@ Each route has one hero and a short project section. Preserve native touch and k
 Use a scoped GSAP timeline and the existing Lenis clock. Reduced motion shows the resting composition.
 The typography, crops, sequencing and layouts above are proposals.
 
-## 3. Approved palette and contrast
+## 3. Approved Warm Blush Editorial palette, tokens, and contrast
 
-Use Warm Ivory (#FFF9F5) for paper, Blush Pink (#F2BCCB) for expressive areas, Soft Peach (#F4D3BD)
-for secondary warmth, Dark Ink (#402C35) for text and Rose (#B84E69) for selective emphasis.
-A diffuse corner gradient may fade from blush or peach into ivory. Preserve original image colors.
-Avoid full-page animated filters, gradients on type, glowing blobs and repeated gradient panels.
+Phase 3 migrates the global design system (`src/styles/tokens.css`) to the approved **Warm Blush Editorial** palette across all routes while preserving the frozen Phase 2.5 hero and masthead appearance.
 
-| Foreground | Ivory | Blush | Peach |
-|---|---:|---:|---:|
-| Dark Ink | 12.35:1 | 7.87:1 | 9.14:1 |
-| Functional rose #85374E | 7.58:1 | 4.83:1 | 5.61:1 |
-| Rose | 4.64:1 | 2.96:1 | 3.44:1 |
+### Primitive & semantic tokens (`src/styles/tokens.css`)
 
-Ratios use WCAG relative luminance. Use ink or functional rose for reading and a visible 2px focus
-outline on all three surfaces. Keep touch controls at least 44px on each axis. The palette is scoped
-to preview routes until the owner approves integration.
+| Role | Token | Value | Legacy alias | Notes |
+|---|---|---:|---|---|
+| Primary background | `--color-bg` | `#fff9f5` (`--palette-ivory`) | `--color-paper` | Warm Ivory paper |
+| Secondary surface | `--color-surface` | `#f7edf0` | `--color-surface` | Blush-tinted ivory surface |
+| Warm secondary surface | `--color-surface-warm` | `#faefe8` | | Soft peach-tinted ivory surface |
+| Primary text | `--color-text` | `#402c35` (`--palette-ink`) | `--color-ink` | Dark Ink / Dark Plum |
+| Muted text | `--color-text-muted` | `#66505a` | `--color-muted` | Metadata, captions, secondary copy |
+| Decorative accent | `--color-accent-decorative` | `#b84e69` (`--palette-rose`) | | Selective decorative emphasis only; never body text |
+| Interactive accent | `--color-accent-interactive` | `#85374e` (`--palette-rose-functional`) | `--color-accent` | Links, active states, primary CTAs |
+| Hover background | `--color-hover-bg` | `#fdf3f6` | | Subtle blush hover tint |
+| Hover accent | `--color-hover-accent` | `#402c35` (`--palette-ink`) | `--color-accent-hover` | CTA hover fill |
+| Borders | `--color-border` | `#826b75` | | Control and frame borders |
+| Hairline rules | `--color-rule` | `rgba(64, 44, 53, 0.14)` | | Subtle structural dividers |
+| Focus indicator | `--color-focus` | `#85374e` | | Visible `2px` focus outline (`offset: 3px`) |
+
+Expressive palette primitives `--palette-blush` (`#f2bccb`) and `--palette-peach` (`#f4d3bd`) are reserved for selective corner gradients and expressive surfaces. A diffuse corner gradient may fade from blush or peach into ivory; keep gradients selective rather than applying them to every section. Preserve original image colors and illustration palettes. Avoid full-page animated filters, gradients on type, glowing blobs and repeated gradient panels.
+
+### Verified WCAG contrast ratios
+
+| Foreground | Ivory `#fff9f5` | Surface `#f7edf0` | Blush `#f2bccb` | Peach `#f4d3bd` |
+|---|---:|---:|---:|---:|
+| Dark Ink `#402c35` | `12.35:1` | `11.25:1` | `7.87:1` | `9.14:1` |
+| Functional Rose `#85374e` | `7.58:1` | `6.91:1` | `4.83:1` | `5.61:1` |
+| Muted `#66505a` | `7.04:1` | `6.41:1` | `4.48:1` | `5.21:1` |
+| Border `#826b75` (non-text 3:1) | `4.67:1` | `4.25:1` | | |
+| Decorative Rose `#b84e69` | `4.64:1` | `4.22:1` | `2.96:1` | `3.44:1` |
+
+Use Dark Ink or Functional Rose for reading and interactive text, and never place Decorative Rose or Muted text on light Blush without verifying contrast. Keep touch controls at least 44px on each axis.
 
 ## 4. Typography
 
@@ -149,8 +187,7 @@ Zero Google Fonts links or third-party font CDNs.
 
 ### Tags & Section Labels
 
-- **SectionLabel:** `--text-label` uppercase in `--color-muted` with tabular index (`01 / SELECTED WORK`), paired with
-  a top `1px solid var(--color-rule)` divider.
+- **SectionLabel:** `--text-label` uppercase in `--color-muted` with an optional tabular index (`SELECTED WORK` or `01 / SELECTED WORK`) and optional top `1px solid var(--color-rule)` divider where structurally useful. Numbered section prefixes are no longer mandatory in Phase 4+ sections.
 - **Tag:** small-caps `--text-label` in `--color-muted`, either plain text separated by `/` or bordered
   `1px solid var(--color-rule)` on `--color-surface` with `--radius-sm`. Never pill capsules with status dots.
 
@@ -234,6 +271,17 @@ before handoff. Approval of motion does not relax content truth, layout, contras
   }
 }
 ```
+
+### Motion Infrastructure Audit & Phase 4+ Integration Guidelines
+
+Audited `src/lib/motion.js`, `src/lib/scroll.js`, `src/lib/useEditorialMotion.js`, `src/lib/useImmersiveMotion.js`, `src/lib/usePageMotion.js`, `src/lib/useArchiveMotion.js`, `src/lib/projectReveal.js`, `src/lib/scrollReveal.js`, and `src/components/sections/artwork/useArtworkMotion.js`:
+
+1. **Shared clock & ScrollTrigger coordination:** `startSmoothScrolling()` in `src/lib/scroll.js` maintains one `Lenis` instance (`autoRaf: false`, `syncTouch: false`) driven by `gsap.ticker`, forwards scroll to `ScrollTrigger.update`, and resizes on `ResizeObserver(document.body)`. Under `prefers-reduced-motion: reduce`, Lenis is destroyed and native instant scrolling is used.
+2. **Identified overlap 1 (`.figure__img` scale/transform collision):** `motion.css` assigns `scale: var(--image-scale, 1.14)` and `translate: 0 var(--image-drift, 0px)` to `.figure__img`. `useImmersiveMotion` scrubs `--image-drift` and toggles `--image-scale` (`1.14` to `1.2`) on hover, while `projectReveal.js` (`scale: 1.08 -> 1` + `clearProps: 'transform'`) and `useEditorialMotion` (`scale: 1.05 -> 1` + `clearProps: 'transform'`) animate GSAP `transform` on the exact same `.figure__img` node. Both should not mutate the same element concurrently.
+3. **Identified overlap 2 (Global `h2` selector in `useImmersiveMotion`):** `PageShell` invokes `useImmersiveMotion(mainRef, route)`, which queries every `h2, .about-timeline__role, .about-lists__heading` inside `<main>` and attaches a `36px` clip-path upward reveal in both scroll directions. Any Phase 4+ section (`Meet Nazwa`, `Experience`, `Behind the Work`, `Education & Recognition`) introducing custom `<h2>` choreography would collide with this global trigger unless `useImmersiveMotion` is scoped or opted out (for example, skipping `[data-motion-custom]` elements).
+4. **Identified overlap 3 (`.figure` / `.figure__frame` hover vs revisit):** `scrollReveal.js` applies a revisit `y: -38 -> 0` tween with `clearProps: 'transform'` on `.figure__frame`, while `useImmersiveMotion` animates `y: -10, rotation: -1.25` on `.figure` and clears on `focusin`. Keeping scroll-revisit and pointer-hover on separate wrappers avoids competing transform resets.
+5. **Identified overlap 4 (Duplicate `fonts.ready` refresh calls):** `useEditorialMotion`, `useImmersiveMotion`, and `useArchiveMotion` each register separate `document.fonts.ready.then(() => ScrollTrigger.refresh())` listeners on mount.
+6. **Target pattern for Phase 4+ (`useArtworkMotion`):** `Hero` demonstrates the clean pattern: one section-scoped hook using `gsap.matchMedia()` anchored to the section `ref`, separating layout placement (`.art-placement`), entrance (`[data-art-object]`), pointer depth (`[data-art-depth]`), and scroll exit (`.hero-art`) onto distinct DOM wrappers, with automatic cleanup on unmount and immediate static fallback under reduced motion. Future sections must follow this scoped pattern, avoid adding a second scroll/Lenis loop, and scope or opt out of `useImmersiveMotion`'s global `h2` rule before introducing custom heading timelines.
 
 ---
 

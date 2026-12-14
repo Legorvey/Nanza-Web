@@ -5,10 +5,12 @@
  * objective and impact (preserve the owner's claims). Required: disciplines
  * (non-empty subset of marketing, branding, content, campaign), published (boolean).
  * Optional: year (confirmed only), featured (Home selection), order (ascending),
- * cover {src, alt, ratio, width?, height?}; missing src uses the typographic cover.
+ * cover {src, alt, ratio, width?, height?}; missing src uses the typographic cover
+ * unless textLed: true is set to omit the cover slot in CaseStudy.
  * Ratios: 16:9, 4:3, 3:2, 1:1, 4:5. List thumbnails use 4:3.
- * Optional: metrics [{value, label, note}], note (claim source/timeframe),
- * links [{label, href}] (omit blank href), story (stage arrays below).
+ * Optional: meta {duration?, team?, tools?}, metrics [{value, label, note}],
+ * note (claim source/timeframe), links [{label, href}] (omit blank href),
+ * story (stage arrays below).
  * A case-study URL requires real text in approach or execution.
  * Source reminders use [TODO: ...] and are removed from rendered notes.
  * Other placeholder fields are hidden, including in development.

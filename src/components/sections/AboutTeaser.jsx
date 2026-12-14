@@ -1,4 +1,4 @@
-import { aboutContent } from '../../content/about.js';
+import { getAboutContent } from '../../lib/siteContent.js';
 import { Container } from '../layout/Container.jsx';
 import { Button } from '../ui/Button.jsx';
 import { Figure } from '../ui/Figure.jsx';
@@ -7,7 +7,7 @@ import './AboutTeaser.css';
 import { aboutCopy } from '../../content/interface.js';
 
 export function AboutTeaser() {
-  const { portrait, teaser, strengths } = aboutContent;
+  const { portrait, teaser, strengths } = getAboutContent();
 
   return (
     <section className="about-teaser section rule-top">

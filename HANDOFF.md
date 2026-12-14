@@ -1,4 +1,86 @@
-# Phase 2.5 owner review
+# Phase 3 owner review
+
+Phase 3 migrated the global design tokens to the **Warm Blush Editorial** palette, staged all 9 project records and synchronized profile/experience/education/capabilities drafts under dev-only preview (`?drafts=1`), isolated the local staging pack from HTTP and production builds, and completed the motion infrastructure audit and Phase 4+ documentation updates. The owner-approved Phase 2.5 hero and masthead (`1f47562`) remain frozen and visually unchanged. Stopping for owner review before Phase 4 (Meet Nazwa).
+
+[Before hero desktop](screenshots/phase-3/before-hero-desktop.png) · [After hero desktop](screenshots/phase-3/after-hero-desktop.png) · [Before hero mobile](screenshots/phase-3/before-hero-mobile.png) · [After hero mobile](screenshots/phase-3/after-hero-mobile.png) · [After Work desktop](screenshots/phase-3/after-work-desktop.png) · [After About desktop](screenshots/phase-3/after-about-desktop.png)
+
+### 1. Content migration summary
+
+- Adapted `Nazwa-Website-Content-Pack/content/*.json` into the existing JS content architecture without duplicating sources of truth or exposing staging `review` / `source` / `notes` / `candidate_assets` metadata.
+- Added unified read access via `src/lib/siteContent.js` (`getAboutContent()`, `getCapabilities()`, `getEducation()`, `getExperience()`), keeping the existing 6 published projects and current production copy intact until owner publication approval.
+- Added dev-only draft preview in `src/lib/draftPreview.js` (loaded only when `import.meta.env.DEV` is true via `src/main.jsx`; activated with `?drafts=1`, cleared with `?drafts=0`). Production builds strip this branch and `vite.config.js` throws a build error if `_drafts` or `Nazwa-Website-Content-Pack` is ever resolved during `vite build`.
+- Updated `src/pages/CaseStudy.jsx` to omit the empty `.case-study__cover` slot when `textLed: true` and no cover image is supplied.
+
+### 2. Project inventory and publication status
+
+All 9 Phase 3 draft projects are staged in `src/content/projects/_drafts/` with `published: false`, full `metrics` + attribution notes, and complete `story` stages (`context`, `approach`, `execution`, `outcome`). Featured order is 1–4 (`alfamart`, `mimu`, `hunterstarr`, `ikom-channel`). The 6 existing files in `src/content/projects/[!_]*.js` remain `published: true` in production until approved.
+
+| Order | Slug | Organization | Featured | Production status | Draft status | Case study ready |
+|---:|---|---|---|---|---|---|
+| 1 | `alfamart` | Alfamart / Alfakarir | yes | Not in prod | `published: false` (`_drafts`) | yes (6 metrics) |
+| 2 | `mimu` | Matchachie Matchachu (MiMu) | yes | `published: true` (legacy) | `published: false` (`_drafts`) | yes (3 metrics; preserves `/images/projects/mimu.jpg`) |
+| 3 | `hunterstarr` | Hunterstarr | yes | Not in prod | `published: false` (`_drafts`) | yes (3 metrics; `textLed: true`) |
+| 4 | `ikom-channel` | IKOM Channel | yes | `published: true` (legacy) | `published: false` (`_drafts`) | yes (2 metrics) |
+| 5 | `opsy-store` | OPSY Store | no | `published: true` (legacy) | `published: false` (`_drafts`) | yes |
+| 6 | `mealth-wellness` | Mealth Wellness | no | `published: true` (legacy) | `published: false` (`_drafts`) | yes |
+| 7 | `kpm-telkom` | Korps Protokoler Mahasiswa (KPM) | no | `published: true` (legacy) | `published: false` (`_drafts`) | yes |
+| 8 | `sdgs-renewable-energy` | SDGs 7 Renewable Energy | no | `published: true` (legacy) | `published: false` (`_drafts`) | yes (1 metric) |
+| 9 | `family-health-communication` | Family Health Communication | no | Not in prod | `published: false` (`_drafts`) | yes (`textLed: true`) |
+
+Synchronized profile drafts are staged in `src/content/_drafts/{about,capabilities,experience,education}.js`, using the approved `public/images/nazwa-formal-portrait.png` (`817 × 1075`) and neutral MiMu wording (`Co-Founder · Brand & Marketing`).
+
+### 3. Updated design token inventory (`src/styles/tokens.css`)
+
+Migrated from legacy umber (`#f7f3ed`, `#efe9df`, `#794a34`, `#1e1714`) to **Warm Blush Editorial** while preserving all font families (`Newsreader`, `IBM Plex Sans`), type scales, spacing, radii, and motion tokens:
+
+- **Primitives:** `--palette-ivory: #fff9f5`, `--palette-blush: #f2bccb`, `--palette-peach: #f4d3bd`, `--palette-rose: #b84e69`, `--palette-rose-functional: #85374e`, `--palette-ink: #402c35`.
+- **Semantic tokens:** `--color-bg: var(--palette-ivory)`, `--color-surface: #f7edf0`, `--color-surface-warm: #faefe8`, `--color-text: var(--palette-ink)` (`12.35:1` on bg), `--color-text-muted: #66505a` (`7.04:1` on bg, `6.41:1` on surface), `--color-accent-decorative: var(--palette-rose)` (decorative only), `--color-accent-interactive: var(--palette-rose-functional)` (`7.58:1` on bg, `6.91:1` on surface, `4.83:1` on blush), `--color-hover-bg: #fdf3f6`, `--color-hover-accent: var(--palette-ink)`, `--color-border: #826b75` (`4.67:1` on bg), `--color-rule: rgba(64, 44, 53, 0.14)`, `--color-focus: var(--palette-rose-functional)`.
+- **Aliases:** `--color-paper`, `--color-ink`, `--color-muted`, `--color-accent`, `--color-accent-hover` map cleanly to the semantic tokens; `Header.css` and `base.css` consume these tokens without changing hero/navbar appearance.
+
+### 4. Assets awaiting owner approval
+
+All 21 candidate files under `Nazwa-Website-Content-Pack/assets/review/` are inventoried in `PLACEHOLDERS.md` and remain excluded from `public/`, `src/`, `dist/`, and committed screenshots pending permission, privacy, and resolution review:
+- **Alfamart (5):** `recruitment-on-camera.jpeg`, `alfability-interview.jpeg`, `seminar-coverage.jpeg`, `corporate-event.jpeg`, `published-content-feed.jpeg`
+- **MiMu (4):** `product-packaging.jpeg`, `popup-promotion.jpeg`, `customer-interaction.jpeg`, `team-activation.jpeg`
+- **IKOM Channel (3):** `on-camera-reporting.jpeg`, `studio-production.jpeg`, `campus-coverage.jpeg`
+- **OPSY Store (2):** `footwear-assortment.jpeg`, `social-promotion.jpeg`
+- **Mealth Wellness (3):** `team-consultation.jpeg`, `yoga-activities.jpeg`, `content-direction.jpeg`
+- **KPM Telkom (3):** `gemastik.jpeg`, `protocol-team.jpeg`, `event-coverage.jpeg`
+- **SDGs 7 Renewable Energy (1):** `community-team.jpeg`
+- **Intentionally without images:** `hunterstarr` and `family-health-communication` (`textLed: true`), plus `public/images/og.jpg` (`1200 × 630`).
+
+### 5. Remaining content uncertainties
+
+Tracked in `PLACEHOLDERS.md`: MiMu official title conflict (`Co-Founder & Chief Branding Officer` vs `CEO`), active/present status of MiMu and Mealth Wellness, metric attribution confirmations (Alfamart, MiMu, Hunterstarr, IKOM Channel, SDGs 7), separate review of `public/Resume.pdf`, current availability, HR/Human Capital scope, Instagram suitability, custom brand mark/favicon, and canonical `sitemap.xml` domain.
+
+### 6. Motion infrastructure audit findings
+
+Documented in `DESIGN.md §7`:
+- Single `Lenis` + `gsap.ticker` + `ScrollTrigger.update` loop in `src/lib/scroll.js` works cleanly and turns off under `prefers-reduced-motion: reduce`.
+- **Overlaps identified:** (1) `.figure__img` receives both CSS-variable `--image-scale`/`--image-drift` from `useImmersiveMotion` and GSAP `scale` + `clearProps: 'transform'` from `projectReveal.js`/`useEditorialMotion`; (2) `useImmersiveMotion` globally selects all `h2` elements inside `<main>`, which would collide with any custom `<h2>` choreography in Phase 4+ sections unless scoped or opted out; (3) `.figure` hover vs `.figure__frame` revisit `clearProps: 'transform'`; (4) duplicate `document.fonts.ready` refreshes across three hooks.
+- **Phase 4+ rule:** Follow `useArtworkMotion`'s scoped `gsap.matchMedia()` pattern anchored to each section's `ref`, separate layout/entrance/hover/scroll wrappers, and avoid adding another scroll loop.
+
+### 7. Modified and added files
+
+- **Modified:** `vite.config.js`, `src/main.jsx`, `src/styles/tokens.css`, `src/styles/base.css`, `src/components/layout/Header.css`, `src/components/sections/AboutTeaser.jsx`, `src/components/sections/Capabilities.jsx`, `src/pages/About.jsx`, `src/pages/CaseStudy.jsx`, `src/lib/projects.js`, `src/content/projects/_template.js`, `AGENTS.md`, `DESIGN.md`, `PLACEHOLDERS.md`, `HANDOFF.md`.
+- **Added:** `src/lib/siteContent.js`, `src/lib/draftPreview.js`, `src/content/_drafts/{about,capabilities,education,experience}.js`, `src/content/projects/_drafts/{alfamart,mimu,hunterstarr,ikom-channel,opsy-store,mealth-wellness,kpm-telkom,sdgs-renewable-energy,family-health-communication}.js`, `screenshots/phase-3/{before-hero-desktop,after-hero-desktop,before-hero-mobile,after-hero-mobile,after-work-desktop,after-about-desktop}.png`.
+
+### 8. Actual test results
+
+- **`npm.cmd run lint`:** Passed (`0` errors, `0` warnings across 83 files).
+- **`npm.cmd run build`:** Passed (`vite build`, 123 modules, `protectStagingAndDrafts` plugin active).
+- **Slop scan (`AGENTS.md §11`):** Passed (zero em dashes, zero banned copy, `box-shadow` appears only as `box-shadow: none`).
+- **Production bundle leak scan (`dist/`):** Passed (`0` matches for `alfamart`, `hunterstarr`, `MagangHub`, `family-health-communication`, `draft_for_owner_review`, `Nazwa-Website-Content-Pack`, `assets/review`, `70%+`, `5.2M+`).
+- **Dev server HTTP isolation:** `GET http://127.0.0.1:5173/Nazwa-Website-Content-Pack/README.md` returned HTTP `403`.
+- **Production Chromium QA (`vite preview` across `360x800`, `390x844`, `768x1024`, `1280x800`, `1440x900`, `1920x1080`):**
+  - Hero & navbar preserved identically before vs after (`1440x900` `h1Rect` `{ top: 300, left: 267, width: 891, height: 219 }`, `headerHeight: 72`; `390x844` `h1Rect` `{ top: 296, left: 20, width: 350, height: 160 }`, `headerHeight: 72`).
+  - Selected Work started at exact fold (`800`, `844`, `1024`, `800`, `900`, `1080`), `overflowX: false` at all 6 viewports, migrated `body` background `rgb(255, 249, 245)` and ink `rgb(64, 44, 53)`.
+  - `/work` (`6 projects`), `/about`, broken image count (`0`), and `prefers-reduced-motion: reduce` (`transitionDuration: 1e-05s`, `h1Opacity: 1`) all passed.
+- **Dev draft preview QA (`?drafts=1`):**
+  - Home showed 4 featured projects (`Alfamart`, `MiMu`, `Hunterstarr`, `IKOM Channel`), `/work?drafts=1` showed `9 projects`, `/work/alfamart?drafts=1` rendered `6` metrics and `4` story stages, `/work/hunterstarr?drafts=1` and `/work/family-health-communication?drafts=1` rendered text-led without `.case-study__cover`, `/about?drafts=1` rendered `817 × 1075` portrait and `10` timeline items (`9` experience + `1` education), with `0` console warnings/errors and `0` runtime exceptions.
+- **Not measured:** Lighthouse scores, Core Web Vitals field/lab metrics, physical mobile devices, Firefox, and Safari.
+
+## Archived Phase 2.5 owner review
 
 The global masthead and hero optical balance on local `dev` are refined while preserving the owner-approved Phase 2.3 hero illustrations, Newsreader headline typography, gradient, scroll continuity, and full-viewport fold positions. Owner visual approval is requested before updating the favicon or proceeding to another section.
 

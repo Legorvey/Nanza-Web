@@ -1,10 +1,11 @@
-import { capabilities } from '../../content/capabilities.js';
+import { getCapabilities } from '../../lib/siteContent.js';
 import { Container } from '../layout/Container.jsx';
 import { SectionLabel } from '../ui/SectionLabel.jsx';
 import './Capabilities.css';
 import { layoutCopy } from '../../content/interface.js';
 
 export function Capabilities() {
+  const capabilities = getCapabilities();
   return (
     <section className="capabilities section rule-top">
       <Container>

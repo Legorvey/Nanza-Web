@@ -5,11 +5,7 @@ Operating rules for AI coding agents working on the Nazwa Az Zahra portfolio (`N
 Read this file, then `DESIGN.md`, before any edit. `AGENTS.md` covers process, content truth, and copy.
 `DESIGN.md` covers everything visual. If the two ever disagree, stop and ask the owner. Do not pick one yourself.
 
-**Current phase.** The routed portfolio is built. Phase 1 explores three development-only hero routes.
-The production homepage retains its existing presentation during review. The owner approved the
-direction in DESIGN.md, including selective corner gradients. Each composition requires visual review.
-Keep the existing stack and dependency set. Sections 4 to 6 record the original rebuild.
-Use current files when verifying content or architecture. HANDOFF.md records this phase's scope and checks.
+**Current phase.** Phase 2.5 hero and masthead (`1f47562`) are approved and frozen. Phase 3 migrates global design tokens to the Warm Blush Editorial palette (`src/styles/tokens.css`), stages all 9 project records and synchronized profile/experience/education/capabilities drafts under `_drafts/` (dev-only preview via `?drafts=1`, excluded from production builds), and documents the motion audit and Phase 4+ roadmap. Phase 4 will focus exclusively on Meet Nazwa and its transition from the approved hero. Keep the existing stack and dependency set. Sections 4 to 6 record the original rebuild; `DESIGN.md` owns current visual direction and retired legacy constraints. HANDOFF.md records each phase's scope and verification.
 
 ---
 
@@ -29,13 +25,11 @@ The test before calling anything done:
 
 - Name: Nazwa Az Zahra.
 - Communication Science student at Telkom University specializing in Marketing Communication.
-- Work so far spans marketing, branding, content production, and community campaigns (see the 6 projects in
-  `src/components/Projects.jsx`).
-- Strengths she lists: Content Planning, Branding, Marketing, Copywriting, Scriptwriting, Project Management,
-  News Reporting, Content Production.
-- Tools she lists: CapCut, Canva, Adobe Premiere, Adobe Photoshop, Meitu.
+- Work so far spans marketing, branding, content production, employer branding, news reporting, and community campaigns (6 currently published projects in `src/content/projects/`, plus 9 staged Phase 3 drafts in `src/content/projects/_drafts/` awaiting owner publication approval).
+- Strengths and tools are maintained in `src/content/about.js` and `src/content/capabilities.js` (with synchronized Phase 3 drafts in `src/content/_drafts/`).
 - Contact: `nazraza0408@gmail.com`, LinkedIn `https://www.linkedin.com/in/zahra-nazwa`,
   Instagram `https://instagram.com/nanza.azhhr`, resume at `public/Resume.pdf`.
+- Approved visual assets: `public/images/projects/mimu.jpg` (hero crop + MiMu list artwork; do not overwrite) and `public/images/nazwa-formal-portrait.png` (817x1075, approved for About/profile work, not the hero).
 
 **Unconfirmed. Ask the owner, never assume:**
 
@@ -102,8 +96,10 @@ src/
     about.js                # Bio paragraphs, "How I work" points (owner-approved), tools list
     experience.js           # From Resume.pdf only
     education.js            # From Resume.pdf only
+    _drafts/                # Dev-only synchronized drafts (about, capabilities, experience, education); excluded from prod builds
     projects/
       _template.js          # Documented schema, never rendered (filename starts with "_")
+      _drafts/              # Phase 3 staged project drafts (`published: false`, excluded from prod builds)
       <slug>.js             # One file per project, loaded with import.meta.glob('./projects/[!_]*.js', { eager: true })
   components/
     layout/                 # Header, Footer, PageShell, Container
@@ -111,7 +107,7 @@ src/
     blocks/                 # Case study blocks: Text, Image, Gallery, Video, Quote
     sections/               # Home: Hero, SelectedWork, Capabilities, AboutTeaser, ContactBand
   pages/                    # Home, Work, CaseStudy, About, NotFound
-  lib/                      # projects loader, dev-only schema validator, discipline helpers
+  lib/                      # projects loader, siteContent, dev-only draftPreview & schema validator, discipline helpers
   styles/                   # tokens.css, base.css, layout.css; component CSS sits next to its component
 public/
   Resume.pdf                # Keep this path. Existing links point to it
@@ -173,8 +169,9 @@ conventional message (`refactor:`, `feat:`, `style:`, `docs:`, `chore:`). Do not
 | `metrics` | no | `[{ value, label, note }]`. `note` holds the source and timeframe |
 | `story` | no | Stages in fixed order: `context`, `problem`, `approach`, `execution`, `outcome`, `retrospective` |
 | `links` | no | `[{ label, href }]`. Leave out entries with an empty `href` |
+| `textLed` | no | `true` omits the empty cover slot in CaseStudy when no project image is supplied |
 | `featured`, `order` | no | Home shows `featured: true` sorted by `order` |
-| `published` | yes | `false` hides the project everywhere |
+| `published` | yes | `false` hides the project everywhere (and drafts in `_drafts/` stay excluded from prod builds) |
 
 **Case study pages only exist when there is a case to tell.** A project gets a `/work/:slug` page only if
 `story.approach` or `story.execution` has real prose. Otherwise the Work list shows objective, role, and impact

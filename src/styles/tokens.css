@@ -1,14 +1,33 @@
-/* Design tokens from DESIGN.md */
+/* Design tokens from DESIGN.md: Warm Blush Editorial */
 :root {
-  /* Palette */
-  --color-paper: #f7f3ed;
-  --color-surface: #efe9df;
-  --color-ink: #1e1714;
-  --color-accent: #794a34;
-  --color-accent-hover: var(--color-ink);
-  --color-muted: #6a5d55;
-  --color-rule: rgba(30, 23, 20, 0.14);
-  --color-border: #877970;
+  /* Palette primitives */
+  --palette-ivory: #fff9f5;
+  --palette-blush: #f2bccb;
+  --palette-peach: #f4d3bd;
+  --palette-rose: #b84e69;
+  --palette-rose-functional: #85374e;
+  --palette-ink: #402c35;
+
+  /* Semantic color tokens */
+  --color-bg: var(--palette-ivory);
+  --color-surface: #f7edf0;
+  --color-surface-warm: #faefe8;
+  --color-text: var(--palette-ink);
+  --color-text-muted: #66505a;
+  --color-accent-decorative: var(--palette-rose);
+  --color-accent-interactive: var(--palette-rose-functional);
+  --color-hover-bg: #fdf3f6;
+  --color-hover-accent: var(--palette-ink);
+  --color-border: #826b75;
+  --color-rule: rgba(64, 44, 53, 0.14);
+  --color-focus: var(--palette-rose-functional);
+
+  /* Backward-compatible semantic aliases */
+  --color-paper: var(--color-bg);
+  --color-ink: var(--color-text);
+  --color-muted: var(--color-text-muted);
+  --color-accent: var(--color-accent-interactive);
+  --color-accent-hover: var(--color-hover-accent);
 
   /* Typography */
   --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;

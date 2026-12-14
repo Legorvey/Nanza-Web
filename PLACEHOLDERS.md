@@ -1,48 +1,70 @@
 # Items waiting on the owner
 
-These items are not permission to invent content. Unconfirmed availability, HR services, project dates, and process statements stay out of the UI.
+These items are not permission to invent content. Unconfirmed availability, HR services, project dates, unapproved candidate assets, and unapproved project drafts stay out of the production UI.
 
-## Facts and copy
+## Publication status of Phase 3 project drafts (`src/content/projects/_drafts/`)
 
-- [ ] [TODO: confirm] Whether HR / Human Capital belongs in the portfolio. No HR discipline, service list, or case study is published.
-- [ ] [TODO: confirm] Current availability. No availability line is published.
-- [ ] [TODO: confirm] Years for all six original projects. No project years are inferred from role dates in the resume.
-- [ ] [TODO: confirm] Whether the roles marked present in Resume.pdf remain current. Experience retains the resume's stated periods rather than inventing end dates.
-- [ ] [TODO: confirm] Resume.pdf is the latest approved version. Its experience and education are readable and used. Education says expected graduation 2027 as written in the PDF.
-- [ ] [TODO: confirm] A first-person account of how Nazwa works. `howIWork` is empty and its section is hidden.
-- [ ] [TODO: confirm] Detailed approach/execution prose and approved project links for each project. All six projects currently display objective, role, and impact inline; none links to a thin case-study page.
-- [ ] [TODO: confirm] Instagram's suitability for the professional portfolio. Its original address is retained.
+All 9 records from `Nazwa-Website-Content-Pack` are staged in `src/content/projects/_drafts/` with `published: false` (previewable in local dev via `?drafts=1` and excluded from production builds). The 6 legacy project files in `src/content/projects/` preserve their existing published state until owner approval.
 
-## Original claims requiring source and timeframe
+| Order | Slug | Organization | Featured | Draft status | Case study ready |
+|---:|---|---|---|---|---|
+| 1 | `alfamart` | Alfamart / Alfakarir | yes (1st) | Staged (`published: false`) | yes |
+| 2 | `mimu` | Matchachie Matchachu (MiMu) | yes (2nd) | Staged (`published: false`) | yes |
+| 3 | `hunterstarr` | Hunterstarr | yes (3rd) | Staged (`published: false`) | yes (text-led) |
+| 4 | `ikom-channel` | IKOM Channel | yes (4th) | Staged (`published: false`) | yes |
+| 5 | `opsy-store` | OPSY Store | no | Staged (`published: false`) | yes |
+| 6 | `mealth-wellness` | Mealth Wellness | no | Staged (`published: false`) | yes |
+| 7 | `kpm-telkom` | Korps Protokoler Mahasiswa (KPM) | no | Staged (`published: false`) | yes |
+| 8 | `sdgs-renewable-energy` | SDGs 7 Renewable Energy | no | Staged (`published: false`) | yes |
+| 9 | `family-health-communication` | Family Health Communication | no | Staged (`published: false`) | yes (text-led) |
 
-The public wording remains exactly as it appeared in the original project component. MiMu and IKOM carry `note: 'Owner-reported. [TODO: source and timeframe]'`; the UI displays only `Owner-reported.`
+## Content and facts awaiting confirmation
 
-- [ ] MiMu: “two active branches”. [TODO: source and timeframe]
-- [ ] MiMu: “highest sales during university Market Day”. [TODO: source and timeframe]
-- [ ] IKOM Channel: “100,000+ views”. [TODO: source and timeframe]
-- [ ] IKOM Channel: “1.5 million impressions”. [TODO: source and timeframe]
-- [ ] OPSY Store: “Expanded reseller networks, improved e-commerce sales growth, and successfully launched a physical storefront.” Confirm supporting materials; no numeric results have been added.
-- [ ] Mealth Wellness, KPM Telkom University, and SDGs 7 Renewable Energy: supply approved supporting work and outcome details without increasing the strength of the existing claims.
+- [ ] [TODO: confirm] **MiMu official title:** Updated portfolio says `Co-Founder & Chief Branding Officer`; ATS CV says `CEO`. Draft uses neutral `Co-Founder · Brand & Marketing` until confirmed.
+- [ ] [TODO: confirm] **Ongoing roles status:** Confirm whether `Matchachie Matchachu (MiMu)` (`October 2025 – present`) and `Mealth Wellness` (`January 2026 – present`) remain active, and confirm current MiMu branch count/status.
+- [ ] [TODO: confirm] **Publication approval for the 9 Phase 3 drafts** and synchronized `about`, `capabilities`, `experience`, and `education` updates (`src/content/_drafts/`).
+- [ ] [TODO: confirm] **Alfamart metric attribution:** Distinction preserved between single-post `360K+` views, campaign-level `900+` registrations, team/account `+48K` follower growth, and owner-reported `58` branches / `6 / week` cadence / `7` events. Confirm final public wording.
+- [ ] [TODO: confirm] **MiMu & IKOM & Hunterstarr & SDGs 7 metrics:** Confirm public wording and source notes (`70–200` cups sold, `70%+` ROI in Tasikmalaya without verified calculation, `5.2M+` single-item views, `79K+` / `10K+` established audience counts, `100K+` views, `1.5M+` impressions, `20+` residents educated).
+- [ ] [TODO: confirm] **Public Resume (`public/Resume.pdf`):** Review separately before replacing the existing public PDF with any newer CV (private ATS CV identifiers remain excluded).
+- [ ] [TODO: confirm] **Current availability:** No availability line is published until confirmed.
+- [ ] [TODO: confirm] **HR / Human Capital:** Leave out unless confirmed with supporting work.
+- [ ] [TODO: confirm] **Instagram link suitability** (`https://instagram.com/nanza.azhhr`) for the professional portfolio.
+- [ ] [TODO: confirm] **Custom brand mark and favicon:** Keep existing placeholder favicon until the approved custom mark arrives.
+- [ ] [TODO: confirm] **Production canonical domain** for `public/sitemap.xml` (currently `https://example.com`).
 
-## Images
+## Approved assets
 
-| Item | Current state | Needed |
-|---|---|---|
-| Portrait | Existing `public/images/foto-nazwa.jpeg`, 902x1414, retained | [TODO: confirm] approval and preferred 4:5 crop; ideally 1200x1500 |
-| MiMu | Existing `public/images/projects/mimu.jpg`, 800x450, retained in contained list frames | Higher-resolution 4:3 export, ideally 1600x1200; confirm descriptive alt text |
-| IKOM Channel | Typographic cover | Approved 4:3 image, 1600x1200 |
-| Mealth Wellness | Typographic cover | Approved 4:3 image, 1600x1200 |
-| OPSY Store | Typographic cover | Approved 4:3 image, 1600x1200 |
-| KPM Telkom University | Typographic cover | Approved 4:3 image, 1600x1200 |
-| SDGs 7 Renewable Energy | Typographic cover | Approved 4:3 image, 1600x1200 |
-| Social preview | No OG image reference until a real asset exists | `public/images/og.jpg`, 1200x630 |
+| Asset | Path | Dimensions | Usage |
+|---|---|---|---|
+| Formal portrait | `public/images/nazwa-formal-portrait.png` | `817 × 1075` | Approved for About and profile sections (not hero). Preserved at native aspect ratio. |
+| Existing MiMu cover | `public/images/projects/mimu.jpg` | `800 × 450` | Preserved unchanged; hero artwork uses a specific crop of this image. |
 
-Future case-study hero images should be 2400x1350 (minimum 1600x900). Gallery targets: 1800x1200 at 3:2, 1600x1200 at 4:3, or 1200x1200 square. Use WebP or AVIF when available. No generated portraits, logos, or mockups were added.
+## Candidate assets awaiting owner approval (`Nazwa-Website-Content-Pack/assets/review/`)
 
-## Deployment
+All 21 candidate assets remain outside `public/` and out of production code until the owner reviews permission, privacy, people depicted, and image resolution at full size:
 
-- [ ] [TODO: confirm] Production domain for `public/sitemap.xml`, currently `https://example.com`. Do not claim an unconfirmed live URL.
+| Project | Candidate file (in local staging pack) | Dimensions | Source | Status |
+|---|---|---:|---|---|
+| `alfamart` | `assets/review/alfamart/recruitment-on-camera.jpeg` | `1078 × 1800` | Nazwa_Portfolio_Updated.pdf p. 3 | `owner_review_required` |
+| `alfamart` | `assets/review/alfamart/alfability-interview.jpeg` | `1062 × 1800` | Nazwa_Portfolio_Updated.pdf p. 3 | `owner_review_required` |
+| `alfamart` | `assets/review/alfamart/seminar-coverage.jpeg` | `1350 × 1800` | Nazwa_Portfolio_Updated.pdf p. 3 | `owner_review_required` |
+| `alfamart` | `assets/review/alfamart/corporate-event.jpeg` | `1350 × 1800` | Nazwa_Portfolio_Updated.pdf p. 3 | `owner_review_required` |
+| `alfamart` | `assets/review/alfamart/published-content-feed.jpeg` | `1800 × 1431` | Nazwa_Portfolio_Updated.pdf p. 4 | `owner_review_required` |
+| `mimu` | `assets/review/mimu/product-packaging.jpeg` | `318 × 412` | Nazwa_Portfolio_Updated.pdf p. 5 | `owner_review_required` |
+| `mimu` | `assets/review/mimu/popup-promotion.jpeg` | `329 × 412` | Nazwa_Portfolio_Updated.pdf p. 5 | `owner_review_required` |
+| `mimu` | `assets/review/mimu/customer-interaction.jpeg` | `329 × 412` | Nazwa_Portfolio_Updated.pdf p. 6 | `owner_review_required` |
+| `mimu` | `assets/review/mimu/team-activation.jpeg` | `329 × 412` | Nazwa_Portfolio_Updated.pdf p. 6 | `owner_review_required` |
+| `ikom-channel` | `assets/review/ikom-channel/on-camera-reporting.jpeg` | `723 × 379` | Nazwa_Portfolio_Updated.pdf p. 8 | `owner_review_required` |
+| `ikom-channel` | `assets/review/ikom-channel/studio-production.jpeg` | `405 × 348` | Nazwa_Portfolio_Updated.pdf p. 8 | `owner_review_required` |
+| `ikom-channel` | `assets/review/ikom-channel/campus-coverage.jpeg` | `297 × 347` | Nazwa_Portfolio_Updated.pdf p. 8 | `owner_review_required` |
+| `opsy-store` | `assets/review/opsy-store/footwear-assortment.jpeg` | `870 × 408` | Nazwa_Portfolio_Updated.pdf p. 9 | `owner_review_required` |
+| `opsy-store` | `assets/review/opsy-store/social-promotion.jpeg` | `738 × 540` | Nazwa_Portfolio_Updated.pdf p. 9 | `owner_review_required` |
+| `mealth-wellness` | `assets/review/mealth-wellness/team-consultation.jpeg` | `435 × 751` | Nazwa_Portfolio_Updated.pdf p. 10 | `owner_review_required` |
+| `mealth-wellness` | `assets/review/mealth-wellness/yoga-activities.jpeg` | `274 × 311` | Nazwa_Portfolio_Updated.pdf p. 10 | `owner_review_required` |
+| `mealth-wellness` | `assets/review/mealth-wellness/content-direction.jpeg` | `274 × 419` | Nazwa_Portfolio_Updated.pdf p. 10 | `owner_review_required` |
+| `kpm-telkom` | `assets/review/kpm-telkom/gemastik.jpeg` | `681 × 421` | Nazwa_Portfolio_Updated.pdf p. 11 | `owner_review_required` |
+| `kpm-telkom` | `assets/review/kpm-telkom/protocol-team.jpeg` | `244 × 421` | Nazwa_Portfolio_Updated.pdf p. 11 | `owner_review_required` |
+| `kpm-telkom` | `assets/review/kpm-telkom/event-coverage.jpeg` | `431 × 421` | Nazwa_Portfolio_Updated.pdf p. 11 | `owner_review_required` |
+| `sdgs-renewable-energy` | `assets/review/sdgs-renewable-energy/community-team.jpeg` | `572 × 434` | Nazwa_Portfolio_Updated.pdf p. 12 | `owner_review_required` |
 
-## Retained sample material
-
-The previous three sample case-study files have underscore-prefixed names and `published: false`. They are retained as reference material, excluded from the project loader, and never shown on any route. They are not evidence of Nazwa's work.
+**Projects intentionally without imagery:** `hunterstarr` (no assets supplied; prepared for text-led presentation) and `family-health-communication` (no assets supplied; prepared for text-led presentation; never publish patient imagery or private health details). **Social preview:** `public/images/og.jpg` (`1200 × 630`) still pending.

@@ -92,16 +92,18 @@ export default function CaseStudy() {
               </dl>
             ) : null}
 
-            <div className="case-study__cover">
-              <Figure
-                src={project.cover?.src}
-                alt={project.cover?.alt || project.title}
-                ratio={project.cover?.ratio || '16:9'}
-                label={project.cover?.label || 'Project cover'}
-                dimensions={project.cover?.dimensions || '2400x1350'}
-                priority
-              />
-            </div>
+            {!project.textLed || project.cover?.src ? (
+              <div className="case-study__cover">
+                <Figure
+                  src={project.cover?.src}
+                  alt={project.cover?.alt || project.title}
+                  ratio={project.cover?.ratio || '16:9'}
+                  label={project.cover?.label || 'Project cover'}
+                  dimensions={project.cover?.dimensions || '2400x1350'}
+                  priority
+                />
+              </div>
+            ) : null}
           </Container>
         </header>
 

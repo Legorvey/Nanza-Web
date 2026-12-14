@@ -2,9 +2,11 @@ import { Container } from '../components/layout/Container.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Figure } from '../components/ui/Figure.jsx';
 import { SectionLabel } from '../components/ui/SectionLabel.jsx';
-import { aboutContent } from '../content/about.js';
-import { education } from '../content/education.js';
-import { experience } from '../content/experience.js';
+import {
+  getAboutContent,
+  getEducation,
+  getExperience,
+} from '../lib/siteContent.js';
 import { siteConfig } from '../content/site.config.js';
 import './About.css';
 import { publicText } from '../lib/content.js';
@@ -18,7 +20,9 @@ export default function About() {
   const rootRef = useRef(null);
   useEditorialMotion(rootRef);
   usePageMotion(rootRef);
-  const { portrait, intro, howIWork, strengths, tools } = aboutContent;
+  const { portrait, intro, howIWork, strengths, tools } = getAboutContent();
+  const experience = getExperience();
+  const education = getEducation();
 
   const visibleExperience = experience.filter(
     (item) => siteConfig.showPlaceholders || !item.placeholder,

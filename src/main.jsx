@@ -25,8 +25,17 @@ const studyRoutes = import.meta.env.DEV
   : [];
 const router = createBrowserRouter([...studyRoutes, { path: '*', element: <App /> }]);
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <RouterProvider router={router} />
-  </StrictMode>,
-);
+async function boot() {
+  if (import.meta.env.DEV) {
+    const { initDraftPreview } = await import('./lib/draftPreview.js');
+    await initDraftPreview();
+  }
+
+  createRoot(document.getElementById('root')).render(
+    <StrictMode>
+      <RouterProvider router={router} />
+    </StrictMode>,
+  );
+}
+
+boot();

@@ -6,7 +6,7 @@ const projectModules = import.meta.glob('../content/projects/[!_]*.js', {
   eager: true,
 });
 
-function sortProjects(a, b) {
+export function sortProjects(a, b) {
   const orderA = typeof a.order === 'number' ? a.order : 999;
   const orderB = typeof b.order === 'number' ? b.order : 999;
   if (orderA !== orderB) return orderA - orderB;
@@ -32,23 +32,33 @@ const loadedProjects = Object.entries(projectModules)
   .map((project) => publicContent(project))
   .sort(sortProjects);
 
+let activeProjects = loadedProjects;
+
+export function setDraftProjects(draftList) {
+  if (Array.isArray(draftList) && draftList.length > 0) {
+    activeProjects = [...draftList]
+      .map((project) => publicContent(project))
+      .sort(sortProjects);
+  }
+}
+
 export { STORY_STAGES };
 
 export function getAllProjects() {
-  return loadedProjects;
+  return activeProjects;
 }
 
 export function getFeaturedProjects(limit = 4) {
-  const featured = loadedProjects.filter((project) => project.featured);
+  const featured = activeProjects.filter((project) => project.featured);
   return featured.slice(0, limit);
 }
 
 export function getProjectBySlug(slug) {
-  return loadedProjects.find((project) => project.slug === slug) || null;
+  return activeProjects.find((project) => project.slug === slug) || null;
 }
 
 export function getAdjacentProjects(slug) {
-  const caseStudies = loadedProjects.filter(hasCaseStudy);
+  const caseStudies = activeProjects.filter(hasCaseStudy);
   const index = caseStudies.findIndex((project) => project.slug === slug);
   if (index === -1) return { previous: null, next: null };
 
@@ -60,7 +70,7 @@ export function getAdjacentProjects(slug) {
 
 export function getProjectYears() {
   const years = new Set();
-  loadedProjects.forEach((project) => {
+  activeProjects.forEach((project) => {
     if (project.year) years.add(String(project.year));
   });
   return Array.from(years).sort((a, b) => Number(b) - Number(a));

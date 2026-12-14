@@ -1,9 +1,9 @@
 .site-header {
-  --header-bg: #fff9f5;
-  --header-ink: #402c35;
-  --header-rose: #85374e;
-  --header-rule: rgba(64, 44, 53, 0.14);
-  --header-blush-tint: #fdf3f6;
+  --header-bg: var(--color-bg);
+  --header-ink: var(--color-text);
+  --header-rose: var(--color-accent-interactive);
+  --header-rule: var(--color-rule);
+  --header-blush-tint: var(--color-hover-bg);
   position: sticky;
   top: 0;
   z-index: 20;
