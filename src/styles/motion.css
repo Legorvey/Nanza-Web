@@ -4,6 +4,11 @@
     scale: var(--image-scale, 1.14);
   }
 
+  [data-motion-scope='self'] .figure__img {
+    translate: none;
+    scale: 1;
+  }
+
   #main {
     view-transition-name: page;
     background-color: var(--color-paper);

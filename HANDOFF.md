@@ -1,4 +1,56 @@
-# Phase 4 owner review
+# Phase 4 correction + Phase 5 owner review
+
+Removed **Meet Nazwa** from Home (keeping `public/images/nazwa-formal-portrait.png` and personal biography exclusive to `/about`) and substantially redesigned the homepage below the frozen Phase 2.5 hero, the **Work** archive, and the shared **Case Study** presentation on local `dev` (`Hero -> Selected Work -> Creative Disciplines -> Contact -> Footer`). All Phase 3 drafts remain `published: false` in production until owner publication approval.
+
+[Hero freeze desktop](screenshots/phase-5/hero-freeze-desktop.png) · [Home desktop full](screenshots/phase-5/home-desktop-full.png) · [Home mobile full](screenshots/phase-5/home-mobile-full.png) · [Selected Work desktop](screenshots/phase-5/selected-work-desktop.png) · [Work archive desktop](screenshots/phase-5/work-archive-desktop.png) · [Work archive mobile](screenshots/phase-5/work-archive-mobile.png) · [Case study MiMu](screenshots/phase-5/case-study-mimu.png) · [Case study Alfamart](screenshots/phase-5/case-study-alfamart.png) · [Case study Hunterstarr](screenshots/phase-5/case-study-hunterstarr.png) · [Scroll & interaction recording](screenshots/phase-5/scroll-interaction.webm)
+
+### 1. Visual & architectural overhaul summary
+
+- **Hero freeze & fold continuity:** Kept `Hero.jsx`, `Hero.css`, `Header.jsx`, `Header.css`, `artwork/*`, and `favicon.png` frozen. `SelectedWork` (`#selected-work`) now begins at the exact hero fold, continuing the Hero's bottom-left Blush Pink radial wash (`rgba(242, 188, 203, 0.42)`) seamlessly into Warm Ivory (`#fff9f5`) with no horizontal rule or empty gap.
+- **Project art direction & bespoke plates (`src/lib/projectArtDirection.js`, `src/components/ui/ProjectVisual.jsx`):** Replaced generic `IMAGE 4:3 / 1600x1200` placeholder rectangles with Warm Blush Editorial folio plates (deep plum `#402c35` for Alfamart/SDGs 7, blush `#f7edf0` for IKOM/Mealth, warm peach `#faefe8` for OPSY, ivory `#fff9f5` for KPM) displaying real sourced metrics or clean typographic specimens, while framing `public/images/projects/mimu.jpg` untouched at its native `16:9` ratio.
+- **Selected Work (`src/components/sections/SelectedWork.jsx`, `useSelectedWorkMotion.js`):** Replaced ruled numbered rows with oversized Newsreader `Selected work` display typography and four alternating editorial spreads:
+  1. **Alfamart** (`7/5` lead spread with deep plum editorial folio plate and recruitment/employer-branding copy).
+  2. **MiMu** (`12-col` feature showcase framing authentic MiMu artwork on a blush mat with a `5/7` caption bar beneath).
+  3. **Hunterstarr** (`textLed` full-width warm-peach typographic broadsheet with zero empty image frame and sourced `5.2M+` / `79K+` / `10K+` metrics).
+  4. **IKOM Channel** (`5/7` reversed editorial spread).
+- **Creative Disciplines (`src/components/sections/Capabilities.jsx`, `useDisciplinesMotion.js`):** Full-bleed recessed Blush Ivory (`#f7edf0`) band presenting **Branding**, **Content**, **Marketing**, and **Campaigns** as oversized interactive Newsreader links to `/work?discipline=<id>` with live tabular project counts.
+- **Contact & Footer colophon (`ContactBlock.jsx`, `useContactMotion.js`, `Footer.jsx`):** Added a bottom-right peach-to-blush corner wash with an oversized Newsreader closing statement (`Have a role or project in mind?`), direct `mailto:` address link, `Copy email` (`aria-live="polite"`), direct channels, and a streamlined editorial colophon footer.
+- **Work archive (`src/pages/Work.jsx`, `useArchiveMotion.js`):** Redesigned into an asymmetric `12-col` editorial archive combining wide `7/5` and `5/7` splits, `6-col` companion entries, and full-width `textLed` folios with GSAP `Flip` filter transitions (`All`, `Marketing`, `Branding`, `Content`, `Campaigns`).
+- **Case study template (`src/pages/CaseStudy.jsx`, `useCaseStudyMotion.js`, `Metric.css`):** Added project-matched header washes, suppressed duplicate `context` text matching `project.summary`, eliminated empty image covers, promoted `MetricRow` (`Reported figures`) or an italic `Objective` callout for text-led studies (rendering metrics once per study), added `Documentation` gallery support, and upgraded the adjacent case-study pager.
+- **Dev preview & localhost-only candidate media (`vite.config.js`, `src/lib/draftPreview.js`, `src/lib/previewState.js`, `src/main.jsx`):** Added `/preview` to enter 9-project draft mode across all routes (`sessionStorage`), plus dev-only footer controls and a loopback-only whitelisted `/__local-review-media/<key>` middleware (`?media=1`) so candidate photos can be inspected locally without copying them into `public/` or `dist/`.
+
+### 2. Exact changed, added & removed files
+
+- **Added:** `src/lib/previewState.js`, `src/lib/projectArtDirection.js`, `src/content/_drafts/artDirection.js`, `src/components/ui/ProjectVisual.jsx`, `src/components/ui/ProjectVisual.css`, `src/components/sections/useSelectedWorkMotion.js`, `src/components/sections/useDisciplinesMotion.js`, `src/components/sections/useContactMotion.js`, `src/pages/useCaseStudyMotion.js`, `screenshots/phase-5/*` (9 PNGs + `scroll-interaction.webm`).
+- **Modified:** `.gitignore`, `vite.config.js`, `src/main.jsx`, `src/styles/motion.css`, `src/content/interface.js`, `src/lib/draftPreview.js`, `src/lib/useArchiveMotion.js`, `src/components/ui/Metric.css`, `src/components/sections/SelectedWork.jsx`, `src/components/sections/SelectedWork.css`, `src/components/sections/Capabilities.jsx`, `src/components/sections/Capabilities.css`, `src/components/sections/ContactBlock.jsx`, `src/components/sections/ContactBlock.css`, `src/components/layout/Footer.jsx`, `src/components/layout/Footer.css`, `src/pages/Home.jsx`, `src/pages/Work.jsx`, `src/pages/Work.css`, `src/pages/CaseStudy.jsx`, `src/pages/CaseStudy.css`, `AGENTS.md`, `DESIGN.md`, `HANDOFF.md`.
+- **Removed:** `src/components/sections/MeetNazwa.jsx`, `src/components/sections/MeetNazwa.css`, `src/components/sections/useMeetNazwaMotion.js`.
+
+### 3. Browser, isolation & QA verification
+
+- **Hero freeze (`vite preview`, 6 viewports):** Verified `headerHeight: 72px`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `hasMeetNazwa: false`, `overflowX: false`, `brokenImgs: 0`, and section order `['hero', 'selected-work', 'disciplines', 'contact']` at `360×800`, `390×844`, `768×1024`, `1280×800`, `1440×900` (`h1Rect: { top: 301, left: 267, width: 891, height: 219 }`), and `1920×1080` (`390×844` `h1Rect: { top: 296, left: 20, width: 350, height: 160 }`).
+- **Production & draft isolation:**
+  - `dist/` scan for draft/staging strings (`alfamart`, `hunterstarr`, `MagangHub`, `family-health-communication`, `Nazwa-Website-Content-Pack`, `assets/review`, `__local-review-media`, `70%+`, `5.2M+`): `0` matches.
+  - Raw HTTP checks against dev server: `/Nazwa-Website-Content-Pack/README.md` -> `403`, `/__local-review-media/%2e%2e%2fpackage.json` and `/__local-review-media/../../package.json` -> `404`, `/__local-review-media/alfamart/published-content-feed` -> `200` (`image/jpeg`), `/Resume.pdf` -> `200` (`%PDF-`).
+  - Production `/work` rendered `6 projects` with `0` case-study links; `/work/mimu` and `/missing-route` rendered `Page not found`.
+- **Interactive controls & routes (dev draft preview via `/preview`):**
+  - `Skip link -> #main`; `Tab` traversal reached Wordmark -> `Work` -> `About` -> `Get in touch` -> `View all work (9)` -> Alfamart -> MiMu -> Hunterstarr -> IKOM -> Disciplines -> Contact -> Footer with visible `:focus-visible` outlines.
+  - Mobile `MENU` toggle -> `aria-expanded="true"`, `Escape` closed drawer and returned focus to `.menu-toggle`.
+  - Work Flip filters -> `All` (`9 projects`), `Marketing` (`6 projects`), `Branding` (`3 projects`), `Content` (`7 projects`), `Campaigns` (`5 projects`), each setting `aria-pressed="true"`.
+  - Creative Disciplines first row (`Branding`) -> navigated to `/work?discipline=branding`.
+  - Case studies (`mimu`, `alfamart`, `hunterstarr`) -> each rendered `1` `<h1>`, `3` deduplicated stages (`Approach`, `Execution`, `Outcome`), `1` `.metric-row`, `0` broken images, and `0` horizontal overflow.
+  - Contact `Copy email` -> announced `"Email copied"` with clipboard permission (and fallback `"Copy unavailable. Email: nazraza0408@gmail.com"` without permission).
+  - Footer `Back to top` -> scrolled to `scrollY = 0` and focused `.site-wordmark`.
+  - Scrolled `/work/alfamart?drafts=1&media=1` -> loaded all `5/5` whitelisted candidate photos cleanly locally (no candidate photos committed).
+  - Reverse scroll (`y -> 0`) restored `.hero-art--left` opacity to `1`. `prefers-reduced-motion: reduce` set transitions to `1e-05s` and kept Selected Work header & copy at `opacity: 1`.
+  - Console errors / warnings / uncaught exceptions: `0`.
+- **Anti-Slop Delivery Gate (`During` mode, dial `ENERGY 3 / RHYTHM 3 / MOTION 3`):**
+  - Block 1 (Hard Gate): PASS (R-02 zero em dashes; R-03 zero mobile overflow/broken layout; R-17/R-18/R-36/R-38 sourced content only; R-23/R-24/R-26 zero dead controls; R-25 WCAG AA verified; R-27 empty filter state present; R-32/R-39 keyboard/ARIA/cursor verified; R-40 sized media and `fetchPriority="high"`).
+  - Block 2 (Purpose-Gate): PASS (R-01 corner washes continue hero blush/peach atmosphere; R-06 Newsreader + IBM Plex Sans editorial pairing; R-19 section-scoped GSAP transitions + Flip serve scroll continuity and filtering; R-04/R-07/R-08/R-09/R-10/R-12/R-13/R-14/R-22 not misused).
+  - Block 3 (Liveliness): PASS (Explicit design read & dials `ENERGY 3 / RHYTHM 3 / MOTION 3`, alternating spreads vs recessed typographic discipline band vs broadsheet, structural whitespace, single Functional Rose interactive accent, Warm Blush Editorial identity motif).
+  - Block 4 (Craftsmanship & Locks): PASS (C-1..C-5, R-05, R-11, R-15, R-16, R-20, R-21, R-29, R-30, R-31).
+- **Limitations / not measured:** Lighthouse scores, Core Web Vitals field/lab metrics, physical mobile hardware, Firefox, and Safari were not tested.
+
+## Archived Phase 4 owner review
 
 Phase 4 implemented **Meet Nazwa** (`Hero -> Meet Nazwa -> Selected Work -> Capabilities -> Contact`) and its scroll-linked transition from the approved Phase 2.5 hero, while keeping the first-viewport hero, masthead, Selected Work layout, Capabilities, Contact, and About page unchanged and keeping all Phase 3 drafts unpublished. Stopping for owner visual approval before Phase 5.
 

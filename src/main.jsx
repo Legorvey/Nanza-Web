@@ -23,13 +23,22 @@ const studyRoutes = import.meta.env.DEV
       },
     }))
   : [];
-const router = createBrowserRouter([...studyRoutes, { path: '*', element: <App /> }]);
 
 async function boot() {
   if (import.meta.env.DEV) {
+    if (window.location.pathname === '/preview') {
+      window.sessionStorage.setItem('nanza_drafts', '1');
+      const nextSearch = new URLSearchParams(window.location.search);
+      if (nextSearch.get('media') === '1') {
+        window.sessionStorage.setItem('nanza_draft_media', '1');
+      }
+      window.history.replaceState(null, '', '/');
+    }
     const { initDraftPreview } = await import('./lib/draftPreview.js');
     await initDraftPreview();
   }
+
+  const router = createBrowserRouter([...studyRoutes, { path: '*', element: <App /> }]);
 
   createRoot(document.getElementById('root')).render(
     <StrictMode>

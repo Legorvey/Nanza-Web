@@ -32,13 +32,13 @@ Phase 3 retires legacy constraints that conflicted with the Warm Blush Editorial
 - Legacy umber-and-tan palette (`#f7f3ed`, `#efe9df`, `#794a34`, `#1e1714`) is retired in `src/styles/tokens.css`.
 - Mandatory numbered section markers (`01 / ...`), mandatory horizontal ruled indexes, and repetitive editorial list compositions are retired for upcoming Phase 4+ sections. Functional borders, accessible labels, and focus indicators remain required.
 
-### Proposed homepage roadmap (Phase 4+)
+### Authorized information architecture (Phase 5+)
 
-Planned narrative sequence for future phases (do not reorder or rebuild the current homepage until each phase is approved):
+The owner authorized the following page architecture (About page redesign is reserved for the next phase):
 
-`Hero -> Meet Nazwa -> Selected Work -> Experience -> Behind the Work -> Capabilities -> Education & Recognition -> Contact -> Footer`
-
-Phase 4 will focus exclusively on **Meet Nazwa** and its transition from the approved hero.
+- **Home (`/`):** `Hero -> Selected Work -> Creative Disciplines -> Contact -> Footer`
+- **Work (`/work`, `/work/:slug`):** `Project archive -> Project exploration -> Individual case studies`
+- **About (`/about`):** `Portrait -> Personal introduction -> Experience -> Education -> Capabilities -> Recognition -> Resume -> Contact`
 
 ## 2. Phase 1 studies (archived after owner review)
 
@@ -280,8 +280,8 @@ Audited `src/lib/motion.js`, `src/lib/scroll.js`, `src/lib/useEditorialMotion.js
 2. **Identified overlap 1 (`.figure__img` scale/transform collision):** `motion.css` assigns `scale: var(--image-scale, 1.14)` and `translate: 0 var(--image-drift, 0px)` to `.figure__img`. `useImmersiveMotion` scrubs `--image-drift` and toggles `--image-scale` (`1.14` to `1.2`) on hover, while `projectReveal.js` (`scale: 1.08 -> 1` + `clearProps: 'transform'`) and `useEditorialMotion` (`scale: 1.05 -> 1` + `clearProps: 'transform'`) animate GSAP `transform` on the exact same `.figure__img` node. Both should not mutate the same element concurrently.
 3. **Identified overlap 2 (Global `h2` selector in `useImmersiveMotion`):** `PageShell` invokes `useImmersiveMotion(mainRef, route)`, which queries every `h2, .about-timeline__role, .about-lists__heading` inside `<main>` and attaches a `36px` clip-path upward reveal in both scroll directions. Phase 4 added a narrowly scoped opt-out via `[data-motion-scope="self"]`: `useImmersiveMotion` skips headings, `.figure__img`, and hover rows inside any section carrying `data-motion-scope="self"` so custom sections own their own animations without disabling sitewide motion.
 4. **Identified overlap 3 (`.figure` / `.figure__frame` hover vs revisit):** `scrollReveal.js` applies a revisit `y: -38 -> 0` tween with `clearProps: 'transform'` on `.figure__frame`, while `useImmersiveMotion` animates `y: -10, rotation: -1.25` on `.figure` and clears on `focusin`. Keeping scroll-revisit and pointer-hover on separate wrappers avoids competing transform resets.
-5. **Identified overlap 4 (Duplicate `fonts.ready` refresh calls):** `useEditorialMotion`, `useImmersiveMotion`, `useMeetNazwaMotion`, and `useArchiveMotion` each register separate `document.fonts.ready.then(() => ScrollTrigger.refresh())` listeners on mount.
-6. **Target pattern for Phase 4+ (`useArtworkMotion`, `useMeetNazwaMotion`):** `Hero` and `MeetNazwa` demonstrate the clean pattern: one section-scoped hook using `gsap.matchMedia()` anchored to the section `ref` with `data-motion-scope="self"`, separating layout placement, plane/paper layer, clip mask, and typography onto distinct DOM wrappers, with automatic cleanup on unmount and immediate static fallback under reduced motion. Future sections must follow this scoped pattern and avoid adding a second scroll/Lenis loop.
+5. **Identified overlap 4 (Duplicate `fonts.ready` refresh calls):** `useEditorialMotion`, `useImmersiveMotion`, `useSelectedWorkMotion`, `useDisciplinesMotion`, `useContactMotion`, `useCaseStudyMotion`, and `useArchiveMotion` register `document.fonts.ready.then(() => ScrollTrigger.refresh())` listeners per mounted section/route.
+6. **Target pattern for Phase 5+ (`useArtworkMotion`, `useSelectedWorkMotion`, `useDisciplinesMotion`, `useContactMotion`, `useCaseStudyMotion`):** Each section owns a scoped `gsap.matchMedia()` hook anchored to the section `ref` with `data-motion-scope="self"`, separating layout placement, clip mask, inner parallax/zoom (`[data-visual-parallax]`, `[data-visual-zoom]`), and typography onto distinct DOM wrappers, with automatic cleanup on unmount and immediate static fallback under reduced motion. `motion.css` scopes `[data-motion-scope="self"] .figure__img` back to `translate: none; scale: 1` so gallery images inside custom sections never collide with `useImmersiveMotion`. Never add a second scroll/Lenis loop.
 
 ---
 
@@ -292,12 +292,12 @@ unique `<title>` and `<meta name="description">` via React 19 head hoisting.
 
 ### Home (`/`)
 
-Five bands, each with a distinct composition (no two adjacent bands share a layout):
+Four main bands plus the colophon footer, each with a distinct spatial composition (no two adjacent bands share a layout):
 
 1. **Approved Phase 2.3 hero with Phase 2.5 masthead & optical balance.** The owner approved the Phase 2 typographic direction and the Phase 2.3 hero illustrations and composition. Place the two-part Newsreader
    headline in the initial viewport with an italic closing phrase, warm ivory paper and the existing bottom-left
    blush gradient, lifted optically (`--hero-optical-lift: 4.5vh` on desktop/tablet, `5.5vh` on mobile) via bottom margin so it balances the weight of the bottom corner illustrations. The global masthead uses edge-aligned responsive padding (`16–20px` mobile, `18–24px` tablet/desktop)
-   with the IBM Plex Sans wordmark, uppercase `WORK`, `ABOUT`, and the `"GET IN TOUCH"` CTA (collapsed into the mobile Menu drawer below `640px`). Meet Nazwa begins at the exact hero fold.
+   with the IBM Plex Sans wordmark, uppercase `WORK`, `ABOUT`, and the `"GET IN TOUCH"` CTA (collapsed into the mobile Menu drawer below `640px`). Selected Work begins at the exact hero fold with zero initial-viewport intrusion.
    The headline settles over 650ms and rests immediately under reduced motion.
    Frame the lower left with a camera and wrist strap over a printed magazine, swatch fan and open planning
    notebook. A pencil crosses the gutter and a curled strip of film brings the eye back across the paper.
@@ -311,52 +311,45 @@ Five bands, each with a distinct composition (no two adjacent bands share a layo
    Keep the drawings decorative and clear of the masthead, headline and fold.
    The headline leads. Start assembling objects 320ms later, back to front, with a 75ms stagger.
    Fine mouse input moves foreground objects slightly farther than paper in the back. Objects rest between
-   inputs. As Meet Nazwa enters, move both drawings outward and down and fade them with scroll progress.
+   inputs. As Selected Work enters, move both drawings outward and down and fade them with scroll progress.
    Scrolling back restores both. Reduced motion uses the complete, static drawings.
-   Match the blush and ivory across the fold into Meet Nazwa.
+   Match the blush and ivory across the fold directly into Selected Work.
 
-2. **Meet Nazwa (Phase 4 asymmetric editorial composition, `data-motion-scope="self"`):**
-   - Placed immediately after Hero, replacing the legacy `AboutTeaser` band so About copy is not duplicated later on Home.
-   - Continues the top-left Blush Pink radial wash (`#f2bccb88`) into Warm Ivory (`var(--color-bg)`), with no numbered section marker, no extra rules, and no cards.
-   - Desktop (`>= 768px`): asymmetric 2-column composition pairing the substantial `public/images/nazwa-formal-portrait.png` (`817:1075` native aspect ratio, `object-position: center top`, framed cleanly over a subtle offset `--color-surface` blush paper plane) on the left with expressive Newsreader greeting (`Hi, I'm` + italic `Nazwa.`), concise factual copy (`max-width: 42ch`), and a single `"More about me"` `<TextLink>` to `/about` on the right.
-   - Mobile (`< 768px`): recomposed vertical stack (heading -> portrait -> copy -> `"More about me"` link) preserving native portrait proportions and `44px` tap target height.
-   - Motion (`useMeetNazwaMotion`): reversible scrubbed scroll-linked timeline (`top 96%` to `top 28%`) separating the blush plane (`y: 44 -> 0`), portrait mask (`y: 34 -> 0`, `clipPath`), portrait image (`scale: 1.03 -> 1`, `transform-origin: center top`), heading, and copy onto distinct wrappers; static and fully visible under reduced motion.
-3. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
-   - Separated cleanly from Meet Nazwa by `1px solid var(--color-rule)` on `var(--color-paper)` (legacy boundary blush wash removed). Full-width rows separated by `1px solid var(--color-rule)`.
-   - Each featured row combines tabular index (`01`, `02`, `03`), `4:3` `<Figure>` thumbnail, project title, organization,
-     role, and factual impact line. Links to `/work/:slug` only when the project has real case study prose (see `AGENTS.md §8`).
-   - Footer action: `"View all work"` -> `/work`.
-4. **Capabilities (`02 / CAPABILITIES`: recessed `--color-surface` typographic index):**
-   - Disciplines from `src/content/capabilities.js` arranged in clean multi-column typographic lists (tabular index +
-     discipline heading + plain-language service list). No icons, no cards.
-5. **Contact Band (`04 / CONTACT`: horizontal ruled band):**
-   - Left (5 cols): calm invitation heading (`<h2>`, no exclamation mark).
-   - Right (7 cols): email address with copy control + `aria-live` confirmation, plus LinkedIn, Instagram, and Resume (PDF).
+2. **Selected Work (Phase 5 alternating editorial spreads, `data-motion-scope="self"`):**
+   - Begins at the exact hero fold, continuing the Hero's bottom-left Blush Pink radial wash (`rgba(242, 188, 203, 0.42)`) into Warm Ivory (`var(--color-bg)`) with no dividing border or gap.
+   - Header: oversized Newsreader `<h2>` (`Selected <em>work</em>`) alongside standfirst `"Brands, channels, communities."` and `"View all work (N)"`.
+   - Alternating spreads via `<ProjectVisual>` and `projectArtDirection.js` (no numbered rows, no tiny `4:3` thumbnails, no generic grey placeholder boxes):
+     - **Lead / Reversed spreads (`7/5` and `5/7` asymmetric splits):** e.g., Alfamart (deep plum `#402c35` editorial folio plate showing sourced `360K+` and `900+` metrics when no photo is approved) and IKOM Channel (`3:2` blush broadcast plate).
+     - **Feature Showcase (`12-col` stage):** frames MiMu's untouched authentic `16:9` artwork (`public/images/projects/mimu.jpg`) on a `--color-surface` blush mat with a `5/7` editorial caption bar beneath.
+     - **Text-Led Broadsheet (`textLed: true`):** full-width `--color-surface-warm` (`#faefe8`) spread (Hunterstarr) with zero empty image frame and an editorial stack of sourced metrics (`5.2M+`, `79K+`, `10K+`) with attribution notes.
+   - Interactive affordance: projects with real case studies (`hasCaseStudy(project)`) link cleanly from visual plate, `<h3>` title, and action link; non-case-study production entries render factual inline summaries without fake click/hover states.
+   - Motion (`useSelectedWorkMotion`): reversible scrubbed fold handoff (`top 96%` to `top 34%`) on header and first spread (`y` + `clipPath` + `scale` without dimming text opacity), plus once-on-enter reveals and subtle desktop image parallax on subsequent spreads.
+
+3. **Creative Disciplines (`#disciplines`, recessed `--color-surface` typographic rows, `data-motion-scope="self"`):**
+   - Presents the four primary areas (**Branding**, **Content**, **Marketing**, **Campaigns**) as full-width interactive editorial links to `/work?discipline=<id>`, pairing oversized Newsreader display titles (`clamp(2.15rem, 4.5vw, 3.9rem)`) with plain-language service summaries and live tabular project counts. No cards, icons, tool walls, or skill bars.
+
+4. **Contact Band (`#contact`, `data-motion-scope="self"`):**
+   - Warm Ivory ground with a subtle bottom-right peach-to-blush corner wash echoing the Hero. Oversized Newsreader closing statement (`Have a role or project <em>in mind?</em>`), large `mailto:` address link, primary `"Email Nazwa"` button, secondary `"Copy email"` button with `aria-live="polite"` feedback, and right-column direct channels (`LinkedIn`, `Instagram`, `Resume (PDF)`).
+
+5. **Footer (editorial colophon):**
+   - Top colophon split (`Nazwa Az Zahra` + role left; inline navigation, external channels, email, and copy control right) and bottom row (`© <year> Nazwa Az Zahra`, dev-only preview toggles in `import.meta.env.DEV`, and `"Back to top"` anchor).
 
 ### Work (`/work`)
 
-- **Header band:** `<h1>` (`Work`) and a single factual lead sentence.
-- **Filter bar:** Discipline filter buttons (`All`, plus active disciplines present in published projects) with
-  `aria-pressed` and a tabular count (`6 projects`).
-- **Project archive:** Ruled editorial rows or 2-column asymmetric list (never identical floating cards). Each item
-  renders `<Figure ratio="4:3">`, organization, discipline tags, title, role, objective, and impact. Projects with
-  full case studies include an explicit link (`Read the <Title> case study`); projects without story prose display
-  their facts inline with no dead link.
+- **Header band (`data-motion-scope="self"`):** Top-left blush wash, oversized Newsreader `<h1>` (`Work`), single factual lead sentence, wrapping discipline filter buttons (`All`, plus active disciplines) with `aria-pressed`, and tabular count (`N projects`).
+- **Editorial archive (`.work-grid`, GSAP Flip via `useArchiveMotion`):**
+  - Featured / media-bearing entries compose as alternating `7/5` and `5/7` wide spreads; secondary entries compose in `6-col` asymmetric pairs using `<ProjectVisual>` editorial plates or authentic photos; `textLed` entries (`hunterstarr`, `family-health-communication`) render as full-width tonal broadsheet folios with zero empty image frames.
 
 ### Case Study (`/work/:slug`)
 
-Only reachable for published projects that have real `story.approach` or `story.execution` prose. Unknown slugs or
-summary-only slugs render `NotFound`.
+Only reachable for projects that have real `story.approach` or `story.execution` prose. Unknown slugs or summary-only slugs render `NotFound`.
 
-- **Header band:** `"Back to all work"` link, discipline label, `<h1>` title, 1-2 sentence summary, and full-width
-  `16:9` `<Figure>` cover (`loading="eager"`, `fetchPriority="high"`).
-- **Body (Desktop 4-col sticky meta rail + 1-col offset + 7-col prose):**
-  - Left rail: Organization, Role, Disciplines, Year (only if confirmed), external Links (only if `href` is non-empty),
-    and verified Metric cells (`--color-surface`, tabular figures, and visible `note` when present).
-  - Right prose column (`max-width: 62ch`): renders populated `story` stages in fixed order (`Context`, `Problem`,
-    `Approach`, `Execution`, `Outcome`, `Retrospective`) using case study blocks (`Text`, `Image`, `Gallery`, `Video`,
-    `Quote`). Omitted stages render nothing.
-- **End navigation:** link to the next published case study (if one exists) and `"Back to all work"`.
+- **Header band (`data-motion-scope="self"`):** Tonal top-right wash matched to `projectArtDirection`, `"Back to all work"` link, discipline list, organization kicker, oversized Newsreader `<h1>`, standfirst `summary`, and hairline credits strip (`Organization`, `Role`, optional `Year`/`Duration`/`Team`/`Tools`).
+- **Cover vs text-led visual anchor:**
+  - Projects with an image render a framed `<ProjectVisual>` cover (`loading="eager"`, `fetchPriority="high"`).
+  - Image-less projects omit the cover slot completely and promote either a single-render `MetricRow` (`Reported figures`) or an italic Newsreader `Objective` callout directly under the credits strip.
+- **Deduplicated narrative stages:** Suppresses `context` when identical to `project.summary`, renders `MetricRow` at most once (either in the hero results band or inside `Outcome`, never both), and renders `GalleryBlock` (`Documentation`) and `Project links` when populated.
+- **End navigation:** Adjacent previous/next case study cards on `--color-surface` with `"Back to all work"` archive fallback.
 
 ### About (`/about`)
 

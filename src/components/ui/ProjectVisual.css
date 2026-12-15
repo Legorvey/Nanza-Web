@@ -1,0 +1,235 @@
+.project-visual {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-none);
+  background-color: var(--color-surface);
+}
+
+.project-visual__mask {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.project-visual__media {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.project-visual__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  transition: transform 650ms var(--ease-standard);
+}
+
+/* Editorial folio surface variants */
+.project-visual--tone-plum {
+  background:
+    radial-gradient(circle at 92% 14%, rgba(242, 188, 203, 0.18), transparent 46%),
+    var(--palette-ink);
+  border-color: rgba(64, 44, 53, 0.35);
+  color: var(--palette-ivory);
+}
+
+.project-visual--tone-blush {
+  background:
+    radial-gradient(circle at 12% 88%, rgba(242, 188, 203, 0.38), transparent 52%),
+    var(--color-surface);
+  color: var(--color-ink);
+}
+
+.project-visual--tone-peach {
+  background:
+    radial-gradient(circle at 86% 18%, rgba(244, 211, 189, 0.52), transparent 55%),
+    var(--color-surface-warm);
+  color: var(--color-ink);
+}
+
+.project-visual--tone-ivory {
+  background:
+    radial-gradient(circle at 82% 84%, rgba(242, 188, 203, 0.24), transparent 52%),
+    var(--color-paper);
+  color: var(--color-ink);
+}
+
+.project-visual__folio-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.project-visual--compact .project-visual__folio-inner {
+  padding: clamp(1.125rem, 2.2vw, 1.75rem);
+}
+
+.project-visual__folio-top,
+.project-visual__folio-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-visual__folio-top {
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.project-visual__folio-foot {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
+}
+
+.project-visual--tone-plum .project-visual__folio-top,
+.project-visual--tone-plum .project-visual__folio-foot {
+  border-color: rgba(255, 249, 245, 0.2);
+}
+
+.project-visual__folio-disc,
+.project-visual__folio-kicker {
+  color: var(--color-muted);
+}
+
+.project-visual--tone-plum .project-visual__folio-org,
+.project-visual--tone-plum .project-visual__folio-role {
+  color: var(--palette-ivory);
+}
+
+.project-visual--tone-plum .project-visual__folio-disc,
+.project-visual--tone-plum .project-visual__folio-kicker {
+  color: #f2dce3;
+}
+
+.project-visual__folio-center {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  margin-block: auto;
+  transition: transform 650ms var(--ease-standard);
+}
+
+.project-visual__metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  width: 100%;
+}
+
+@media (min-width: 540px) {
+  .project-visual__metrics:not(.project-visual__metrics--single) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
+
+.project-visual__metric {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.project-visual__metric-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+
+.project-visual--compact .project-visual__metric-value {
+  font-size: clamp(2.15rem, 3.6vw, 3.25rem);
+}
+
+.project-visual__metric-label {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  color: inherit;
+}
+
+.project-visual__metric-note {
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.project-visual--tone-plum .project-visual__metric-note {
+  color: #f2dce3;
+}
+
+.project-visual__specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 34ch;
+}
+
+.project-visual__specimen-kicker {
+  margin: 0;
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-interactive);
+}
+
+.project-visual--tone-plum .project-visual__specimen-kicker {
+  color: #f4d3bd;
+}
+
+.project-visual__specimen-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.95rem, 3.4vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: inherit;
+}
+
+.project-visual__specimen-objective {
+  margin: var(--space-1) 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.project-visual--tone-plum .project-visual__specimen-objective {
+  color: #f2dce3;
+}
+
+@media (max-width: 639px) {
+  .project-visual--folio {
+    aspect-ratio: auto !important;
+    min-height: 17.5rem;
+  }
+
+  .project-visual__folio-inner {
+    min-height: 17.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual__img,
+  .project-visual__folio-center {
+    transition: none;
+  }
+}

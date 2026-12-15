@@ -1,38 +1,53 @@
+import { useRef } from 'react';
 import { Link, useParams } from 'react-router';
 import { BlockRenderer } from '../components/blocks/BlockRenderer.jsx';
+import { GalleryBlock } from '../components/blocks/GalleryBlock.jsx';
 import { Container } from '../components/layout/Container.jsx';
-import { Figure } from '../components/ui/Figure.jsx';
 import { MetricRow } from '../components/ui/Metric.jsx';
-import { SectionLabel } from '../components/ui/SectionLabel.jsx';
-import { Tag } from '../components/ui/Tag.jsx';
+import { ProjectVisual } from '../components/ui/ProjectVisual.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import { siteConfig } from '../content/site.config.js';
+import { hasCaseStudy } from '../lib/content.js';
 import { getDisciplineLabel } from '../lib/disciplines.js';
+import { supportsPageTransition } from '../lib/navigation.js';
+import { getProjectArtDirection } from '../lib/projectArtDirection.js';
 import {
   STORY_STAGES,
   getAdjacentProjects,
   getProjectBySlug,
 } from '../lib/projects.js';
-import NotFound from './NotFound.jsx';
-import { hasCaseStudy } from '../lib/content.js';
 import './CaseStudy.css';
-import { useRef } from 'react';
-import { usePageMotion } from '../lib/usePageMotion.js';
+import NotFound from './NotFound.jsx';
+import { useCaseStudyMotion } from './useCaseStudyMotion.js';
+
+function isContextDuplicateOfSummary(blocks, summary) {
+  if (!Array.isArray(blocks) || blocks.length !== 1) return false;
+  const first = blocks[0];
+  if (first?.type !== 'text' || typeof first.body !== 'string') return false;
+  return first.body.trim() === (summary || '').trim();
+}
 
 export default function CaseStudy() {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
-  const openingRef = useRef(null);
-  usePageMotion(openingRef, slug);
+  const articleRef = useRef(null);
+
+  useCaseStudyMotion(articleRef, slug);
 
   if (!project || !hasCaseStudy(project)) {
     return <NotFound />;
   }
 
+  const art = getProjectArtDirection(project);
   const { previous, next } = getAdjacentProjects(slug);
+  const hasCoverImage = Boolean(project.cover?.src);
+  const hasMetrics = Array.isArray(project.metrics) && project.metrics.length > 0;
+  const promoteMetricsToHero = !hasCoverImage && hasMetrics;
   const validLinks = (project.links || []).filter(
     (item) => item?.href && item?.label,
   );
+  const galleryItems = Array.isArray(project.gallery) ? project.gallery : [];
+
   const metaItems = [
     { label: 'Organization', value: project.organization },
     { label: 'Role', value: project.role },
@@ -50,12 +65,16 @@ export default function CaseStudy() {
 
   const visibleStages = STORY_STAGES.filter((stage) => {
     const blocks = project.story?.[stage.key];
+    if (
+      stage.key === 'context' &&
+      isContextDuplicateOfSummary(blocks, project.summary)
+    ) {
+      return false;
+    }
     const hasBlocks = Array.isArray(blocks) && blocks.length > 0;
-    const hasMetricsHere =
-      stage.key === 'outcome' &&
-      Array.isArray(project.metrics) &&
-      project.metrics.length > 0;
-    return hasBlocks || hasMetricsHere;
+    const hasMetricsInOutcome =
+      stage.key === 'outcome' && !promoteMetricsToHero && hasMetrics;
+    return hasBlocks || hasMetricsInOutcome;
   });
 
   return (
@@ -63,21 +82,27 @@ export default function CaseStudy() {
       <title>{`${project.title} | ${siteConfig.name}`}</title>
       <meta name="description" content={project.summary} />
 
-      <article className="case-study">
-        <header ref={openingRef} className="case-study__header section-sm">
+      <article
+        ref={articleRef}
+        className={`case-study case-study--tone-${art.tone}`}
+        data-motion-scope="self"
+      >
+        <header className="case-study__header">
           <Container>
-            <div className="case-study__back">
+            <div className="case-study__topbar">
               <TextLink to="/work">Back to all work</TextLink>
+              <p className="label case-study__disciplines">
+                {project.disciplines.map(getDisciplineLabel).join(' · ')}
+              </p>
             </div>
 
-            <div className="case-study__tags">
-              {project.disciplines.map((discipline) => (
-                <Tag key={discipline}>{getDisciplineLabel(discipline)}</Tag>
-              ))}
+            <div className="case-study__intro">
+              <p className="label case-study__org">{project.organization}</p>
+              <h1 className="case-study__title">{project.title}</h1>
+              <p className="case-study__summary" data-page-lead>
+                {project.summary}
+              </p>
             </div>
-
-            <h1 className="case-study__title">{project.title}</h1>
-            <p className="case-study__summary" data-page-lead>{project.summary}</p>
 
             {metaItems.length > 0 ? (
               <dl className="case-study__meta rule-top">
@@ -92,113 +117,149 @@ export default function CaseStudy() {
               </dl>
             ) : null}
 
-            {!project.textLed || project.cover?.src ? (
-              <div className="case-study__cover">
-                <Figure
-                  src={project.cover?.src}
-                  alt={project.cover?.alt || project.title}
-                  ratio={project.cover?.ratio || '16:9'}
-                  label={project.cover?.label || 'Project cover'}
-                  dimensions={project.cover?.dimensions || '2400x1350'}
+            {hasCoverImage ? (
+              <div className="case-study__hero-visual">
+                <ProjectVisual
+                  project={project}
+                  aspect={project.slug === 'mimu' ? '16 / 9' : '16 / 10'}
+                  variant="feature"
                   priority
                 />
               </div>
-            ) : null}
+            ) : promoteMetricsToHero ? (
+              <div className="case-study__hero-results">
+                <p className="label case-study__results-label">Reported figures</p>
+                <MetricRow items={project.metrics} />
+              </div>
+            ) : (
+              <div className="case-study__hero-objective">
+                <p className="label">Objective</p>
+                <p className="case-study__objective-text">{project.objective}</p>
+              </div>
+            )}
           </Container>
         </header>
 
-        {visibleStages.map((stage, idx) => {
-          const stageIndex = String(idx + 1).padStart(2, '0');
-          const blocks = project.story?.[stage.key] || [];
-          const showMetrics =
-            stage.key === 'outcome' &&
-            Array.isArray(project.metrics) &&
-            project.metrics.length > 0;
+        <div className="case-study__stages">
+          {visibleStages.map((stage) => {
+            const blocks = project.story?.[stage.key] || [];
+            const showOutcomeMetrics =
+              stage.key === 'outcome' && !promoteMetricsToHero && hasMetrics;
 
-          return (
-            <section
-              key={stage.key}
-              className="case-study__stage section-sm rule-top"
-            >
+            return (
+              <section key={stage.key} className="case-study__stage rule-top">
+                <Container>
+                  <div className="grid-12 case-study__stage-grid">
+                    <div className="case-study__stage-aside">
+                      <h2 className="case-study__stage-title">{stage.label}</h2>
+                    </div>
+
+                    <div className="case-study__stage-body">
+                      {showOutcomeMetrics ? <MetricRow items={project.metrics} /> : null}
+                      {blocks.length > 0 ? <BlockRenderer blocks={blocks} /> : null}
+                    </div>
+                  </div>
+                </Container>
+              </section>
+            );
+          })}
+
+          {galleryItems.length > 0 ? (
+            <section className="case-study__stage rule-top">
               <Container>
                 <div className="grid-12 case-study__stage-grid">
                   <div className="case-study__stage-aside">
-                    <SectionLabel index={stageIndex}>Stage</SectionLabel>
-                    <h2 className="case-study__stage-title">{stage.label}</h2>
+                    <h2 className="case-study__stage-title">Documentation</h2>
                   </div>
-
                   <div className="case-study__stage-body">
-                    {showMetrics ? <MetricRow items={project.metrics} /> : null}
-                    {blocks.length > 0 ? (
-                      <BlockRenderer blocks={blocks} />
-                    ) : null}
+                    <GalleryBlock
+                      items={galleryItems}
+                      columns={galleryItems.length === 3 ? 3 : 2}
+                    />
                   </div>
                 </div>
               </Container>
             </section>
-          );
-        })}
+          ) : null}
 
-        {validLinks.length > 0 ? (
-          <section className="case-study__links section-sm rule-top">
-            <Container>
-              <div className="grid-12 case-study__stage-grid">
-                <div className="case-study__stage-aside">
-                  <SectionLabel>References</SectionLabel>
-                  <h2 className="case-study__stage-title">Project links</h2>
+          {validLinks.length > 0 ? (
+            <section className="case-study__stage rule-top">
+              <Container>
+                <div className="grid-12 case-study__stage-grid">
+                  <div className="case-study__stage-aside">
+                    <h2 className="case-study__stage-title">Project links</h2>
+                  </div>
+                  <ul className="case-study__links-list">
+                    {validLinks.map((item) => (
+                      <li key={item.href}>
+                        <TextLink href={item.href} external>
+                          {item.label}
+                        </TextLink>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="case-study__links-list">
-                  {validLinks.map((item) => (
-                    <li key={item.href}>
-                      <TextLink href={item.href} external>
-                        {item.label}
-                      </TextLink>
-                    </li>
-                  ))}
-                </ul>
+              </Container>
+            </section>
+          ) : null}
+        </div>
+
+        <nav
+          className="case-study__pager rule-top"
+          aria-label="Adjacent case studies"
+        >
+          <Container>
+            <div className="case-study__pager-grid">
+              <div className="case-study__pager-slot">
+                {previous ? (
+                  <Link
+                    to={`/work/${previous.slug}`}
+                    viewTransition={supportsPageTransition()}
+                    className="case-study__pager-link"
+                  >
+                    <span className="label">
+                      Previous · {previous.organization}
+                    </span>
+                    <span className="case-study__pager-title">
+                      {previous.title}
+                    </span>
+                  </Link>
+                ) : (
+                  <Link
+                    to="/work"
+                    viewTransition={supportsPageTransition()}
+                    className="case-study__pager-link"
+                  >
+                    <span className="label">Archive</span>
+                    <span className="case-study__pager-title">Back to all work</span>
+                  </Link>
+                )}
               </div>
-            </Container>
-          </section>
-        ) : null}
 
-        {previous || next ? (
-          <nav
-            className="case-study__pager section-sm rule-top"
-            aria-label="Adjacent case studies"
-          >
-            <Container>
-              <div className="case-study__pager-grid">
-                <div className="case-study__pager-slot">
-                  {previous ? (
-                    <Link
-                      to={`/work/${previous.slug}`}
-                      className="case-study__pager-link"
-                    >
-                      <span className="label">Previous project</span>
-                      <span className="case-study__pager-title">
-                        {previous.title}
-                      </span>
-                    </Link>
-                  ) : null}
-                </div>
-
-                <div className="case-study__pager-slot case-study__pager-slot--next">
-                  {next ? (
-                    <Link
-                      to={`/work/${next.slug}`}
-                      className="case-study__pager-link"
-                    >
-                      <span className="label">Next project</span>
-                      <span className="case-study__pager-title">
-                        {next.title}
-                      </span>
-                    </Link>
-                  ) : null}
-                </div>
+              <div className="case-study__pager-slot case-study__pager-slot--next">
+                {next ? (
+                  <Link
+                    to={`/work/${next.slug}`}
+                    viewTransition={supportsPageTransition()}
+                    className="case-study__pager-link"
+                  >
+                    <span className="label">Next · {next.organization}</span>
+                    <span className="case-study__pager-title">{next.title}</span>
+                  </Link>
+                ) : (
+                  <Link
+                    to="/work"
+                    viewTransition={supportsPageTransition()}
+                    className="case-study__pager-link"
+                  >
+                    <span className="label">Archive</span>
+                    <span className="case-study__pager-title">View all work</span>
+                  </Link>
+                )}
               </div>
-            </Container>
-          </nav>
-        ) : null}
+            </div>
+          </Container>
+        </nav>
       </article>
     </>
   );

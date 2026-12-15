@@ -66,7 +66,7 @@ export const layoutCopy = {
   contactCta: 'Get in touch',
   backTop: 'Back to top',
   loading: 'Loading page content',
-  capabilities: 'Capabilities',
+  capabilities: 'Creative disciplines',
   capabilitiesHeading: 'What I do',
 };
 export const notFoundCopy = {

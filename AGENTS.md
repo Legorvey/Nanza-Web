@@ -5,7 +5,7 @@ Operating rules for AI coding agents working on the Nazwa Az Zahra portfolio (`N
 Read this file, then `DESIGN.md`, before any edit. `AGENTS.md` covers process, content truth, and copy.
 `DESIGN.md` covers everything visual. If the two ever disagree, stop and ask the owner. Do not pick one yourself.
 
-**Current phase.** Phase 2.5 hero and masthead (`1f47562`) are approved and frozen. Phase 3 migrated global design tokens to the Warm Blush Editorial palette (`src/styles/tokens.css`), staged all 9 project records and synchronized profile/experience/education/capabilities drafts under `_drafts/`, and documented the motion audit. Phase 4 implemented the **Meet Nazwa** homepage section (`Hero -> Meet Nazwa -> Selected Work -> Capabilities -> Contact`), replacing the old `AboutTeaser` and carrying the Hero's blush atmosphere and scrubbed GSAP transition across the fold while preserving the frozen first-viewport hero. Keep the existing stack and dependency set. HANDOFF.md records each phase's scope and verification.
+**Current phase.** Phase 2.5 hero and masthead (`1f47562`) are approved and frozen. Phase 3 migrated global design tokens to the Warm Blush Editorial palette (`src/styles/tokens.css`), staged all 9 project records and synchronized profile/experience/education/capabilities drafts under `_drafts/`, and documented the motion audit. Phase 4 correction + Phase 5 removed `MeetNazwa` from Home (keeping `public/images/nazwa-formal-portrait.png` and personal bio exclusive to `/about`), updated the IA (`Hero -> Selected Work -> Creative Disciplines -> Contact -> Footer`), redesigned **Selected Work**, **Creative Disciplines**, **Contact**, the colophon **Footer**, the **Work** archive (with GSAP Flip filtering and text-led folios), and the shared **CaseStudy** template (`ProjectVisual` editorial art direction, deduplicated summary/context, single-render metrics), and added dev-only `/preview` + localhost-only whitelisted candidate media review (`?drafts=1&media=1`). The dedicated About page redesign is reserved for the next phase. Keep the existing stack and dependency set. HANDOFF.md records each phase's scope and verification.
 
 ---
 
@@ -102,12 +102,12 @@ src/
       _drafts/              # Phase 3 staged project drafts (`published: false`, excluded from prod builds)
       <slug>.js             # One file per project, loaded with import.meta.glob('./projects/[!_]*.js', { eager: true })
   components/
-    layout/                 # Header, Footer, PageShell, Container
-    ui/                     # Button, TextLink, Tag, Figure, Metric, Quote, SectionLabel
+    layout/                 # Header, Footer (editorial colophon), PageShell, Container
+    ui/                     # Button, TextLink, Tag, Figure, ProjectVisual, Metric, Quote, SectionLabel
     blocks/                 # Case study blocks: Text, Image, Gallery, Video, Quote
-    sections/               # Home: Hero, MeetNazwa (+ useMeetNazwaMotion), SelectedWork, Capabilities, ContactBlock
-  pages/                    # Home, Work, CaseStudy, About, NotFound
-  lib/                      # projects loader, siteContent, dev-only draftPreview & schema validator, discipline helpers
+    sections/               # Home: Hero (+ artwork/), SelectedWork (+ useSelectedWorkMotion), Capabilities (+ useDisciplinesMotion), ContactBlock (+ useContactMotion)
+  pages/                    # Home, Work, CaseStudy (+ useCaseStudyMotion), About, NotFound
+  lib/                      # projects loader, siteContent, previewState, projectArtDirection, dev-only draftPreview & schema validator, discipline helpers
   styles/                   # tokens.css, base.css, layout.css; component CSS sits next to its component
 public/
   Resume.pdf                # Keep this path. Existing links point to it
