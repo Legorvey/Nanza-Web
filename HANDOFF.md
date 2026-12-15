@@ -1,3 +1,58 @@
+# Phase 5.2 owner review
+
+Refined homepage editorial composition, project information density, scroll pacing, and Creative Disciplines focus exploration on `dev` from `65329c8`, and fixed the local review workflow so opening localhost immediately shows the 9-project draft set (`Alfamart`, `MiMu`, `Hunterstarr`, `IKOM Channel`) while keeping production isolation intact. Frozen Hero (`1f47562`), Header, Contact, Footer layout, Work archive, Case Study template, About page, and production `src/content/projects/` records remain untouched.
+
+[Home desktop 1440](screenshots/phase-5.2/home-desktop-1440-full.png) · [Home desktop 1680](screenshots/phase-5.2/home-desktop-1680-full.png) · [Home mobile 390](screenshots/phase-5.2/home-mobile-390-full.png) · [Alfamart spread](screenshots/phase-5.2/spread-alfamart.png) · [MiMu spread](screenshots/phase-5.2/spread-mimu.png) · [Hunterstarr spread](screenshots/phase-5.2/spread-hunterstarr.png) · [IKOM Channel spread](screenshots/phase-5.2/spread-ikom.png) · [Branding focus](screenshots/phase-5.2/disciplines-branding.png) · [Content focus](screenshots/phase-5.2/disciplines-content.png) · [Marketing focus](screenshots/phase-5.2/disciplines-marketing.png) · [Campaigns focus](screenshots/phase-5.2/disciplines-campaigns.png) · [Continuous scroll recording](screenshots/phase-5.2/home-scroll.webm)
+
+### 1. Summary of Phase 5.2 changes
+
+- **Default local development review workflow (`src/lib/draftPreview.js`, `src/main.jsx`, `src/components/layout/Footer.jsx`):**
+  - Switched dev preview state to `localStorage` (`nanza_dev_content_mode`, defaulting to `'drafts'` in `import.meta.env.DEV`, with `'production'` available via footer toggle, `?drafts=0` / `?mode=production`, or `/production`).
+  - Removed the need to keep query parameters in the URL across Home, Work, case study links, and reloads.
+  - Kept candidate photos (`nanza_dev_candidate_media`) off by default behind the existing localhost-only `/__local-review-media/` whitelist, toggled persistently from the dev footer bar or `?media=1`.
+- **Top-aligned 3-group editorial composition & restored substance (`SelectedWork.jsx`, `SelectedWork.css`, `useSelectedWorkMotion.js`, `src/content/_drafts/artDirection.js`, `src/lib/projectArtDirection.js`):**
+  - Replaced vertically centered image/copy alignment (`align-items: center`) with top-aligned spreads (`align-items: start` + `-0.06em` optical Newsreader cap-height offset) and unified `y: 16 -> 0` scroll handoff on the first spread.
+  - Structured each spread into three visual groups: **Identity** (`h3` Newsreader title, IBM Plex Sans `600` role, subordinate tabular period), **Contribution** (2 concise factual paragraphs totaling 37–44 words per featured project plus 1–2 supported achievements), and **Action** (rose-hairline `"Explore project"` control without persistent underlines or directional arrows).
+  - Updated featured spread cadence:
+    1. **Alfamart** (`6.2 / 5.8` visual-left): `June – December 2026`, two-person Alfakarir team, employer branding, MagangHub, Alfamart Class/Alfability, 58 branch accounts, `360K+` recruitment post views, `900+` campaign-level registrations.
+    2. **MiMu** (`5 / 7` visual-right): `"Building a matcha brand"`, provisional `"Co-Founder · Brand & Marketing"`, `October 2025`, nine-person co-founding, identity/packaging/pop-ups/Market Day, `1st Faculty Funding Award`, unframed `16:9` artwork.
+    3. **Hunterstarr** (`5 / 7` open typographic statement): `5.2M+` integrated cleanly opposite `Creative Marketing`, `September 2023 – September 2025`, Instagram/TikTok content and Hypemovement Boxing sponsorship activation.
+    4. **IKOM Channel** (`5.2 / 6.8` visual-right): `News Producer`, `December 2023 – November 2025`, reporter/editor coordination, scripting, Kampung Pelangi feature (`100K+` views), `1.5M+` edited-content impressions, Bandung Techno Park reporting.
+  - Tightened section padding (`clamp(2.75rem, 5vw, 4.5rem)` top) and inter-spread spacing (`clamp(3.25rem, 5.5vw, 5.25rem)`), widened reading measure (`48ch`), and used `min(88vw, 1440px)` shell on desktop.
+- **Creative Disciplines refinement (`DisciplineIllustration.jsx`, `Capabilities.jsx`, `Capabilities.css`, `useDisciplinesMotion.js`):**
+  - Added `DisciplineIllustration.jsx` extracting individual objects from the approved hero artwork (`Swatches` for Branding, `Camera` for Content, `Phone` for Marketing, `Microphone` for Campaigns) inside a stable `min-height: 24.5rem` Blush Surface (`--color-surface`) preview panel (`442px` measured height across all 4 states).
+  - Added Newsreader `Explore by focus` heading, active Functional Rose indicator dash (`::before`) on `.is-active`, proper capitalization on `"Instagram"`, featured case-study spotlights for every focus, and restrained GSAP illustration + body transitions on focus change.
+
+### 2. Visual judgment & self-review notes
+
+- Inspected all 11 committed screenshots plus private local candidate-photo captures (`screenshots/local-private/phase-5.2/`):
+  - First inspection caught lowercase `"instagram"` in the Marketing summary and `Contact` sitting unrevealed when `fullPage: true` captured at `scrollY = 0`; fixed `formatSummary` in `Capabilities.jsx` and equalized `firstVisual`/`firstCopy` handoff offsets in `useSelectedWorkMotion.js`, then re-verified with refreshed captures.
+  - In local candidate-photo mode, Alfamart (`1800×1431`) and IKOM Channel (`723×379`) render at exact native proportions with both lower-third and bottom ticker captions (`NAZWA AZ-ZAHRA REPORTER`, `STARTUP HEBAT LAHIR DISINI!`) completely unclipped.
+
+### 3. Exact modified & added files
+
+- **Added:** `src/components/sections/DisciplineIllustration.jsx`, `screenshots/phase-5.2/{home-desktop-1440-full,home-desktop-1680-full,home-mobile-390-full,spread-alfamart,spread-mimu,spread-hunterstarr,spread-ikom,disciplines-branding,disciplines-content,disciplines-marketing,disciplines-campaigns}.png`, `screenshots/phase-5.2/home-scroll.webm`.
+- **Modified:** `src/lib/draftPreview.js`, `src/main.jsx`, `src/components/layout/Footer.jsx`, `src/content/_drafts/artDirection.js`, `src/lib/projectArtDirection.js`, `src/components/sections/SelectedWork.jsx`, `src/components/sections/SelectedWork.css`, `src/components/sections/useSelectedWorkMotion.js`, `src/components/ui/ProjectVisual.css`, `src/components/sections/Capabilities.jsx`, `src/components/sections/Capabilities.css`, `src/components/sections/useDisciplinesMotion.js`, `DESIGN.md`, `HANDOFF.md`.
+- **Frozen (verified untouched):** `Hero.*`, `Header.*`, `artwork/*`, `ContactBlock.*`, `Footer.css`, `Work.*`, `CaseStudy.*`, `About.*`, `src/content/projects/[!_]*.js`, `public/images/*`, `package.json`.
+
+### 4. Verification, isolation & Anti-Slop Delivery Gate evidence
+
+- **Lint & build:** `npm.cmd run lint` (`0` warnings, `0` errors across `91` files), `npm.cmd run build` (`128` modules, `vite build` succeeded).
+- **Slop & production leak scans:** `AGENTS.md §11` scan returned `EM_DASH: 0`, `BANNED: 0`, `LEGACY: 0`, `DEAD_LINKS_TODO: 0`, and `box-shadow` only as `box-shadow: none` (`Header.css`). `dist/` scan for draft/staging/candidate strings returned `DIST_LEAK: 0`.
+- **Default local dev review (`http://127.0.0.1:5174/`, zero query params):**
+  - Rendered 4 featured projects (`Alfamart`, `Building a matcha brand`, `Hunterstarr`, `IKOM Channel`) with `44`, `43`, `37`, and `40` description words respectively.
+  - Clicking each featured spread navigated to `/work/alfamart`, `/work/mimu`, `/work/hunterstarr`, `/work/ikom-channel` (`1` `<h1>` each), and persisted across `page.reload()`. `/work` showed `9 projects`.
+  - Footer toggle switched persistently to Production (`Building a matcha brand`, `IKOM Channel`, `Mealth Wellness`, `0` case-study links) across reload, then back to 9 drafts; `Candidate photos: On` persisted across reload and loaded `1800×1431`, `800×450`, and `723×379` images cleanly.
+- **Creative Disciplines:** Panel height remained `442px` across `Branding`, `Content`, `Marketing`, and `Campaigns`, with individual SVG artwork (`hasSvg: true`) and valid `/work?discipline=<id>` action links.
+- **Production Hero freeze (`vite preview`, 6 viewports):** `headerHeight: 72`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `overflowX: false`, `prodSpreads: 3`, `prodSpreadLinks: 0`, `devFooterControls: 0` across `360×800`, `390×844` (`h1Rect: { top: 296, left: 20, width: 350, height: 160 }`), `768×1024`, `1280×800`, `1440×900`, and `1920×1080`. Wide desktop `1680×950` and mobile `390×844` dev layouts had `overflowX: false`.
+- **Keyboard, mobile drawer & reduced motion:** `Tab` visited `Skip to main content -> Nazwa Az Zahra -> Work -> About -> Get in touch -> Explore all projects -> Explore Alfamart project -> Explore Building a matcha brand project -> Explore Hunterstarr project -> Explore IKOM Channel project -> Branding -> Content -> Marketing -> Campaigns -> Hunterstarr -> Explore campaigns projects -> nazraza0408@gmail.com -> Email Nazwa`; mobile `MENU` opened (`aria-expanded="true"`) and closed on `Escape` returning focus to `.menu-toggle`; `prefers-reduced-motion: reduce` set transitions to `1e-05s` with spreads and focus panel at `opacity: 1`. Console/page errors: `0` on dev and preview.
+- **Anti-Slop Delivery Gate (`during`, dial `ENERGY 3 / RHYTHM 3 / MOTION 2`):**
+  - Block 1 (Hard Gate): PASS (R-02/R-03/R-17/R-18/R-23/R-24/R-25/R-26/R-27/R-32/R-35/R-36/R-38/R-39/R-40).
+  - Block 2 (Purpose-Gate): PASS (R-01 mirrored fold wash + rose hairline actions; R-06 Newsreader + IBM Plex Sans hierarchy; R-19 unified spread handoff + focus transitions; R-22 direct reuse of hero SVG still-life objects for each matching discipline).
+  - Block 3 (Liveliness): PASS (alternating visual-left / visual-right / typographic-statement spreads, top-aligned editorial rhythm, Functional Rose interactive framing).
+  - Block 4 (Craftsmanship & Locks): PASS (`C-1`..`C-5`, `R-05`, `R-11`, `R-15`, `R-16`, `R-20`, `R-29`, `R-30`, `R-31`).
+- **Not measured:** Lighthouse scores, Core Web Vitals, physical mobile hardware, Firefox, and Safari.
+
 # Phase 5.1 owner review
 
 Refined homepage hierarchy, restraint, continuous Warm Ivory canvas, and interactive focus exploration on local `dev` while keeping the frozen Hero (`1f47562`), Header, Contact, Footer, Work archive, Case Study template, About page, and content databases untouched.

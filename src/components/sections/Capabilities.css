@@ -1,6 +1,6 @@
 .focus-section {
   background-color: var(--color-bg);
-  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+  padding-block: clamp(3.25rem, 5.5vw, 5rem);
 }
 
 .focus-section__shell {
@@ -11,25 +11,30 @@
 
 @media (min-width: 1024px) {
   .focus-section__shell {
-    width: min(86vw, 1540px);
+    width: min(88vw, 1440px);
     padding-inline: 0;
   }
 }
 
 .focus-section__heading {
-  margin: 0 0 clamp(2rem, 4vw, 3.25rem);
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0;
-  color: var(--color-muted);
+  margin: 0 0 clamp(1.75rem, 3.2vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.focus-section__heading em {
+  font-style: italic;
+  font-weight: inherit;
 }
 
 .focus-section__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 5vw, 5.5rem);
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4.5vw, 4.5rem);
   align-items: start;
 }
 
@@ -42,7 +47,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(0.4rem, 1.2vw, 0.9rem);
+  gap: clamp(0.35rem, 1vw, 0.75rem);
 }
 
 .focus-list__item {
@@ -50,6 +55,7 @@
 }
 
 .focus-list__btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -58,14 +64,27 @@
   background: transparent;
   text-align: left;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+  font-size: clamp(2.35rem, 4.8vw, 4.25rem);
   font-weight: 400;
   line-height: 1.04;
   letter-spacing: -0.03em;
   color: var(--color-muted);
   transition:
     color var(--duration-fast) var(--ease-standard),
-    transform 320ms var(--ease-standard);
+    transform 280ms var(--ease-standard);
+}
+
+.focus-list__btn::before {
+  content: '';
+  width: 0;
+  height: 1.5px;
+  margin-right: 0;
+  background-color: var(--color-accent-interactive);
+  opacity: 0;
+  transition:
+    width 260ms var(--ease-standard),
+    margin-right 260ms var(--ease-standard),
+    opacity var(--duration-fast) var(--ease-standard);
 }
 
 .focus-list__btn:hover,
@@ -78,10 +97,10 @@
   font-style: italic;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .focus-list__btn.is-active {
-    transform: translateX(10px);
-  }
+.focus-list__btn.is-active::before {
+  width: 1.35rem;
+  margin-right: 0.75rem;
+  opacity: 1;
 }
 
 .focus-panel {
@@ -89,17 +108,45 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-5);
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  background-color: var(--color-surface);
 }
 
-.focus-panel__media {
+.focus-panel__stage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   width: 100%;
-  max-width: 560px;
+  height: clamp(8.5rem, 13vw, 11.5rem);
 }
 
-.focus-panel__img {
+.focus-panel__illustration-wrap {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Reuse exact ink-and-pastel drawing tokens from the approved Hero artwork */
+.focus-illustration {
+  --ink: #49363d;
+  --rose: #a76f7a;
+  --blush: #edbfca;
+  --peach: #f1d2bc;
+  --paper: #fff7ed;
   display: block;
-  width: 100%;
-  height: auto;
+  width: auto;
+  height: 100%;
+  max-width: 13.5rem;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.focus-illustration .nib {
+  fill: none;
+  stroke-width: 1.15;
 }
 
 .focus-panel__body {
@@ -111,9 +158,9 @@
 
 .focus-panel__description {
   margin: 0;
-  max-width: 40ch;
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  line-height: 1.55;
+  max-width: 44ch;
+  font-size: clamp(1.03125rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.56;
   color: var(--color-ink);
 }
 
@@ -127,13 +174,19 @@
 .focus-panel__project-link {
   color: var(--color-ink);
   font-weight: 500;
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-standard);
+  text-decoration: underline;
+  text-decoration-color: rgba(133, 55, 78, 0.35);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-fast) var(--ease-standard);
 }
 
 .focus-panel__project-link:hover,
 .focus-panel__project-link:focus-visible {
   color: var(--color-accent-interactive);
+  text-decoration-color: currentColor;
 }
 
 .focus-panel__project-name {
@@ -142,53 +195,25 @@
 }
 
 .focus-panel__action {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--color-accent-interactive);
-  text-decoration: none;
-  transition: color var(--duration-fast) var(--ease-standard);
-}
-
-.focus-panel__action::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0.55rem;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 260ms var(--ease-standard);
-}
-
-.focus-panel__action:hover,
-.focus-panel__action:focus-visible {
-  color: var(--color-ink);
-}
-
-.focus-panel__action:hover::after,
-.focus-panel__action:focus-visible::after {
-  transform: scaleX(1);
+  margin-top: var(--space-1);
 }
 
 @media (min-width: 900px) {
   .focus-section__grid {
-    grid-template-columns: 6fr 6fr;
-    align-items: center;
+    grid-template-columns: 5fr 7fr;
+    align-items: start;
+  }
+
+  .focus-panel {
+    min-height: 24.5rem;
+    justify-content: space-between;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .focus-list__btn,
-  .focus-panel__project-link,
-  .focus-panel__action,
-  .focus-panel__action::after {
+  .focus-list__btn::before,
+  .focus-panel__project-link {
     transition: none;
   }
 }

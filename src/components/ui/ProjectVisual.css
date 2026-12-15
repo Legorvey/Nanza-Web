@@ -272,6 +272,10 @@
     min-height: 17.5rem;
   }
 
+  .project-visual--folio.project-visual--minimal {
+    min-height: 13.5rem;
+  }
+
   .project-visual__folio-inner {
     min-height: 17.5rem;
   }

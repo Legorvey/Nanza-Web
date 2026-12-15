@@ -27,10 +27,22 @@ const studyRoutes = import.meta.env.DEV
 async function boot() {
   if (import.meta.env.DEV) {
     if (window.location.pathname === '/preview') {
-      window.sessionStorage.setItem('nanza_drafts', '1');
-      const nextSearch = new URLSearchParams(window.location.search);
-      if (nextSearch.get('media') === '1') {
-        window.sessionStorage.setItem('nanza_draft_media', '1');
+      try {
+        window.localStorage.setItem('nanza_dev_content_mode', 'drafts');
+        const nextSearch = new URLSearchParams(window.location.search);
+        if (nextSearch.get('media') === '1') {
+          window.localStorage.setItem('nanza_dev_candidate_media', '1');
+        }
+      } catch {
+        // Ignore storage failures
+      }
+      window.history.replaceState(null, '', '/');
+    } else if (window.location.pathname === '/production') {
+      try {
+        window.localStorage.setItem('nanza_dev_content_mode', 'production');
+        window.localStorage.setItem('nanza_dev_candidate_media', '0');
+      } catch {
+        // Ignore storage failures
       }
       window.history.replaceState(null, '', '/');
     }

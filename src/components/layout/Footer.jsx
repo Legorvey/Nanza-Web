@@ -127,7 +127,9 @@ export function Footer() {
                 aria-pressed={draftsActive}
                 onClick={toggleDraftPreview}
               >
-                {draftsActive ? 'Draft preview: 9 projects' : 'Enter 9-project preview'}
+                {draftsActive
+                  ? 'Review: 9 drafts (view production)'
+                  : 'Production: 6 published (view 9 drafts)'}
               </button>
               {draftsActive ? (
                 <button

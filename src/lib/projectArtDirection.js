@@ -2,22 +2,33 @@ const BASE_ART_DIRECTION = {
   mimu: {
     tone: 'blush',
     layout: 'feature',
+    homeLayout: 'visual-right',
     kicker: 'Brand identity & retail',
     aspect: '16 / 9',
     preserveNaturalAspect: true,
     homeTitle: 'Building a matcha brand',
     homeDescription:
-      'Brand identity, packaging, content and promotional direction for an urban matcha venture.',
+      'Brand awareness and content strategy for a matcha brand reaching young urban consumers.',
+    homeParagraphs: [
+      'Brand awareness and content strategy for a matcha brand reaching young urban consumers.',
+      'Expanded from an initial concept into two active branches and achieved the highest sales during university Market Day.',
+    ],
   },
   'ikom-channel': {
     tone: 'blush',
     layout: 'reversed',
+    homeLayout: 'visual-left',
     kicker: 'Broadcast & digital news',
     aspect: '723 / 379',
+    folioAspect: '16 / 10',
     preserveNaturalAspect: true,
     homeTitle: 'IKOM Channel',
     homeDescription:
-      'News production, on-camera reporting and editorial coordination.',
+      'News production and multimedia content for IKOM Channel.',
+    homeParagraphs: [
+      'News production and multimedia content for IKOM Channel to increase audience engagement through digital reporting and video.',
+      'Produced content reaching 100,000+ views and 1.5 million impressions.',
+    ],
     homeFocalMetric: '1.5M+',
     homeFocalQualifier: 'Edited content impressions',
   },
@@ -30,11 +41,17 @@ const BASE_ART_DIRECTION = {
   'mealth-wellness': {
     tone: 'peach',
     layout: 'lead',
+    homeLayout: 'visual-right',
     kicker: 'Wellness community marketing',
     aspect: '4 / 3',
+    folioAspect: '4 / 3',
     homeTitle: 'Mealth Wellness',
     homeDescription:
       'Instagram content strategy and promotional concepts for a wellness community.',
+    homeParagraphs: [
+      'Instagram content strategy and promotional concepts for a wellness community.',
+      'Developed content strategies and promotional concepts to strengthen customer engagement and brand positioning.',
+    ],
   },
   'kpm-telkom': {
     tone: 'ivory',

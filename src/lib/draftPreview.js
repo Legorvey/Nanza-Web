@@ -4,8 +4,32 @@ import { setDraftProjects } from './projects.js';
 import { setDraftSiteContent } from './siteContent.js';
 import { validateProject } from './validateProject.js';
 
-const STORAGE_KEY = 'nanza_drafts';
-const MEDIA_STORAGE_KEY = 'nanza_draft_media';
+const MODE_STORAGE_KEY = 'nanza_dev_content_mode';
+const MEDIA_STORAGE_KEY = 'nanza_dev_candidate_media';
+
+function readStorage(key) {
+  try {
+    return window.localStorage.getItem(key) ?? window.sessionStorage.getItem(key);
+  } catch {
+    try {
+      return window.sessionStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+}
+
+function writeStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    try {
+      window.sessionStorage.setItem(key, value);
+    } catch {
+      // Ignore storage access failures in restricted environments
+    }
+  }
+}
 
 const CANDIDATE_MEDIA_ATTACHMENTS = {
   alfamart: {
@@ -207,49 +231,65 @@ function reloadClean(removeKeys = []) {
 export async function initDraftPreview() {
   if (!import.meta.env.DEV) return;
 
-  const params = new URLSearchParams(window.location.search);
+  const url = new URL(window.location.href);
+  const params = url.searchParams;
   const flag = params.get('drafts');
+  const modeFlag = params.get('mode');
   const mediaFlag = params.get('media');
+  let paramsChanged = false;
 
-  if (flag === '1') {
-    window.sessionStorage.setItem(STORAGE_KEY, '1');
-  } else if (flag === '0') {
-    window.sessionStorage.removeItem(STORAGE_KEY);
-    window.sessionStorage.removeItem(MEDIA_STORAGE_KEY);
+  if (flag === '0' || modeFlag === 'production') {
+    writeStorage(MODE_STORAGE_KEY, 'production');
+    writeStorage(MEDIA_STORAGE_KEY, '0');
+    paramsChanged = true;
+  } else if (flag === '1' || modeFlag === 'drafts') {
+    writeStorage(MODE_STORAGE_KEY, 'drafts');
+    paramsChanged = true;
   }
 
   if (mediaFlag === '1') {
-    window.sessionStorage.setItem(MEDIA_STORAGE_KEY, '1');
-    if (flag !== '0') window.sessionStorage.setItem(STORAGE_KEY, '1');
+    writeStorage(MEDIA_STORAGE_KEY, '1');
+    if (flag !== '0' && modeFlag !== 'production') {
+      writeStorage(MODE_STORAGE_KEY, 'drafts');
+    }
+    paramsChanged = true;
   } else if (mediaFlag === '0') {
-    window.sessionStorage.removeItem(MEDIA_STORAGE_KEY);
+    writeStorage(MEDIA_STORAGE_KEY, '0');
+    paramsChanged = true;
   }
 
-  const enabled =
-    flag === '1' || window.sessionStorage.getItem(STORAGE_KEY) === '1';
-  const mediaEnabled =
-    enabled &&
-    (mediaFlag === '1' || window.sessionStorage.getItem(MEDIA_STORAGE_KEY) === '1');
+  if (paramsChanged) {
+    ['drafts', 'media', 'mode'].forEach((key) => params.delete(key));
+    const cleaned =
+      url.pathname + (params.toString() ? `?${params.toString()}` : '') + url.hash;
+    window.history.replaceState(null, '', cleaned);
+  }
+
+  const storedMode = readStorage(MODE_STORAGE_KEY);
+  const storedMedia = readStorage(MEDIA_STORAGE_KEY);
+
+  const enabled = storedMode !== 'production';
+  const mediaEnabled = enabled && storedMedia === '1';
 
   setPreviewState({ drafts: enabled, media: mediaEnabled });
   registerPreviewHandlers({
     onDrafts: (nextEnabled) => {
       if (nextEnabled) {
-        window.sessionStorage.setItem(STORAGE_KEY, '1');
+        writeStorage(MODE_STORAGE_KEY, 'drafts');
       } else {
-        window.sessionStorage.removeItem(STORAGE_KEY);
-        window.sessionStorage.removeItem(MEDIA_STORAGE_KEY);
+        writeStorage(MODE_STORAGE_KEY, 'production');
+        writeStorage(MEDIA_STORAGE_KEY, '0');
       }
-      reloadClean(['drafts', 'media']);
+      reloadClean(['drafts', 'media', 'mode']);
     },
     onMedia: (nextMedia) => {
       if (nextMedia) {
-        window.sessionStorage.setItem(STORAGE_KEY, '1');
-        window.sessionStorage.setItem(MEDIA_STORAGE_KEY, '1');
+        writeStorage(MODE_STORAGE_KEY, 'drafts');
+        writeStorage(MEDIA_STORAGE_KEY, '1');
       } else {
-        window.sessionStorage.removeItem(MEDIA_STORAGE_KEY);
+        writeStorage(MEDIA_STORAGE_KEY, '0');
       }
-      reloadClean(['drafts', 'media']);
+      reloadClean(['drafts', 'media', 'mode']);
     },
   });
 

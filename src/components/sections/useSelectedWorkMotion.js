@@ -37,13 +37,13 @@ export function useSelectedWorkMotion(sectionRef) {
             const firstCopy = spreads[0].querySelector('[data-spread-copy]');
 
             if (firstVisual) {
-              handoff.fromTo(firstVisual, { y: 18 }, { y: 0, ease: 'none' }, 0.04);
+              handoff.fromTo(firstVisual, { y: 16 }, { y: 0, ease: 'none' }, 0.04);
             }
             if (firstMedia && firstVisual?.classList.contains('project-visual--image')) {
               handoff.fromTo(firstMedia, { scale: 1.03 }, { scale: 1, ease: 'none' }, 0.04);
             }
             if (firstCopy) {
-              handoff.fromTo(firstCopy, { y: 14 }, { y: 0, ease: 'none' }, 0.08);
+              handoff.fromTo(firstCopy, { y: 16 }, { y: 0, ease: 'none' }, 0.04);
             }
           }
           animations.push(handoff);

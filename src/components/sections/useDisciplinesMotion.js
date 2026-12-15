@@ -61,11 +61,27 @@ export function useDisciplinesMotion(sectionRef, panelRef, activeId) {
     if (!panel) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
-    const tween = gsap.fromTo(
-      panel,
-      { y: 8, opacity: 0.72 },
-      { y: 0, opacity: 1, duration: 0.28, ease: motion.ease, clearProps: 'transform,opacity' },
-    );
-    return () => tween.kill();
+    const illustration = panel.querySelector('.focus-panel__illustration-wrap');
+    const body = panel.querySelector('.focus-panel__body');
+    const tl = gsap.timeline({ defaults: { ease: motion.ease } });
+
+    if (illustration) {
+      tl.fromTo(
+        illustration,
+        { y: 10, scale: 0.96, opacity: 0.35 },
+        { y: 0, scale: 1, opacity: 1, duration: 0.36, clearProps: 'transform,opacity' },
+        0,
+      );
+    }
+    if (body) {
+      tl.fromTo(
+        body,
+        { y: 6, opacity: 0.72 },
+        { y: 0, opacity: 1, duration: 0.26, clearProps: 'transform,opacity' },
+        0.04,
+      );
+    }
+
+    return () => tl.kill();
   }, [panelRef, activeId]);
 }

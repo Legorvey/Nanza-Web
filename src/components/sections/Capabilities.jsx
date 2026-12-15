@@ -7,6 +7,7 @@ import { getProjectArtDirection } from '../../lib/projectArtDirection.js';
 import { getAllProjects } from '../../lib/projects.js';
 import { getCapabilities } from '../../lib/siteContent.js';
 import './Capabilities.css';
+import { DisciplineIllustration } from './DisciplineIllustration.jsx';
 import { useDisciplinesMotion } from './useDisciplinesMotion.js';
 
 const PRIMARY_ORDER = ['branding', 'content', 'marketing', 'campaign'];
@@ -22,17 +23,33 @@ function buildSpotlights(items, projects) {
   const used = new Set();
   const map = new Map();
   items.forEach((item) => {
-    const matching = projects.filter((p) => p.disciplines.includes(item.id));
+    const matching = projects
+      .filter((p) => p.disciplines.includes(item.id))
+      .sort((a, b) => {
+        if (Boolean(a.featured) !== Boolean(b.featured)) {
+          return a.featured ? -1 : 1;
+        }
+        return a.disciplines.length - b.disciplines.length;
+      });
     const pick =
-      matching.find((p) => p.cover?.src && !used.has(p.slug)) ||
-      matching.find((p) => !used.has(p.slug)) ||
-      matching.find((p) => p.cover?.src) ||
-      matching[0] ||
-      null;
+      matching.find((p) => !used.has(p.slug)) || matching[0] || null;
     if (pick) used.add(pick.slug);
     map.set(item.id, pick);
   });
   return map;
+}
+
+function formatSummary(item) {
+  if (item.summary) return item.summary;
+  const list = Array.isArray(item.items) ? item.items : [];
+  if (list.length === 0) return '';
+  if (list.length === 1) return `${list[0]}.`;
+  const formatted = list.map((entry, idx) => {
+    if (idx === 0 || entry.startsWith('Instagram')) return entry;
+    return `${entry.charAt(0).toLowerCase()}${entry.slice(1)}`;
+  });
+  if (formatted.length === 2) return `${formatted[0]} and ${formatted[1]}.`;
+  return `${formatted.slice(0, -1).join(', ')}, and ${formatted[formatted.length - 1]}.`;
 }
 
 export function Capabilities() {
@@ -47,12 +64,11 @@ export function Capabilities() {
   const active = items.find((item) => item.id === activeId) || items[0];
   if (!active) return null;
 
-  const summaryLine = active.summary || active.items.join(' · ');
+  const summaryLine = formatSummary(active);
   const spotlights = buildSpotlights(items, projects);
   const spotlight = spotlights.get(active.id) || null;
   const spotlightArt = getProjectArtDirection(spotlight);
   const spotlightTitle = spotlightArt.homeTitle || spotlight?.organization || '';
-  const hasSpotlightImage = Boolean(spotlight?.cover?.src);
   const spotlightCaseReady = hasCaseStudy(spotlight);
 
   return (
@@ -65,7 +81,7 @@ export function Capabilities() {
     >
       <div className="focus-section__shell">
         <h2 id="disciplines-heading" className="focus-section__heading">
-          Explore by focus
+          Explore by <em>focus</em>
         </h2>
 
         <div className="focus-section__grid">
@@ -84,7 +100,7 @@ export function Capabilities() {
                     onFocus={() => setActiveId(item.id)}
                     onClick={() => setActiveId(item.id)}
                   >
-                    {item.title}
+                    <span className="focus-list__label">{item.title}</span>
                   </button>
                 </li>
               );
@@ -97,19 +113,11 @@ export function Capabilities() {
             aria-live="polite"
             aria-atomic="true"
           >
-            {hasSpotlightImage ? (
-              <div className="focus-panel__media">
-                <img
-                  src={spotlight.cover.src}
-                  alt={spotlight.cover.alt || spotlightTitle}
-                  width={spotlight.cover.width || 800}
-                  height={spotlight.cover.height || 450}
-                  loading="lazy"
-                  decoding="async"
-                  className="focus-panel__img"
-                />
+            <div className="focus-panel__stage">
+              <div className="focus-panel__illustration-wrap">
+                <DisciplineIllustration id={active.id} />
               </div>
-            ) : null}
+            </div>
 
             <div className="focus-panel__body">
               <p className="focus-panel__description">{summaryLine}</p>
