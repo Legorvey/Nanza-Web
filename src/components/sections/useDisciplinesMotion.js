@@ -1,6 +1,15 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, motion } from '../../lib/motion.js';
 
+function getRevealStart(el) {
+  const vh = window.innerHeight || 900;
+  const h = el.offsetHeight || 0;
+  if (h <= 0) return 'top 80%';
+  const neededVisible = Math.min(h * 0.8, vh * 0.62);
+  const topPct = Math.round(((vh - neededVisible) / vh) * 100);
+  return `top ${Math.max(25, Math.min(82, topPct))}%`;
+}
+
 export function useDisciplinesMotion(sectionRef, panelRef, activeId) {
   const mountedRef = useRef(false);
   useLayoutEffect(() => {
@@ -18,22 +27,42 @@ export function useDisciplinesMotion(sectionRef, panelRef, activeId) {
 
         const tl = gsap.timeline({
           paused: true,
-          defaults: { duration: 0.65, ease: motion.ease },
+          defaults: { duration: 0.6, ease: motion.ease },
         });
 
         if (header) {
-          tl.fromTo(header, { y: 14 }, { y: 0, clearProps: 'transform' }, 0);
+          tl.fromTo(
+            header,
+            { y: 16, opacity: 0 },
+            { y: 0, opacity: 1, clearProps: 'transform,opacity' },
+            0,
+          );
         }
         if (grid) {
-          tl.fromTo(grid, { y: 18 }, { y: 0, clearProps: 'transform' }, 0.06);
+          tl.fromTo(
+            grid,
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, clearProps: 'transform,opacity' },
+            0.06,
+          );
         }
 
-        ScrollTrigger.create({
+        const trigger = ScrollTrigger.create({
           trigger: section,
-          start: 'top 86%',
+          start: () => getRevealStart(section),
+          invalidateOnRefresh: true,
           once: true,
           onEnter: () => tl.play(),
+          onEnterBack: () => tl.progress(1).pause(),
         });
+
+        if (
+          section.getBoundingClientRect().top <
+          (window.innerHeight || 900) * 0.25
+        ) {
+          tl.progress(1).pause();
+          trigger.kill();
+        }
 
         const finish = () => tl.progress(1).pause();
         section.addEventListener('focusin', finish);

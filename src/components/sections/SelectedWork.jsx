@@ -91,6 +91,7 @@ export function SelectedWork({ projects = [] }) {
                     project={project}
                     aspect={art.aspect}
                     priority={index === 0}
+                    eager
                     variant="spread"
                     frameless
                     preserveAspect={Boolean(art.preserveNaturalAspect)}

@@ -7,6 +7,7 @@ export function ProjectVisual({
   project,
   aspect,
   priority = false,
+  eager = false,
   variant = 'spread',
   frameless = false,
   minimal = false,
@@ -53,7 +54,7 @@ export function ProjectVisual({
               alt={project.cover?.alt || project.title}
               width={imgWidth}
               height={imgHeight}
-              loading={priority ? 'eager' : 'lazy'}
+              loading={priority || eager ? 'eager' : 'lazy'}
               fetchPriority={priority ? 'high' : undefined}
               decoding="async"
               onError={() => setFailedSrc(src)}

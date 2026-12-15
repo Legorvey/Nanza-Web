@@ -1,3 +1,36 @@
+# Phase 5.6 owner review
+
+Applied the narrowly scoped spacing, left-aligned CTA, and ~80% viewport scroll-reveal refinements on `dev` from `509857c`, keeping Hero, Navbar, project selection/content/imagery, Explore by focus layout, Contact, Footer, Work archive, CaseStudy, About, and production isolation untouched.
+
+*(Media-enabled desktop `1440×900`, `1680×950`, mobile `390×844`, spread captures, and scroll recording were inspected locally in gitignored `screenshots/local-private/phase-5.6/` and remain excluded from Git.)*
+
+### 1. Summary of Phase 5.6 changes
+
+- **Hero-to-Selected-Work & inter-project spacing (`src/components/sections/SelectedWork.css`):**
+  - Increased `.selected-work` top padding to `clamp(5rem, 12.5vw, 12.5rem)` (`180px` at `1440px`, `80px` at `390px`), giving the Hero composition room to conclude before Selected Work begins while preserving the continuous fold wash.
+  - Standardized `.selected-work__spreads` vertical gap to `clamp(3.5rem, 7.5vw, 7.5rem)` (`108px` at `1440px`, `56px` at `390px`).
+- **Left-aligned `Explore project` CTAs (`src/components/sections/SelectedWork.css`):**
+  - Removed the Phase 5.5 right-aligned CTA override on image-left spreads so **Alfamart**, **MiMu**, and **IKOM Channel** all left-align `"Explore project"` with their own text column (`ctaLeftDeltaFromCopy: 0`), with refined internal spacing (`Alfamart` CTA sits `+5px` from image bottom at `1440px`).
+- **Adaptive ~80% viewport scroll reveals & eager image decoding (`src/components/sections/useSelectedWorkMotion.js`, `src/components/sections/useDisciplinesMotion.js`, `src/components/ui/ProjectVisual.jsx`, `src/components/sections/SelectedWork.jsx`):**
+  - Added `eager` image loading to homepage `ProjectVisual` instances so all three images decode ahead of reveal timing.
+  - Replaced scrub-based first-spread motion with coherent `once: true` component reveals (`opacity: 0 -> 1`, `y: 18/22 -> 0`, `0.56–0.62s`) for Selected Work header, Alfamart, MiMu, IKOM Channel, and Explore by focus, firing at an adaptive ~80% visibility threshold (`getRevealStart`, clamped for tall mobile viewports), never re-hiding on reverse scroll, completing cleanly on fast scroll or `focusin`, and resting static under `prefers-reduced-motion: reduce`.
+
+### 2. Exact modified files
+
+- **Modified:** `src/components/sections/SelectedWork.css`, `src/components/sections/SelectedWork.jsx`, `src/components/ui/ProjectVisual.jsx`, `src/components/sections/useSelectedWorkMotion.js`, `src/components/sections/useDisciplinesMotion.js`, `DESIGN.md`, `HANDOFF.md`.
+- **Frozen (verified untouched):** `Hero.*`, `Header.*`, `artwork/*`, `Capabilities.jsx`, `Capabilities.css`, `DisciplineIllustration.jsx`, `ContactBlock.*`, `Footer.*`, `Work.*`, `CaseStudy.*`, `About.*`, `src/content/*`, `public/images/*`, `package.json`, `vite.config.js`.
+
+### 3. Verification & Hero freeze evidence
+
+- **Lint & build:** `npm.cmd run lint` (`0` warnings, `0` errors across `91` files), `npm.cmd run build` (`128` modules, `vite build` succeeded), `DIST_LEAK: 0`.
+- **Media-enabled local dev (`1440×900`, `1680×950`, `390×844`):**
+  - Spacing measured `180px` Hero-to-Selected-Work padding and `108px` inter-project gaps at `1440×900` (`80px` and `56px` at `390×844`).
+  - All 3 CTAs measured `ctaLeftDeltaFromCopy: 0` with `topDeltaPx: -3` and native aspect ratios (`1800×1431`, `800×450`, `723×379`).
+  - Fast scroll to bottom + reverse scroll to top kept `headerOpacity: 1`, `spreadOpacities: ['1', '1', '1']`, and `focusOpacity: 1`.
+  - `prefers-reduced-motion: reduce` set `actionTransition: 1e-05s` and full opacity; `wide1680Overflow: false`, `mobile390Overflow: false`, `0` console/page errors.
+- **Production `vite preview` (`360×800`, `390×844`, `768×1024`, `1280×800`, `1440×900`, `1920×1080`):**
+  - Hero freeze verified (`headerHeight: 72`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `overflowX: false`, `0` console/page errors).
+
 # Phase 5.5 owner review
 
 Refined Selected Work grid alignment and Explore by focus spatial balance on `dev` from `dbe6f02`, preserving all content, typography, palette, authentic imagery, and approved Hero/Navbar/Contact/Footer/Work/CaseStudy/About sections untouched.

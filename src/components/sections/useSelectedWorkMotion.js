@@ -1,6 +1,15 @@
 import { useLayoutEffect } from 'react';
 import { gsap, ScrollTrigger, motion } from '../../lib/motion.js';
 
+function getRevealStart(el) {
+  const vh = window.innerHeight || 900;
+  const h = el.offsetHeight || 0;
+  if (h <= 0) return 'top 80%';
+  const neededVisible = Math.min(h * 0.8, vh * 0.62);
+  const topPct = Math.round(((vh - neededVisible) / vh) * 100);
+  return `top ${Math.max(25, Math.min(82, topPct))}%`;
+}
+
 export function useSelectedWorkMotion(sectionRef) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -14,56 +23,42 @@ export function useSelectedWorkMotion(sectionRef) {
       () => {
         const header = section.querySelector('.selected-work__header');
         const spreads = Array.from(section.querySelectorAll('.spread'));
+        const targets = [header, ...spreads].filter(Boolean);
         const animations = [];
 
-        if (header || spreads[0]) {
-          const handoff = gsap.timeline({
-            scrollTrigger: {
-              trigger: section,
-              start: 'top 96%',
-              end: 'top 36%',
-              scrub: 0.6,
-              invalidateOnRefresh: true,
-            },
-          });
+        targets.forEach((target, index) => {
+          const isHeader = index === 0 && target === header;
+          const yOffset = isHeader ? 18 : 22;
+          const duration = isHeader ? 0.56 : 0.62;
 
-          if (header) {
-            handoff.fromTo(header, { y: 18 }, { y: 0, ease: 'none' }, 0);
-          }
-
-          if (spreads[0]) {
-            const firstVisual = spreads[0].querySelector('[data-visual-frame]');
-            const firstMedia = spreads[0].querySelector('[data-visual-parallax]');
-            const firstCopy = spreads[0].querySelector('[data-spread-copy]');
-
-            if (firstVisual) {
-              handoff.fromTo(firstVisual, { y: 16 }, { y: 0, ease: 'none' }, 0.04);
-              if (firstMedia && firstVisual.classList.contains('project-visual--image')) {
-                handoff.fromTo(firstMedia, { scale: 1.03 }, { scale: 1, ease: 'none' }, 0.04);
-              }
-              if (firstCopy) {
-                handoff.fromTo(firstCopy, { y: 16 }, { y: 0, ease: 'none' }, 0.04);
-              }
-            } else {
-              handoff.fromTo(spreads[0], { y: 16 }, { y: 0, ease: 'none' }, 0.04);
-            }
-          }
-          animations.push(handoff);
-        }
-
-        spreads.slice(1).forEach((spread) => {
           const tl = gsap.timeline({
             paused: true,
-            defaults: { duration: 0.72, ease: motion.ease },
+            defaults: { duration, ease: motion.ease },
           });
-          tl.fromTo(spread, { y: 20 }, { y: 0, clearProps: 'transform' }, 0);
+          tl.fromTo(
+            target,
+            { y: yOffset, opacity: 0 },
+            { y: 0, opacity: 1, clearProps: 'transform,opacity' },
+            0,
+          );
 
-          ScrollTrigger.create({
-            trigger: spread,
-            start: 'top 88%',
+          const trigger = ScrollTrigger.create({
+            trigger: target,
+            start: () => getRevealStart(target),
+            invalidateOnRefresh: true,
             once: true,
             onEnter: () => tl.play(),
+            onEnterBack: () => tl.progress(1).pause(),
           });
+
+          if (
+            target.getBoundingClientRect().top <
+            (window.innerHeight || 900) * 0.25
+          ) {
+            tl.progress(1).pause();
+            trigger.kill();
+          }
+
           animations.push(tl);
         });
 
