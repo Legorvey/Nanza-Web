@@ -1,15 +1,52 @@
 export default {
   slug: 'kpm-telkom',
-  title: 'Digital Communication: KPM Telkom University',
-  organization: 'KPM Telkom University',
+  title: 'Institutional event communication',
+  organization: 'Korps Protokoler Mahasiswa (KPM)',
   role: 'Communication & Information Division',
-  disciplines: ['content'],
+  disciplines: ['content', 'campaign'],
   summary:
-    'Media publication and communications for university events and national competitions.',
+    'Media publication, event documentation and communication coordination for university events and GEMASTIK.',
   objective:
-    'Support large-scale institutional communication and media publication.',
+    'Support institutional event communication and documentation.',
   impact:
-    'Led communication strategies and coordinated media publication for university events and national competitions.',
-  order: 5,
+    'Supported event publication and coordination across university activities.',
+  metrics: [],
+  cover: {
+    src: '/images/projects/kpm-telkom/gemastik.jpeg',
+    alt: 'KPM Telkom University digital communication for GEMASTIK',
+    ratio: '3:2',
+    width: 681,
+    height: 421,
+  },
+  featured: false,
+  order: 7,
   published: true,
+  story: {
+    context: [
+      {
+        type: 'text',
+        body: 'Media publication, event documentation and communication coordination for university events and GEMASTIK.',
+      },
+    ],
+    problem: [],
+    approach: [
+      {
+        type: 'text',
+        body: 'I managed media publication and visual documentation for graduations, anniversaries and national events.',
+      },
+    ],
+    execution: [
+      {
+        type: 'text',
+        body: 'For GEMASTIK, I supported digital communication and coordinated information across organizing committees, protocol teams and external stakeholders.',
+      },
+    ],
+    outcome: [
+      {
+        type: 'text',
+        body: 'Supported event publication and coordination across university activities.',
+      },
+    ],
+    retrospective: [],
+  },
 };

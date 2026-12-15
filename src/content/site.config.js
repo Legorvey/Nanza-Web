@@ -29,7 +29,8 @@ export const siteConfig = {
     headlinePhrases: ['From brand ideas', 'to public conversations.'],
     ctaPrimary: 'See selected work',
     ctaSecondary: 'Download resume (PDF)',
-    contactHeading: 'Have a role or project in mind?',
+    contactHeading: "Let's get in touch.",
+    contactHeadingPhrases: ["Let's get", 'in touch.'],
     contactLine: 'Email me about the work, or connect with me on LinkedIn.',
   },
   seo: {

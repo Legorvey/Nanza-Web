@@ -1,6 +1,15 @@
 import { useLayoutEffect } from 'react';
 import { gsap, ScrollTrigger, motion } from '../../lib/motion.js';
 
+function getRevealStart(el) {
+  const vh = window.innerHeight || 900;
+  const h = el.offsetHeight || 0;
+  if (h <= 0) return 'top 80%';
+  const neededVisible = Math.min(h * 0.8, vh * 0.62);
+  const topPct = Math.round(((vh - neededVisible) / vh) * 100);
+  return `top ${Math.max(25, Math.min(82, topPct))}%`;
+}
+
 export function useContactMotion(sectionRef) {
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -12,38 +21,38 @@ export function useContactMotion(sectionRef) {
     media.add(
       '(prefers-reduced-motion: no-preference)',
       () => {
-        const heading = section.querySelector('.contact-band__heading');
-        const body = section.querySelector('.contact-band__grid');
+        const content = section.querySelector('.contact-band__content');
 
         const tl = gsap.timeline({
           paused: true,
-          defaults: { duration: 0.8, ease: motion.ease },
+          defaults: { ease: motion.ease },
         });
 
-        if (heading) {
+        if (content) {
           tl.fromTo(
-            heading,
-            { y: 28, opacity: 0 },
-            { y: 0, opacity: 1, clearProps: 'transform,opacity' },
+            content,
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.58, clearProps: 'transform,opacity' },
             0,
           );
         }
 
-        if (body) {
-          tl.fromTo(
-            body,
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, clearProps: 'transform,opacity' },
-            0.1,
-          );
-        }
-
-        ScrollTrigger.create({
+        const trigger = ScrollTrigger.create({
           trigger: section,
-          start: 'top 86%',
+          start: () => getRevealStart(section),
+          invalidateOnRefresh: true,
           once: true,
           onEnter: () => tl.play(),
+          onEnterBack: () => tl.progress(1).pause(),
         });
+
+        if (
+          section.getBoundingClientRect().top <
+          (window.innerHeight || 900) * 0.25
+        ) {
+          tl.progress(1).pause();
+          trigger.kill();
+        }
 
         const finish = () => tl.progress(1).pause();
         section.addEventListener('focusin', finish);

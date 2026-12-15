@@ -11,7 +11,7 @@ import { siteConfig } from '../content/site.config.js';
 import './About.css';
 import { publicText } from '../lib/content.js';
 import { aboutCopy } from '../content/interface.js';
-import { ContactBlock } from '../components/sections/ContactBlock.jsx';
+// Stashed for later development: import { ContactBlock } from '../components/sections/ContactBlock.jsx';
 import { useRef } from 'react';
 import { useEditorialMotion } from '../lib/useEditorialMotion.js';
 import { usePageMotion } from '../lib/usePageMotion.js';
@@ -222,7 +222,7 @@ export default function About() {
           </div>
         </Container>
       </section>
-      <ContactBlock />
+      {/* Stashed for later development: <ContactBlock /> */}
     </>
   );
 }

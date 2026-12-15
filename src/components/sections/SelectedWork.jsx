@@ -132,7 +132,11 @@ export function SelectedWork({ projects = [] }) {
                         className={`spread__achievements spread__achievements--${achievementStyle}`}
                       >
                         {achievements.map((item, aIdx) => (
-                          <li key={`${item.value}-${aIdx}`} className="spread__achievement">
+                          <li
+                            key={`${item.value}-${aIdx}`}
+                            className={`spread__achievement ${achievementStyle === 'inline' ? 'spread__achievement--rare' : ''}`}
+                            data-rare-shine={achievementStyle === 'inline' ? 'true' : undefined}
+                          >
                             <span className="spread__achievement-value tabular-nums">
                               {item.value}
                             </span>
@@ -142,14 +146,6 @@ export function SelectedWork({ projects = [] }) {
                       </ul>
                     ) : null}
                   </div>
-
-                  {caseReady ? (
-                    <div className="spread__action-wrap">
-                      <span className="home-action spread__cta" aria-hidden="true">
-                        Explore project
-                      </span>
-                    </div>
-                  ) : null}
                 </div>
               </article>
             );

@@ -5,6 +5,7 @@ import { Footer } from './Footer.jsx';
 import { Header } from './Header.jsx';
 import { layoutCopy } from '../../content/interface.js';
 import { useImmersiveMotion } from '../../lib/useImmersiveMotion.js';
+import './PageShell.css';
 
 export function PageShell({ children }) {
   const mainRef = useRef(null);
@@ -51,15 +52,15 @@ export function PageShell({ children }) {
   useImmersiveMotion(mainRef, pathname + search);
 
   return (
-    <>
+    <div className="page-shell">
       <a href="#main" className="skip-link">
         {layoutCopy.skip}
       </a>
       <Header />
-      <main id="main" ref={mainRef} tabIndex={-1}>
+      <main id="main" ref={mainRef} tabIndex={-1} className="page-shell__main">
         {children}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -1,0 +1,11 @@
+.page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.page-shell__main {
+  flex: 1 0 auto;
+}

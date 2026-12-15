@@ -63,7 +63,7 @@ export function Footer() {
   };
 
   return (
-    <footer ref={footerRef} className="living-footer">
+    <footer id="contact" ref={footerRef} className="living-footer">
       <div className="living-footer__shell">
         <div className="living-footer__top">
           <Link

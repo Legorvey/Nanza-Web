@@ -62,11 +62,43 @@ export function useSelectedWorkMotion(sectionRef) {
           animations.push(tl);
         });
 
+        const rareEls = Array.from(section.querySelectorAll('[data-rare-shine]'));
+        const rareCleanups = [];
+        rareEls.forEach((rareEl) => {
+          let shineTween = null;
+          const playShine = () => {
+            if (shineTween && shineTween.isActive()) return;
+            shineTween = gsap.fromTo(
+              rareEl,
+              { backgroundPosition: '100% 0%' },
+              {
+                backgroundPosition: '0% 0%',
+                duration: 2.8,
+                ease: 'power1.inOut',
+                overwrite: 'auto',
+              },
+            );
+          };
+
+          ScrollTrigger.create({
+            trigger: rareEl,
+            start: 'top 78%',
+            once: true,
+            onEnter: playShine,
+          });
+
+          rareEl.addEventListener('pointerenter', playShine);
+          rareCleanups.push(() => rareEl.removeEventListener('pointerenter', playShine));
+        });
+
         const finishAll = () => {
           animations.forEach((anim) => anim.progress(1).pause());
         };
         section.addEventListener('focusin', finishAll);
-        return () => section.removeEventListener('focusin', finishAll);
+        return () => {
+          section.removeEventListener('focusin', finishAll);
+          rareCleanups.forEach((fn) => fn());
+        };
       },
       section,
     );

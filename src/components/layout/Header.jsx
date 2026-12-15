@@ -49,12 +49,12 @@ export function Header() {
     toggleRef.current?.focus({ preventScroll: true });
   };
 
-  const contactTo = pathname === '/about' ? '/about#contact' : '/#contact';
+  const contactTo = `${pathname}#contact`;
 
   const handleContactClick = (event, { fromMobile = false } = {}) => {
     if (fromMobile) setOpenRoute(null);
     const target = document.getElementById('contact');
-    if (target && hash === '#contact') {
+    if (target) {
       event.preventDefault();
       scrollPageTo(target);
     }

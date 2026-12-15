@@ -1,5 +1,5 @@
 import { Capabilities } from '../components/sections/Capabilities.jsx';
-import { ContactBlock } from '../components/sections/ContactBlock.jsx';
+// Stashed for later development: import { ContactBlock } from '../components/sections/ContactBlock.jsx';
 import { Hero } from '../components/sections/Hero.jsx';
 import { SelectedWork } from '../components/sections/SelectedWork.jsx';
 import { siteConfig } from '../content/site.config.js';
@@ -17,7 +17,7 @@ export default function Home() {
         <Hero />
         <SelectedWork projects={featured} />
         <Capabilities />
-        <ContactBlock />
+        {/* Stashed for later development: <ContactBlock /> */}
       </div>
     </>
   );

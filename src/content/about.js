@@ -1,14 +1,17 @@
 export const aboutContent = {
+  headline: 'Hi, I’m Nazwa.',
   meet: {
     headingPrefix: 'Hi, I’m',
     headingEmphasis: 'Nazwa.',
     paragraphs: [
-      'I study Communication Science at Telkom University, specializing in Marketing Communication. My work spans branding, content production, and campaigns.',
+      'I’m a Communication Science student at Telkom University, specializing in Marketing Communication. My work spans branding, recruitment campaigns, social media and news production.',
+      'I enjoy understanding people, finding the right creative angle and developing ideas that feel relevant to their audience.',
     ],
     ctaLabel: 'More about me',
   },
+  role: 'Creative marketing & brand communication',
   teaser:
-    'I’m a Communication Science student at Telkom University. My work has taken me from a matcha brand and a wellness community to news production and renewable energy campaigns.',
+    'I’m a Communication Science student at Telkom University, specializing in Marketing Communication. My work spans branding, recruitment campaigns, social media and news production.',
   portrait: {
     src: '/images/nazwa-formal-portrait.png',
     alt: 'Formal portrait of Nazwa Az Zahra',
@@ -20,19 +23,32 @@ export const aboutContent = {
     dimensions: '817x1075',
   },
   intro: [
-    'I am a Communication Science student at Telkom University. I work across marketing, branding, content production, and community campaigns.',
-    'At Matchachie “MiMu”, my role spans branding and content strategy. My other work includes news production for IKOM Channel, marketing for Mealth Wellness and OPSY Store, university communications, and a renewable energy community campaign.',
+    'I’m a Communication Science student at Telkom University, specializing in Marketing Communication. My work spans branding, recruitment campaigns, social media and news production.',
+    'I enjoy understanding people, finding the right creative angle and developing ideas that feel relevant to their audience.',
+    'I like being involved from the first conversation to the final result, whether that means planning a campaign, building a brand or producing content with a team.',
   ],
   howIWork: [],
   strengths: [
-    'Content Planning',
     'Branding',
-    'Marketing',
-    'Copywriting',
-    'Scriptwriting',
-    'Project Management',
-    'News Reporting',
-    'Content Production',
+    'Content',
+    'Campaigns',
+    'Communication',
+    'Project management',
+    'Team leadership',
+    'Negotiation',
+    'Performance reporting',
   ],
-  tools: ['CapCut', 'Canva', 'Adobe Premiere', 'Adobe Photoshop', 'Meitu'],
+  tools: [
+    'Canva',
+    'Adobe Premiere Pro',
+    'Adobe Photoshop',
+    'CapCut',
+    'Google Sheets',
+    'Microsoft Excel',
+  ],
+  languages: [
+    { name: 'Indonesian', level: 'Native' },
+    { name: 'English', level: 'Professional working proficiency' },
+    { name: 'Arabic', level: 'Limited working proficiency' },
+  ],
 };
