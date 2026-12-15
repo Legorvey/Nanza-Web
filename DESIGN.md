@@ -419,3 +419,12 @@ For copy, buzzword, and content-truth bans, see `AGENTS.md §7` and `AGENTS.md �
 - FontAwesome CDN, Lucide icon walls, emoji as UI icons, or icon-in-circle feature grids.
 - Pill-shaped cards, eyebrow capsule badges above headlines, tool-logo image walls, or skill-percentage bars.
 - Centered-everything layouts or identical 3-column card grids repeated across sections.
+
+---
+
+## 11. Personal Brand Identity & Favicon (Phase 7B)
+
+- **Approved mark:** The `N.` rounded-square coral gradient mark (`public/images/favicon.png`, `public/favicon.ico`, `public/apple-touch-icon.png`) is used verbatim from `nanza-N-brand-assets.zip`. Never regenerate, recolor, or replace it with typography or CSS approximations.
+- **Navbar:** Rendered at `36px × 36px` on desktop (`>= 640px`) and `30px × 30px` on mobile (`< 640px`) immediately to the left of the `Nazwa Az Zahra` wordmark with an `11px` gap, sharing the single homepage `<Link>` tab stop (`alt=""`). No extra glass surface, border, shadow, or animation wrapper.
+- **Footer:** Rendered at `42px × 42px` on desktop (`>= 640px`) and `34px × 34px` on mobile (`< 640px`) alongside the `Nazwa Az Zahra` footer wordmark (`0.75rem` gap), without altering the living fur engine.
+- **Browser identity:** `index.html` declares `/images/favicon.png` (`type="image/png"`), `/favicon.ico` (`sizes="any"`), and `/apple-touch-icon.png` (`rel="apple-touch-icon"`).

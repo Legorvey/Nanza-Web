@@ -1,3 +1,24 @@
+# Phase 7B owner review
+
+Integrated the approved **N.** personal brand identity and favicon assets across `Header`, `Footer`, and `index.html` on `dev`.
+
+### 1. Summary of Phase 7B changes
+
+- **Approved brand assets extracted (`public/images/favicon.png`, `public/favicon.ico`, `public/apple-touch-icon.png`):**
+  - Extracted the final approved `N.` rounded-square coral gradient brand mark directly from `nanza-N-brand-assets.zip` without modification.
+- **Global navbar integration (`src/components/layout/Header.jsx`, `src/components/layout/Header.css`):**
+  - Added `/images/favicon.png` immediately to the left of the `Nazwa Az Zahra` wordmark inside the existing homepage `<Link>`, sharing one tab stop (`alt=""`, explicit `width={36}` `height={36}`, `decoding="async"`).
+  - Sized at `36px × 36px` on desktop (`>= 640px`) and `30px × 30px` on mobile (`< 640px`) with an `11px` horizontal gap, preserving the floating glass capsule, typography, and height.
+- **Footer integration (`src/components/layout/Footer.jsx`, `src/components/layout/Footer.css`):**
+  - Added `/images/favicon.png` immediately to the left of the `Nazwa Az Zahra` footer wordmark (`42px × 42px` on desktop, `34px × 34px` on mobile, `0.75rem` gap) without modifying the living fur rendering engine.
+- **Browser and device identity (`index.html`):**
+  - Declared `/images/favicon.png` (`type="image/png"`), `/favicon.ico` (`sizes="any"`), and `/apple-touch-icon.png` (`rel="apple-touch-icon"`).
+
+### 2. Verification
+
+- **Lint & build:** `npm.cmd run lint` (`0` warnings, `0` errors across `94` files), `npm.cmd run build` (`129` modules, `vite build` succeeded in `489ms`).
+- **Browser automation:** Playwright is not installed in the local workspace; visual/browser verification was not executed in this session.
+
 # Phase 5.6 owner review
 
 Applied the narrowly scoped spacing, left-aligned CTA, and ~80% viewport scroll-reveal refinements on `dev` from `509857c`, keeping Hero, Navbar, project selection/content/imagery, Explore by focus layout, Contact, Footer, Work archive, CaseStudy, About, and production isolation untouched.
