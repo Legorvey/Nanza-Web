@@ -1,4 +1,50 @@
-# Phase 3 owner review
+# Phase 4 owner review
+
+Phase 4 implemented **Meet Nazwa** (`Hero -> Meet Nazwa -> Selected Work -> Capabilities -> Contact`) and its scroll-linked transition from the approved Phase 2.5 hero, while keeping the first-viewport hero, masthead, Selected Work layout, Capabilities, Contact, and About page unchanged and keeping all Phase 3 drafts unpublished. Stopping for owner visual approval before Phase 5.
+
+[Before hero desktop](screenshots/phase-4/before-hero-desktop.png) · [After hero desktop](screenshots/phase-4/after-hero-desktop.png) · [Before hero mobile](screenshots/phase-4/before-hero-mobile.png) · [After hero mobile](screenshots/phase-4/after-hero-mobile.png) · [Meet Nazwa desktop](screenshots/phase-4/meet-nazwa-desktop.png) · [Meet Nazwa mobile](screenshots/phase-4/meet-nazwa-mobile.png) · [Mid-transition](screenshots/phase-4/mid-transition.png) · [Hero-to-Meet-Nazwa recording](screenshots/phase-4/hero-to-meet-nazwa.webm)
+
+### Composition & transition
+
+- **Homepage sequence (`src/pages/Home.jsx`):** Replaced `AboutTeaser` with `MeetNazwa` immediately after `Hero`, so About copy is not duplicated later on Home.
+- **Meet Nazwa (`src/components/sections/MeetNazwa.jsx`, `MeetNazwa.css`):**
+  - Uses approved copy from `src/content/about.js` (`Hi, I’m Nazwa.`, single factual Telkom University paragraph, and `"More about me"` `<TextLink>` to `/about`), plus synchronized 2-paragraph draft copy in `src/content/_drafts/about.js` when `?drafts=1` is enabled in dev.
+  - Frames the approved `public/images/nazwa-formal-portrait.png` (`817 × 1075`, native `817 / 1075` aspect ratio, `object-position: center top`) over an offset `--color-surface` blush paper plane with `1px solid var(--color-rule)` hairline borders and zero pink photo filter or face crop.
+  - Desktop (`>= 768px`) pairs the substantial left portrait with large Newsreader display typography (`italic` emphasis on `Nazwa.`) and `42ch` IBM Plex Sans copy on the right; mobile (`< 768px`) recomposes as heading -> portrait -> copy -> `"More about me"`.
+- **Boundary continuity:** Migrated the top-left Blush Pink radial wash (`#f2bccb88`) from `.selected-work` onto `.meet-nazwa` so the Hero's bottom-left blush atmosphere continues across the fold. `.selected-work` now sits cleanly on `var(--color-paper)` below a `1px solid var(--color-rule)` divider.
+
+### Animation ownership changes
+
+- **Narrow opt-out in `src/lib/useImmersiveMotion.js`:** Skipped `h2`, `.figure__img`, and `.editorial-project` / `[data-motion="portrait"]` selectors inside `[data-motion-scope="self"]`, leaving existing animations on all other sections untouched.
+- **Section-scoped hook (`src/components/sections/useMeetNazwaMotion.js`):** Anchored to `MeetNazwa`'s `sectionRef` using `gsap.matchMedia()` and the shared GSAP + Lenis clock. Scrubs a reversible timeline (`start: 'top 96%'`, `end: 'top 28%'`, `scrub: 0.6`) separating `.meet-nazwa__plane` (`y: 44 -> 0`), `.meet-nazwa__mask` (`y: 34 -> 0`, `clipPath`), `.meet-nazwa__img` (`scale: 1.03 -> 1`, `transformOrigin: center top`), `.meet-nazwa__heading`, and `.meet-nazwa__copy` onto distinct wrappers, refreshing on `document.fonts.ready` and reverting cleanly on unmount or reduced motion.
+
+### Exact modified & added files
+
+- **Added:** `src/components/sections/MeetNazwa.jsx`, `src/components/sections/MeetNazwa.css`, `src/components/sections/useMeetNazwaMotion.js`, `screenshots/phase-4/{before-hero-desktop,after-hero-desktop,before-hero-mobile,after-hero-mobile,meet-nazwa-desktop,meet-nazwa-mobile,mid-transition}.png`, `screenshots/phase-4/hero-to-meet-nazwa.webm`.
+- **Modified:** `src/pages/Home.jsx`, `src/components/sections/SelectedWork.css`, `src/content/about.js`, `src/content/_drafts/about.js`, `src/lib/useImmersiveMotion.js`, `AGENTS.md`, `DESIGN.md`, `HANDOFF.md`.
+- **Removed:** `src/components/sections/AboutTeaser.jsx`, `src/components/sections/AboutTeaser.css`.
+
+### Browser & QA evidence
+
+Chromium checked `vite preview` across all six viewports:
+
+| Viewport | Header height | Hero bottom | Meet Nazwa top | Portrait natural / rendered | Ratio diff | Horizontal overflow |
+|---|---:|---:|---:|---|---:|---|
+| 1920 × 1080 | 72px | 1080px | 1080px | 817 × 1075 / 422 × 556 | 0.11% | None |
+| 1440 × 900 | 72px | 900px | 900px | 817 × 1075 / 422 × 556 | 0.11% | None |
+| 1280 × 800 | 72px | 800px | 800px | 817 × 1075 / 422 × 556 | 0.11% | None |
+| 768 × 1024 | 72px | 1024px | 1024px | 817 × 1075 / 382 × 503 | 0.12% | None |
+| 390 × 844 | 72px | 844px | 844px | 817 × 1075 / 326 × 430 | 0.15% | None |
+| 360 × 800 | 72px | 800px | 800px | 817 × 1075 / 306 × 403 | 0.15% | None |
+
+- **Hero freeze:** `1440 × 900` (`h1Rect: { top: 300, left: 267, width: 891, height: 219 }`) and `390 × 844` (`h1Rect: { top: 296, left: 20, width: 350, height: 160 }`) matched baseline pixel-for-pixel. `hasAboutTeaser` was `false`; sections ordered `['hero', 'meet-nazwa', 'selected-work', 'capabilities', 'contact']`.
+- **Scroll & reverse scroll:** Settled Meet Nazwa reached `opacity: 1`, `clipPath: inset(0%)`; scrolling back to `0` restored `.hero-art--left` to `opacity: 1` and reversed Meet Nazwa heading opacity to `0.35`.
+- **Reduced motion & navigation:** `prefers-reduced-motion: reduce` kept `.meet-nazwa__mask`, heading, and copy at `opacity: 1` and `clipPath: none`. Clicking `"More about me"` opened `/about` (`public/images/nazwa-formal-portrait.png`); `"GET IN TOUCH"` from `/work` navigated to `/#contact`.
+- **Draft isolation & dev preview:** `GET /Nazwa-Website-Content-Pack/README.md` returned HTTP `403`; `/?drafts=1` rendered `Hi, I’m Nazwa.` with `2` draft paragraphs and `4` featured projects, with `0` console warnings/errors and `0` runtime exceptions.
+- **Lint, build, slop & leak scan:** `npm.cmd run lint` (`0` errors, `0` warnings across 84 files), `npm.cmd run build` (124 modules), `AGENTS.md §11` slop scan (`box-shadow` only as `box-shadow: none`), and `dist/` draft-leak scan (`0` matches) all passed.
+- **Limitations / not measured:** Lighthouse scores, Core Web Vitals, physical mobile hardware, Firefox, and Safari were not tested.
+
+## Archived Phase 3 owner review
 
 Phase 3 migrated the global design tokens to the **Warm Blush Editorial** palette, staged all 9 project records and synchronized profile/experience/education/capabilities drafts under dev-only preview (`?drafts=1`), isolated the local staging pack from HTTP and production builds, and completed the motion infrastructure audit and Phase 4+ documentation updates. The owner-approved Phase 2.5 hero and masthead (`1f47562`) remain frozen and visually unchanged. Stopping for owner review before Phase 4 (Meet Nazwa).
 

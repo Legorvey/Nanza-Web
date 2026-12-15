@@ -5,7 +5,7 @@ Operating rules for AI coding agents working on the Nazwa Az Zahra portfolio (`N
 Read this file, then `DESIGN.md`, before any edit. `AGENTS.md` covers process, content truth, and copy.
 `DESIGN.md` covers everything visual. If the two ever disagree, stop and ask the owner. Do not pick one yourself.
 
-**Current phase.** Phase 2.5 hero and masthead (`1f47562`) are approved and frozen. Phase 3 migrates global design tokens to the Warm Blush Editorial palette (`src/styles/tokens.css`), stages all 9 project records and synchronized profile/experience/education/capabilities drafts under `_drafts/` (dev-only preview via `?drafts=1`, excluded from production builds), and documents the motion audit and Phase 4+ roadmap. Phase 4 will focus exclusively on Meet Nazwa and its transition from the approved hero. Keep the existing stack and dependency set. Sections 4 to 6 record the original rebuild; `DESIGN.md` owns current visual direction and retired legacy constraints. HANDOFF.md records each phase's scope and verification.
+**Current phase.** Phase 2.5 hero and masthead (`1f47562`) are approved and frozen. Phase 3 migrated global design tokens to the Warm Blush Editorial palette (`src/styles/tokens.css`), staged all 9 project records and synchronized profile/experience/education/capabilities drafts under `_drafts/`, and documented the motion audit. Phase 4 implemented the **Meet Nazwa** homepage section (`Hero -> Meet Nazwa -> Selected Work -> Capabilities -> Contact`), replacing the old `AboutTeaser` and carrying the Hero's blush atmosphere and scrubbed GSAP transition across the fold while preserving the frozen first-viewport hero. Keep the existing stack and dependency set. HANDOFF.md records each phase's scope and verification.
 
 ---
 
@@ -105,7 +105,7 @@ src/
     layout/                 # Header, Footer, PageShell, Container
     ui/                     # Button, TextLink, Tag, Figure, Metric, Quote, SectionLabel
     blocks/                 # Case study blocks: Text, Image, Gallery, Video, Quote
-    sections/               # Home: Hero, SelectedWork, Capabilities, AboutTeaser, ContactBand
+    sections/               # Home: Hero, MeetNazwa (+ useMeetNazwaMotion), SelectedWork, Capabilities, ContactBlock
   pages/                    # Home, Work, CaseStudy, About, NotFound
   lib/                      # projects loader, siteContent, dev-only draftPreview & schema validator, discipline helpers
   styles/                   # tokens.css, base.css, layout.css; component CSS sits next to its component

@@ -10,6 +10,7 @@ export function useImmersiveMotion(rootRef, route) {
     media.add('(prefers-reduced-motion: no-preference)', (context) => {
       const entrances = [];
       root.querySelectorAll('h2, .about-timeline__role, .about-lists__heading').forEach((heading) => {
+        if (heading.closest('[data-motion-scope="self"]')) return;
         let initiallyVisible = heading.getBoundingClientRect().top < window.innerHeight;
         const timeline = gsap.timeline({ paused: true });
         timeline.fromTo(heading, { y: 36, clipPath: 'inset(0% 0% 100% 0%)' }, {
@@ -39,6 +40,7 @@ export function useImmersiveMotion(rootRef, route) {
 
     media.add('(min-width: 640px) and (prefers-reduced-motion: no-preference)', () => {
       root.querySelectorAll('.figure__img').forEach((image) => {
+        if (image.closest('[data-motion-scope="self"]')) return;
         const frame = image.closest('.figure__frame');
         const distance = () => Math.min(36, frame.clientHeight * 0.06);
         gsap.fromTo(image, { '--image-drift': () => `${distance()}px` }, {
@@ -55,6 +57,7 @@ export function useImmersiveMotion(rootRef, route) {
     media.add('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)', (context) => {
       const cleanups = [];
       root.querySelectorAll('.editorial-project, [data-motion="portrait"]').forEach((row) => {
+        if (row.closest('[data-motion-scope="self"]')) return;
         const figure = row.querySelector('.figure');
         if (!figure) return;
         const image = figure.querySelector('.figure__img');

@@ -1,5 +1,14 @@
 export const aboutContent = {
   headline: 'Hi, I’m Nazwa.',
+  meet: {
+    headingPrefix: 'Hi, I’m',
+    headingEmphasis: 'Nazwa.',
+    paragraphs: [
+      'I’m a Communication Science student at Telkom University, specializing in Marketing Communication. My work spans branding, recruitment campaigns, social media and news production.',
+      'I enjoy understanding people, finding the right creative angle and developing ideas that feel relevant to their audience.',
+    ],
+    ctaLabel: 'More about me',
+  },
   role: 'Creative marketing & brand communication',
   teaser:
     'I’m a Communication Science student at Telkom University, specializing in Marketing Communication. My work spans branding, recruitment campaigns, social media and news production.',

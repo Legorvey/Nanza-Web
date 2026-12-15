@@ -278,10 +278,10 @@ Audited `src/lib/motion.js`, `src/lib/scroll.js`, `src/lib/useEditorialMotion.js
 
 1. **Shared clock & ScrollTrigger coordination:** `startSmoothScrolling()` in `src/lib/scroll.js` maintains one `Lenis` instance (`autoRaf: false`, `syncTouch: false`) driven by `gsap.ticker`, forwards scroll to `ScrollTrigger.update`, and resizes on `ResizeObserver(document.body)`. Under `prefers-reduced-motion: reduce`, Lenis is destroyed and native instant scrolling is used.
 2. **Identified overlap 1 (`.figure__img` scale/transform collision):** `motion.css` assigns `scale: var(--image-scale, 1.14)` and `translate: 0 var(--image-drift, 0px)` to `.figure__img`. `useImmersiveMotion` scrubs `--image-drift` and toggles `--image-scale` (`1.14` to `1.2`) on hover, while `projectReveal.js` (`scale: 1.08 -> 1` + `clearProps: 'transform'`) and `useEditorialMotion` (`scale: 1.05 -> 1` + `clearProps: 'transform'`) animate GSAP `transform` on the exact same `.figure__img` node. Both should not mutate the same element concurrently.
-3. **Identified overlap 2 (Global `h2` selector in `useImmersiveMotion`):** `PageShell` invokes `useImmersiveMotion(mainRef, route)`, which queries every `h2, .about-timeline__role, .about-lists__heading` inside `<main>` and attaches a `36px` clip-path upward reveal in both scroll directions. Any Phase 4+ section (`Meet Nazwa`, `Experience`, `Behind the Work`, `Education & Recognition`) introducing custom `<h2>` choreography would collide with this global trigger unless `useImmersiveMotion` is scoped or opted out (for example, skipping `[data-motion-custom]` elements).
+3. **Identified overlap 2 (Global `h2` selector in `useImmersiveMotion`):** `PageShell` invokes `useImmersiveMotion(mainRef, route)`, which queries every `h2, .about-timeline__role, .about-lists__heading` inside `<main>` and attaches a `36px` clip-path upward reveal in both scroll directions. Phase 4 added a narrowly scoped opt-out via `[data-motion-scope="self"]`: `useImmersiveMotion` skips headings, `.figure__img`, and hover rows inside any section carrying `data-motion-scope="self"` so custom sections own their own animations without disabling sitewide motion.
 4. **Identified overlap 3 (`.figure` / `.figure__frame` hover vs revisit):** `scrollReveal.js` applies a revisit `y: -38 -> 0` tween with `clearProps: 'transform'` on `.figure__frame`, while `useImmersiveMotion` animates `y: -10, rotation: -1.25` on `.figure` and clears on `focusin`. Keeping scroll-revisit and pointer-hover on separate wrappers avoids competing transform resets.
-5. **Identified overlap 4 (Duplicate `fonts.ready` refresh calls):** `useEditorialMotion`, `useImmersiveMotion`, and `useArchiveMotion` each register separate `document.fonts.ready.then(() => ScrollTrigger.refresh())` listeners on mount.
-6. **Target pattern for Phase 4+ (`useArtworkMotion`):** `Hero` demonstrates the clean pattern: one section-scoped hook using `gsap.matchMedia()` anchored to the section `ref`, separating layout placement (`.art-placement`), entrance (`[data-art-object]`), pointer depth (`[data-art-depth]`), and scroll exit (`.hero-art`) onto distinct DOM wrappers, with automatic cleanup on unmount and immediate static fallback under reduced motion. Future sections must follow this scoped pattern, avoid adding a second scroll/Lenis loop, and scope or opt out of `useImmersiveMotion`'s global `h2` rule before introducing custom heading timelines.
+5. **Identified overlap 4 (Duplicate `fonts.ready` refresh calls):** `useEditorialMotion`, `useImmersiveMotion`, `useMeetNazwaMotion`, and `useArchiveMotion` each register separate `document.fonts.ready.then(() => ScrollTrigger.refresh())` listeners on mount.
+6. **Target pattern for Phase 4+ (`useArtworkMotion`, `useMeetNazwaMotion`):** `Hero` and `MeetNazwa` demonstrate the clean pattern: one section-scoped hook using `gsap.matchMedia()` anchored to the section `ref` with `data-motion-scope="self"`, separating layout placement, plane/paper layer, clip mask, and typography onto distinct DOM wrappers, with automatic cleanup on unmount and immediate static fallback under reduced motion. Future sections must follow this scoped pattern and avoid adding a second scroll/Lenis loop.
 
 ---
 
@@ -297,7 +297,7 @@ Five bands, each with a distinct composition (no two adjacent bands share a layo
 1. **Approved Phase 2.3 hero with Phase 2.5 masthead & optical balance.** The owner approved the Phase 2 typographic direction and the Phase 2.3 hero illustrations and composition. Place the two-part Newsreader
    headline in the initial viewport with an italic closing phrase, warm ivory paper and the existing bottom-left
    blush gradient, lifted optically (`--hero-optical-lift: 4.5vh` on desktop/tablet, `5.5vh` on mobile) via bottom margin so it balances the weight of the bottom corner illustrations. The global masthead uses edge-aligned responsive padding (`16–20px` mobile, `18–24px` tablet/desktop)
-   with the IBM Plex Sans wordmark, uppercase `WORK`, `ABOUT`, and the `"GET IN TOUCH"` CTA (collapsed into the mobile Menu drawer below `640px`). Selected work begins below the fold.
+   with the IBM Plex Sans wordmark, uppercase `WORK`, `ABOUT`, and the `"GET IN TOUCH"` CTA (collapsed into the mobile Menu drawer below `640px`). Meet Nazwa begins at the exact hero fold.
    The headline settles over 650ms and rests immediately under reduced motion.
    Frame the lower left with a camera and wrist strap over a printed magazine, swatch fan and open planning
    notebook. A pencil crosses the gutter and a curled strip of film brings the eye back across the paper.
@@ -311,23 +311,24 @@ Five bands, each with a distinct composition (no two adjacent bands share a layo
    Keep the drawings decorative and clear of the masthead, headline and fold.
    The headline leads. Start assembling objects 320ms later, back to front, with a 75ms stagger.
    Fine mouse input moves foreground objects slightly farther than paper in the back. Objects rest between
-   inputs. As Selected Work enters, move both drawings outward and down and fade them with scroll progress.
+   inputs. As Meet Nazwa enters, move both drawings outward and down and fade them with scroll progress.
    Scrolling back restores both. Reduced motion uses the complete, static drawings.
-   Match the blush and ivory across the fold, then fade to the project archive paper.
+   Match the blush and ivory across the fold into Meet Nazwa.
 
-
-2. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
-   - Full-width rows separated by `1px solid var(--color-rule)` (NOT a 3-column card grid).
+2. **Meet Nazwa (Phase 4 asymmetric editorial composition, `data-motion-scope="self"`):**
+   - Placed immediately after Hero, replacing the legacy `AboutTeaser` band so About copy is not duplicated later on Home.
+   - Continues the top-left Blush Pink radial wash (`#f2bccb88`) into Warm Ivory (`var(--color-bg)`), with no numbered section marker, no extra rules, and no cards.
+   - Desktop (`>= 768px`): asymmetric 2-column composition pairing the substantial `public/images/nazwa-formal-portrait.png` (`817:1075` native aspect ratio, `object-position: center top`, framed cleanly over a subtle offset `--color-surface` blush paper plane) on the left with expressive Newsreader greeting (`Hi, I'm` + italic `Nazwa.`), concise factual copy (`max-width: 42ch`), and a single `"More about me"` `<TextLink>` to `/about` on the right.
+   - Mobile (`< 768px`): recomposed vertical stack (heading -> portrait -> copy -> `"More about me"` link) preserving native portrait proportions and `44px` tap target height.
+   - Motion (`useMeetNazwaMotion`): reversible scrubbed scroll-linked timeline (`top 96%` to `top 28%`) separating the blush plane (`y: 44 -> 0`), portrait mask (`y: 34 -> 0`, `clipPath`), portrait image (`scale: 1.03 -> 1`, `transform-origin: center top`), heading, and copy onto distinct wrappers; static and fully visible under reduced motion.
+3. **Selected Work (`01 / SELECTED WORK`: horizontal ruled index):**
+   - Separated cleanly from Meet Nazwa by `1px solid var(--color-rule)` on `var(--color-paper)` (legacy boundary blush wash removed). Full-width rows separated by `1px solid var(--color-rule)`.
    - Each featured row combines tabular index (`01`, `02`, `03`), `4:3` `<Figure>` thumbnail, project title, organization,
      role, and factual impact line. Links to `/work/:slug` only when the project has real case study prose (see `AGENTS.md §8`).
    - Footer action: `"View all work"` -> `/work`.
-3. **Capabilities (`02 / CAPABILITIES`: recessed `--color-surface` typographic index):**
+4. **Capabilities (`02 / CAPABILITIES`: recessed `--color-surface` typographic index):**
    - Disciplines from `src/content/capabilities.js` arranged in clean multi-column typographic lists (tabular index +
      discipline heading + plain-language service list). No icons, no cards.
-4. **About Teaser (`03 / ABOUT`: asymmetric 5/7 split):**
-   - Left (5 cols): `<Figure ratio="4:5">` portrait slot (renders the recessed typographic placeholder until confirmed).
-   - Right (7 cols): brief factual bio from `src/content/about.js`, core strengths listed cleanly as text, and
-     `"Read more about Nazwa"` -> `/about`.
 5. **Contact Band (`04 / CONTACT`: horizontal ruled band):**
    - Left (5 cols): calm invitation heading (`<h2>`, no exclamation mark).
    - Right (7 cols): email address with copy control + `aria-live` confirmation, plus LinkedIn, Instagram, and Resume (PDF).

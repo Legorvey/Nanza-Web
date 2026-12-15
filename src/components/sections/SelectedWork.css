@@ -1,8 +1,6 @@
 .selected-work {
-  padding-top: clamp(2.5rem, 5vw, 5rem);
-  background:
-    radial-gradient(ellipse 72vw 22rem at top left, #f2bccb88, transparent),
-    linear-gradient(to bottom, #fff9f5, var(--color-paper) 28rem);
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper);
 }
 
 .selected-work__header {
