@@ -1,3 +1,12 @@
+# Phase 8.1 owner review — Final MVP release blocker resolution
+
+Resolved all production content parity, contact navigation, and public asset blockers on `dev` from `b8bb2ab`:
+
+- **Finalized owner working-tree changes:** Committed all 11 owner-modified files plus `src/components/layout/PageShell.css` without altering visual/interaction decisions, and removed confirmed unused `public/images/footer/paper-grain.png` and legacy `public/images/foto-nazwa.jpeg`.
+- **Production content & image parity:** Promoted all 9 project records (`alfamart`, `mimu`, `hunterstarr`, `ikom-channel`, `opsy-store`, `mealth-wellness`, `kpm-telkom`, `sdgs-renewable-energy`, `family-health-communication`) with `published: true`, synchronized `about.js`, `capabilities.js`, `education.js`, `experience.js`, and `src/lib/projectArtDirection.js`, and copied the 6 approved cover images into `public/images/projects/<slug>/` (preserving `mimu.jpg` untouched).
+- **Contact navigation (`Footer.jsx`, `Header.jsx`):** Added `id="contact"` to the visible Living Fur Footer (`<footer>`) and updated `GET IN TOUCH` to target `${pathname}#contact` and scroll directly to `#contact` on every route.
+- **Public asset cleanup (`public/Resume.pdf`):** Stripped legacy Word document title metadata (`CT-ATS Nazwa Az Zahra.docx`) while preserving all 2 pages and visible text identically.
+
 # Phase 8 owner review — MVP release candidate, security audit & production readiness
 
 Completed production-readiness hardening, security review, public documentation, and release verification on `dev`, preserving all owner in-progress working tree edits untouched.

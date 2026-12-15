@@ -22,10 +22,9 @@ All 9 records from `Nazwa-Website-Content-Pack` are staged in `src/content/proje
 
 - [ ] [TODO: confirm] **MiMu official title:** Updated portfolio says `Co-Founder & Chief Branding Officer`; ATS CV says `CEO`. Draft uses neutral `Co-Founder · Brand & Marketing` until confirmed.
 - [ ] [TODO: confirm] **Ongoing roles status:** Confirm whether `Matchachie Matchachu (MiMu)` (`October 2025 – present`) and `Mealth Wellness` (`January 2026 – present`) remain active, and confirm current MiMu branch count/status.
-- [ ] [TODO: confirm] **Publication approval for the 9 Phase 3 drafts** and synchronized `about`, `capabilities`, `experience`, and `education` updates (`src/content/_drafts/`).
-- [ ] [TODO: confirm] **Alfamart metric attribution:** Distinction preserved between single-post `360K+` views, campaign-level `900+` registrations, team/account `+48K` follower growth, and owner-reported `58` branches / `6 / week` cadence / `7` events. Confirm final public wording.
-- [ ] [TODO: confirm] **MiMu & IKOM & Hunterstarr & SDGs 7 metrics:** Confirm public wording and source notes (`70–200` cups sold, `70%+` ROI in Tasikmalaya without verified calculation, `5.2M+` single-item views, `79K+` / `10K+` established audience counts, `100K+` views, `1.5M+` impressions, `20+` residents educated).
-- [ ] [TODO: confirm] **Public Resume (`public/Resume.pdf`):** Review separately before replacing the existing public PDF with any newer CV (private ATS CV identifiers remain excluded).
+- [x] **Publication approval for the 9 Phase 3 projects** and synchronized `about`, `capabilities`, `experience`, `education`, and `artDirection` updates promoted to `src/content/` and `src/lib/projectArtDirection.js`.
+- [x] **Public cover images promoted** to `public/images/projects/<slug>/` for `alfamart`, `ikom-channel`, `opsy-store`, `mealth-wellness`, `kpm-telkom`, and `sdgs-renewable-energy` (preserving `mimu.jpg` untouched; `hunterstarr` and `family-health-communication` remain `textLed: true`; unused `foto-nazwa.jpeg` removed).
+- [x] **Public Resume (`public/Resume.pdf`) metadata cleaned** (`/Title: Nazwa Az Zahra - Resume`, `/Author: Nazwa Az Zahra`, `CT-ATS Nazwa Az Zahra.docx` title removed).
 - [ ] [TODO: confirm] **Current availability:** No availability line is published until confirmed.
 - [ ] [TODO: confirm] **HR / Human Capital:** Leave out unless confirmed with supporting work.
 - [ ] [TODO: confirm] **Instagram link suitability** (`https://instagram.com/nanza.azhhr`) for the professional portfolio.
