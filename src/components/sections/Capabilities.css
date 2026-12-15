@@ -1,0 +1,225 @@
+.focus-section {
+  background-color: var(--color-bg);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.focus-section__shell {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 1024px) {
+  .focus-section__shell {
+    width: min(88vw, 1440px);
+    padding-inline: 0;
+  }
+}
+
+.focus-section__heading {
+  margin: 0 0 clamp(1.75rem, 3.2vw, 2.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.focus-section__heading em {
+  font-style: italic;
+  font-weight: inherit;
+}
+
+.focus-section__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 4.5vw, 4.5rem);
+  align-items: start;
+}
+
+.focus-section__grid > * {
+  min-width: 0;
+}
+
+.focus-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.35rem, 1vw, 0.75rem);
+}
+
+.focus-list__item {
+  width: 100%;
+}
+
+.focus-list__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-1) 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 4.8vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--color-muted);
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    transform 280ms var(--ease-standard);
+}
+
+.focus-list__btn:hover,
+.focus-list__btn:focus-visible {
+  color: var(--color-ink);
+}
+
+.focus-list__btn.is-active {
+  color: var(--color-accent-interactive);
+  font-style: italic;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .focus-list__btn.is-active {
+    transform: translateX(12px);
+  }
+}
+
+.focus-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+}
+
+.focus-panel__stage {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: clamp(11.5rem, 15.5vw, 14rem);
+}
+
+.focus-panel__illustration-wrap {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/* Reuse exact ink-and-pastel drawing tokens from the approved Hero artwork */
+.focus-illustration {
+  --ink: #49363d;
+  --rose: #a76f7a;
+  --blush: #edbfca;
+  --peach: #f1d2bc;
+  --paper: #fff7ed;
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.focus-illustration .nib {
+  fill: none;
+  stroke-width: 1.15;
+}
+
+.focus-panel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.focus-panel__description {
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(1.03125rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.56;
+  color: var(--color-ink);
+}
+
+.focus-panel__spotlight {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.focus-panel__project-link {
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: rgba(133, 55, 78, 0.35);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition:
+    color var(--duration-fast) var(--ease-standard),
+    text-decoration-color var(--duration-fast) var(--ease-standard);
+}
+
+.focus-panel__project-link:hover,
+.focus-panel__project-link:focus-visible {
+  color: var(--color-accent-interactive);
+  text-decoration-color: currentColor;
+}
+
+.focus-panel__project-name {
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+.focus-panel__action {
+  margin-top: var(--space-1);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .focus-section__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .focus-panel {
+    min-height: 24rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .focus-section__grid {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    column-gap: clamp(2.25rem, 3.5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .focus-panel {
+    grid-template-columns: minmax(0, 25fr) minmax(0, 35fr);
+    column-gap: clamp(2rem, 3.5vw, 3.5rem);
+    align-items: center;
+    min-height: 16rem;
+  }
+
+  .focus-panel__stage {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-list__btn,
+  .focus-panel__project-link {
+    transition: none;
+  }
+}

@@ -1,0 +1,66 @@
+.hero {
+  position: relative;
+  overflow: clip;
+  --color-ink: #402c35;
+  --hero-optical-lift: 4.5vh;
+  min-height: calc(100vh - var(--header-height));
+  min-height: calc(100dvh - var(--header-height));
+  display: grid;
+  place-items: center;
+  padding: clamp(3rem, 8vh, 7rem) var(--gutter);
+  padding-bottom: calc(clamp(3rem, 8vh, 7rem) + var(--header-height));
+  color: var(--color-ink);
+  text-align: center;
+  background: radial-gradient(ellipse 72vw 48vh at bottom left, #f2bccb88, transparent), #fff9f5;
+}
+.hero h1 {
+  font-size: clamp(3.2rem, 7.3vw, 7.7rem);
+  line-height: 1.04;
+  letter-spacing: -.046em;
+  margin-bottom: calc(var(--hero-optical-lift) * 2);
+}
+.hero h1 em { display: block; font-weight: inherit; }
+
+/* Ink washes and fine hatching share the paper colour across both drawings. */
+.hero-art {
+  --ink: #49363d;
+  --rose: #a76f7a;
+  --blush: #edbfca;
+  --peach: #f1d2bc;
+  --paper: #fff7ed;
+  position: absolute;
+  bottom: clamp(1rem, 2.3vh, 1.8rem);
+  width: min(30vw, 52vh);
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 2.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero-art--left { left: 1.4vw; }
+.hero-art--right { right: 1.4vw; }
+.hero-art .nib { fill: none; stroke-width: 1.15; }
+.art-placement { transform: var(--placement); }
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .hero-art { width: min(36vw, 51vh); }
+}
+
+@media (max-width: 640px) {
+  .hero { --hero-optical-lift: 5.5vh; }
+  .hero-art { width: min(47vw, 50vh); bottom: 2.3vh; }
+  .hero-art--left { left: 0; }
+  .hero-art--right { right: 0; }
+  .art-wide { display: none; }
+  .art-placement { transform: var(--compact); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: hero-settle 650ms ease-out; }
+  @keyframes hero-settle {
+    from { opacity: .72; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+}

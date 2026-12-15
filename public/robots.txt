@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /preview
+Disallow: /production
+Disallow: /prototype/
+
+# Add Sitemap: https://<production-domain>/sitemap.xml once the production domain is live.

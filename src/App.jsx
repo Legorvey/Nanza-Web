@@ -1,32 +1,21 @@
-import { useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Projects from './components/Projects';
-import Footer from './components/Footer';
-import BackToTop from './components/BackToTop';
-import AOS from 'aos';
+import { Route, Routes } from 'react-router';
+import { PageShell } from './components/layout/PageShell.jsx';
+import Home from './pages/Home.jsx';
+import Work from './pages/Work.jsx';
+import CaseStudy from './pages/CaseStudy.jsx';
+import About from './pages/About.jsx';
+import NotFound from './pages/NotFound.jsx';
 
-function App() {
-  useEffect(() => {
-    AOS.init({
-        duration: 800,
-        easing: 'ease-in-out',
-        once: true,
-        offset: 100
-    });
-  }, []);
-
+export default function App() {
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Footer />
-      <BackToTop />
-    </main>
+    <PageShell>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/work" element={<Work />} />
+        <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route path="/about" element={<About />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </PageShell>
   );
 }
-
-export default App;

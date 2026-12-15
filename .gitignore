@@ -7,10 +7,26 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
 node_modules
 dist
 dist-ssr
+.antislop-review/
+screenshots/local-private/
 *.local
+
+# Private content pack and local review staging
+Nazwa-Website-Content-Pack/
+Nazwa-Website-Content-Pack.zip
+nanza-N-brand-assets/
+nanza-N-brand-assets.zip
+living-fur-footer-reference.txt
 
 # Editor directories and files
 .vscode/*

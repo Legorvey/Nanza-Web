@@ -1,0 +1,87 @@
+/* Design tokens from DESIGN.md: Warm Blush Editorial */
+:root {
+  /* Palette primitives */
+  --palette-ivory: #fff9f5;
+  --palette-blush: #f2bccb;
+  --palette-peach: #f4d3bd;
+  --palette-rose: #b84e69;
+  --palette-rose-functional: #85374e;
+  --palette-ink: #402c35;
+
+  /* Semantic color tokens */
+  --color-bg: var(--palette-ivory);
+  --color-surface: #f7edf0;
+  --color-surface-warm: #faefe8;
+  --color-text: var(--palette-ink);
+  --color-text-muted: #66505a;
+  --color-accent-decorative: var(--palette-rose);
+  --color-accent-interactive: var(--palette-rose-functional);
+  --color-hover-bg: #fdf3f6;
+  --color-hover-accent: var(--palette-ink);
+  --color-border: #826b75;
+  --color-rule: rgba(64, 44, 53, 0.14);
+  --color-focus: var(--palette-rose-functional);
+
+  /* Backward-compatible semantic aliases */
+  --color-paper: var(--color-bg);
+  --color-ink: var(--color-text);
+  --color-muted: var(--color-text-muted);
+  --color-accent: var(--color-accent-interactive);
+  --color-accent-hover: var(--color-hover-accent);
+
+  /* Typography */
+  --font-display: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-display);
+  --font-sans: var(--font-body);
+
+  /* Fluid Type Scale */
+  --text-display: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);
+  --text-h1: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  --text-h2: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+  --text-h3: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-label: 0.75rem;
+
+  /* Measure */
+  --measure: 62ch;
+  --measure-prose: var(--measure);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(3rem, 5vw, 5rem);
+  --space-9: clamp(4rem, 7vw, 7.5rem);
+
+  /* Layout */
+  --container-max: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --grid-gap: clamp(1rem, 2vw, 2rem);
+  --header-height: 4.5rem;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-reveal: 850ms;
+  --duration-hero: 1100ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: var(--ease-standard);
+
+  /* Aspect Ratios */
+  --ratio-16-9: 16 / 9;
+  --ratio-4-3: 4 / 3;
+  --ratio-3-2: 3 / 2;
+  --ratio-1-1: 1 / 1;
+  --ratio-4-5: 4 / 5;
+}

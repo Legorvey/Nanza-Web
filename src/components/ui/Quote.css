@@ -1,0 +1,22 @@
+.pull-quote {
+  margin: 0;
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+  max-width: var(--measure-prose);
+}
+
+.pull-quote__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-h3);
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.pull-quote__attribution {
+  margin-top: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
