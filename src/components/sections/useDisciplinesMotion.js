@@ -1,7 +1,8 @@
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap, ScrollTrigger, motion } from '../../lib/motion.js';
 
-export function useDisciplinesMotion(sectionRef) {
+export function useDisciplinesMotion(sectionRef, panelRef, activeId) {
+  const mountedRef = useRef(false);
   useLayoutEffect(() => {
     const section = sectionRef.current;
     if (!section) return undefined;
@@ -12,40 +13,24 @@ export function useDisciplinesMotion(sectionRef) {
     media.add(
       '(prefers-reduced-motion: no-preference)',
       () => {
-        const header = section.querySelector('.disciplines__header');
-        const rows = Array.from(section.querySelectorAll('.disciplines__row'));
+        const header = section.querySelector('.focus-section__heading');
+        const grid = section.querySelector('.focus-section__grid');
 
         const tl = gsap.timeline({
           paused: true,
-          defaults: { duration: 0.75, ease: motion.ease },
+          defaults: { duration: 0.65, ease: motion.ease },
         });
 
         if (header) {
-          tl.fromTo(
-            header,
-            { y: 24, opacity: 0 },
-            { y: 0, opacity: 1, clearProps: 'transform,opacity' },
-            0,
-          );
+          tl.fromTo(header, { y: 14 }, { y: 0, clearProps: 'transform' }, 0);
         }
-
-        if (rows.length > 0) {
-          tl.fromTo(
-            rows,
-            { y: 22, opacity: 0 },
-            {
-              y: 0,
-              opacity: 1,
-              stagger: 0.08,
-              clearProps: 'transform,opacity',
-            },
-            0.08,
-          );
+        if (grid) {
+          tl.fromTo(grid, { y: 18 }, { y: 0, clearProps: 'transform' }, 0.06);
         }
 
         ScrollTrigger.create({
           trigger: section,
-          start: 'top 84%',
+          start: 'top 86%',
           once: true,
           onEnter: () => tl.play(),
         });
@@ -66,4 +51,21 @@ export function useDisciplinesMotion(sectionRef) {
       media.revert();
     };
   }, [sectionRef]);
+
+  useEffect(() => {
+    if (!mountedRef.current) {
+      mountedRef.current = true;
+      return undefined;
+    }
+    const panel = panelRef.current;
+    if (!panel) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const tween = gsap.fromTo(
+      panel,
+      { y: 8, opacity: 0.72 },
+      { y: 0, opacity: 1, duration: 0.28, ease: motion.ease, clearProps: 'transform,opacity' },
+    );
+    return () => tween.kill();
+  }, [panelRef, activeId]);
 }

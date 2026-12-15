@@ -1,11 +1,11 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { capabilities as baseCapabilities } from '../../content/capabilities.js';
-import { layoutCopy, workCopy } from '../../content/interface.js';
+import { hasCaseStudy } from '../../lib/content.js';
 import { supportsPageTransition } from '../../lib/navigation.js';
+import { getProjectArtDirection } from '../../lib/projectArtDirection.js';
 import { getAllProjects } from '../../lib/projects.js';
 import { getCapabilities } from '../../lib/siteContent.js';
-import { Container } from '../layout/Container.jsx';
 import './Capabilities.css';
 import { useDisciplinesMotion } from './useDisciplinesMotion.js';
 
@@ -15,60 +15,133 @@ function resolvePrimaryDisciplines(activeCaps, baseCaps) {
   const byId = new Map();
   baseCaps.forEach((item) => byId.set(item.id, item));
   activeCaps.forEach((item) => byId.set(item.id, item));
-
   return PRIMARY_ORDER.map((id) => byId.get(id)).filter(Boolean);
+}
+
+function buildSpotlights(items, projects) {
+  const used = new Set();
+  const map = new Map();
+  items.forEach((item) => {
+    const matching = projects.filter((p) => p.disciplines.includes(item.id));
+    const pick =
+      matching.find((p) => p.cover?.src && !used.has(p.slug)) ||
+      matching.find((p) => !used.has(p.slug)) ||
+      matching.find((p) => p.cover?.src) ||
+      matching[0] ||
+      null;
+    if (pick) used.add(pick.slug);
+    map.set(item.id, pick);
+  });
+  return map;
 }
 
 export function Capabilities() {
   const sectionRef = useRef(null);
+  const panelRef = useRef(null);
   const items = resolvePrimaryDisciplines(getCapabilities(), baseCapabilities);
   const projects = getAllProjects();
+  const [activeId, setActiveId] = useState(items[0]?.id || 'branding');
 
-  useDisciplinesMotion(sectionRef);
+  useDisciplinesMotion(sectionRef, panelRef, activeId);
+
+  const active = items.find((item) => item.id === activeId) || items[0];
+  if (!active) return null;
+
+  const summaryLine = active.summary || active.items.join(' · ');
+  const spotlights = buildSpotlights(items, projects);
+  const spotlight = spotlights.get(active.id) || null;
+  const spotlightArt = getProjectArtDirection(spotlight);
+  const spotlightTitle = spotlightArt.homeTitle || spotlight?.organization || '';
+  const hasSpotlightImage = Boolean(spotlight?.cover?.src);
+  const spotlightCaseReady = hasCaseStudy(spotlight);
 
   return (
     <section
       id="disciplines"
       ref={sectionRef}
-      className="disciplines"
+      className="focus-section"
       data-motion-scope="self"
       aria-labelledby="disciplines-heading"
     >
-      <Container>
-        <div className="disciplines__header">
-          <p className="label">{layoutCopy.capabilities}</p>
-          <h2 id="disciplines-heading" className="disciplines__heading">
-            {layoutCopy.capabilitiesHeading}
-          </h2>
+      <div className="focus-section__shell">
+        <h2 id="disciplines-heading" className="focus-section__heading">
+          Explore by focus
+        </h2>
+
+        <div className="focus-section__grid">
+          <ul className="focus-list" aria-label="Creative disciplines">
+            {items.map((item) => {
+              const isActive = item.id === active.id;
+              return (
+                <li key={item.id} className="focus-list__item">
+                  <button
+                    type="button"
+                    className={`focus-list__btn ${isActive ? 'is-active' : ''}`}
+                    aria-pressed={isActive}
+                    onPointerEnter={(event) => {
+                      if (event.pointerType === 'mouse') setActiveId(item.id);
+                    }}
+                    onFocus={() => setActiveId(item.id)}
+                    onClick={() => setActiveId(item.id)}
+                  >
+                    {item.title}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div
+            ref={panelRef}
+            className="focus-panel"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {hasSpotlightImage ? (
+              <div className="focus-panel__media">
+                <img
+                  src={spotlight.cover.src}
+                  alt={spotlight.cover.alt || spotlightTitle}
+                  width={spotlight.cover.width || 800}
+                  height={spotlight.cover.height || 450}
+                  loading="lazy"
+                  decoding="async"
+                  className="focus-panel__img"
+                />
+              </div>
+            ) : null}
+
+            <div className="focus-panel__body">
+              <p className="focus-panel__description">{summaryLine}</p>
+
+              {spotlight ? (
+                <p className="focus-panel__spotlight">
+                  In practice:{' '}
+                  {spotlightCaseReady ? (
+                    <Link
+                      to={`/work/${spotlight.slug}`}
+                      viewTransition={supportsPageTransition()}
+                      className="focus-panel__project-link"
+                    >
+                      {spotlightTitle}
+                    </Link>
+                  ) : (
+                    <span className="focus-panel__project-name">{spotlightTitle}</span>
+                  )}
+                </p>
+              ) : null}
+
+              <Link
+                to={`/work?discipline=${active.id}`}
+                viewTransition={supportsPageTransition()}
+                className="home-action focus-panel__action"
+              >
+                Explore {active.title.toLowerCase()} projects
+              </Link>
+            </div>
+          </div>
         </div>
-
-        <ul className="disciplines__list">
-          {items.map((item) => {
-            const count = projects.filter((p) => p.disciplines.includes(item.id)).length;
-            const summaryLine = item.summary || item.items.join(' · ');
-
-            return (
-              <li key={item.id} className="disciplines__item">
-                <Link
-                  to={`/work?discipline=${item.id}`}
-                  viewTransition={supportsPageTransition()}
-                  className="disciplines__row"
-                >
-                  <span className="disciplines__name">{item.title}</span>
-                  <span className="disciplines__detail">
-                    <span className="disciplines__summary">{summaryLine}</span>
-                    {count > 0 ? (
-                      <span className="disciplines__count label tabular-nums">
-                        {workCopy.count(count)}
-                      </span>
-                    ) : null}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </Container>
+      </div>
     </section>
   );
 }

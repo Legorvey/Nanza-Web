@@ -1,4 +1,50 @@
-# Phase 4 correction + Phase 5 owner review
+# Phase 5.1 owner review
+
+Refined homepage hierarchy, restraint, continuous Warm Ivory canvas, and interactive focus exploration on local `dev` while keeping the frozen Hero (`1f47562`), Header, Contact, Footer, Work archive, Case Study template, About page, and content databases untouched.
+
+[Hero freeze desktop](screenshots/phase-5.1/hero-freeze-desktop.png) · [Hero-to-Selected-Work boundary](screenshots/phase-5.1/boundary-hero-to-work.png) · [Selected-Work-to-Focus boundary](screenshots/phase-5.1/boundary-work-to-focus.png) · [Creative Disciplines desktop](screenshots/phase-5.1/disciplines-desktop.png) · [Home desktop full](screenshots/phase-5.1/home-desktop-full.png) · [Home mobile full](screenshots/phase-5.1/home-mobile-full.png)
+
+### 1. Summary of Phase 5.1 changes
+
+- **Continuous canvas & zero decorative dividers (`SelectedWork.css`, `Capabilities.css`, `ProjectVisual.css`):**
+  - Replaced the mismatched fold gradient with the exact mirror of `Hero.css` (`radial-gradient(ellipse 72vw 48vh at top left, #f2bccb88, transparent), var(--color-bg)`), eliminated all decorative borders/dividers (header rule, spread borders, metric-row dividers, MiMu outer mat/frame, Creative Disciplines band background & row borders), and kept Selected Work -> Creative Disciplines -> Contact on one continuous Warm Ivory (`#fff9f5`) canvas.
+- **Wider editorial composition (`SelectedWork.css`, `Capabilities.css`):**
+  - Introduced `min(86vw, 1540px)` desktop shells (`1238px` at `1440px` viewport) while keeping reading paragraphs at `38ch–40ch`.
+- **Selected Work hierarchy & content reduction (`SelectedWork.jsx`, `ProjectVisual.jsx`, `projectArtDirection.js`, `_drafts/artDirection.js`):**
+  - Kept Newsreader `Selected work` paired with a single `"Explore all projects"` action (no project count, no standfirst subtitle, no duplicate bottom archive link).
+  - Removed all category eyebrows (`MARKETING · CONTENT · CAMPAIGNS`), redundant organization labels, and public CV provenance prose (`"My CV reports..."`).
+  - Applied one primary focal point per project: **Alfamart** (`7.5/4.5` lead spread), **MiMu** (unframed `800×450` artwork + `"Building a matcha brand"` and `"Co-Founder · Brand & Marketing"`), **Hunterstarr** (open `5.2M+` / `"Views on a single content item"` statement on ivory ground), and **IKOM Channel** (`4.5/7.5` reversed spread preserving native `723 / 379` reporting aspect ratio).
+  - Converted each interactive spread (`hasCaseStudy(project)`) to a single-tab-stop semantic `<Link>` inside `<h3>` with stretched `::after` hit area and concise un-underlined `"Explore project"` cue; production summary-only projects render zero fake links.
+- **Creative Disciplines interactive spread (`Capabilities.jsx`, `Capabilities.css`, `useDisciplinesMotion.js`):**
+  - Redesigned as `"Explore by focus"` (`6/6` split): left interactive Newsreader buttons (`Branding`, `Content`, `Marketing`, `Campaigns`) switch the right contextual preview on mouse hover, keyboard focus, or touch tap (preventing unintended first-tap navigation on mobile), paired with an explicit `"Explore <focus> projects"` archive link.
+
+### 2. Exact modified files
+
+- **Modified:** `src/lib/projectArtDirection.js`, `src/content/_drafts/artDirection.js`, `src/components/ui/ProjectVisual.jsx`, `src/components/ui/ProjectVisual.css`, `src/components/sections/SelectedWork.jsx`, `src/components/sections/SelectedWork.css`, `src/components/sections/useSelectedWorkMotion.js`, `src/components/sections/Capabilities.jsx`, `src/components/sections/Capabilities.css`, `src/components/sections/useDisciplinesMotion.js`, `DESIGN.md`, `HANDOFF.md`.
+- **Added:** `screenshots/phase-5.1/{hero-freeze-desktop,boundary-hero-to-work,boundary-work-to-focus,disciplines-desktop,home-desktop-full,home-mobile-full}.png`.
+- **Frozen (verified untouched):** `Hero.*`, `Header.*`, `artwork/*`, `ContactBlock.*`, `Footer.*`, `Work.*`, `CaseStudy.*`, `About.*`, `src/content/projects/*`, `public/images/*`.
+
+### 3. Browser, pixel-seam & QA verification
+
+- **Hero freeze (`vite preview`, 6 viewports):** `headerHeight: 72px`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `overflowX: false`, `prodSpreadLinks: 0`, `prodCtaLabels: 0` across `360×800`, `390×844`, `768×1024`, `1280×800`, `1440×900` (`h1Rect: { top: 301, left: 267, width: 891, height: 219 }`), and `1920×1080`.
+- **Fold pixel-seam measurement (`boundary-hero-to-work.png`, `1440×900`):** Measured adjacent rows `y=449` (Hero) vs `y=450` (Selected Work): `x=10` `(248,217,223)` vs `(247,216,222)` (`delta=1`); `x=120` `(249,220,225)` vs `(249,220,225)` (`delta=0`); `x=360` `(251,228,231)` vs `(250,227,229)` (`delta=2`); `x=720` `(253,239,238)` vs `(253,239,239)` (`delta=1`); `x=1200` `(255,249,245)` vs `(255,249,245)` (`delta=0`).
+- **Selected Work -> Creative Disciplines -> Contact boundary:** `swBg: rgb(255, 249, 245)`, `discBg: rgb(255, 249, 245)`, `swBorderBottom: 0px`, `discBorderTop: 0px`, `discBorderBottom: 0px`, `contactBorderTop: 0px`.
+- **Draft preview & interactive checks (`/preview`):**
+  - `shellWidth: 1238` (`86%` of `1440px`), `eyebrows: 0`, `spreadBorders: 0`, `mobileOverflow: false`.
+  - Keyboard `Tab` traversed `Skip link -> Wordmark -> Work -> About -> Get in touch -> Explore all projects -> Explore Alfamart project -> Explore Building a matcha brand project -> Explore Hunterstarr project -> Explore IKOM Channel project -> Branding -> Content -> Marketing -> Campaigns -> Korps Protokoler Mahasiswa (KPM) -> Explore campaigns projects` (strictly 1 tab stop per project).
+  - Clicking/focusing each discipline (`Content`, `Marketing`, `Campaigns`, `Branding`) updated the contextual panel and archive `href` (`/work?discipline=...`) without leaving the page.
+  - Local `?drafts=1&media=1` private check loaded all 4 images cleanly at native proportions (`1800×1431`, `800×450`, `723×379`, `800×450`) with zero caption clipping (excluded from Git).
+  - `prefers-reduced-motion: reduce`: `transitionDuration: 1e-05s`, `spreadOpacity: 1`, `focusOpacity: 1`.
+  - Console errors and uncaught page exceptions: `0`.
+- **Lint, build, slop & leak scan:** `npm.cmd run lint` (`0` warnings, `0` errors across `90` files), `npm.cmd run build` (`127` modules), `AGENTS.md §11` slop scan (`box-shadow` only as `box-shadow: none`), and `dist/` draft-leak scan (`DIST_LEAK=0`) all passed.
+- **Anti-Slop Delivery Gate (`During` mode, dial `ENERGY 3 / RHYTHM 3 / MOTION 2`):**
+  - Block 1 (Hard Gate): PASS (R-02/R-03/R-17/R-18/R-23/R-24/R-25/R-26/R-27/R-32/R-35/R-36/R-38/R-39/R-40).
+  - Block 2 (Purpose-Gate): PASS (R-01 mirrored fold continuity; R-06 serif/sans hierarchy; R-19 restrained vertical poise + panel settle).
+  - Block 3 (Liveliness): PASS (Explicit design read & dials `ENERGY 3 / RHYTHM 3 / MOTION 2`, single focal point per project, structural whitespace, Functional Rose interactive accent).
+  - Block 4 (Craftsmanship & Locks): PASS (R-15 owner-approved explicit `"Explore project"` / `"Explore all projects"` / `"Explore by focus"` labels documented in `DESIGN.md`).
+- **Not measured:** Lighthouse scores, Core Web Vitals, physical mobile hardware, Firefox, and Safari.
+
+## Archived Phase 4 correction + Phase 5 owner review
 
 Removed **Meet Nazwa** from Home (keeping `public/images/nazwa-formal-portrait.png` and personal biography exclusive to `/about`) and substantially redesigned the homepage below the frozen Phase 2.5 hero, the **Work** archive, and the shared **Case Study** presentation on local `dev` (`Hero -> Selected Work -> Creative Disciplines -> Contact -> Footer`). All Phase 3 drafts remain `published: false` in production until owner publication approval.
 

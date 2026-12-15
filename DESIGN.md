@@ -18,11 +18,14 @@ badges and simulated memorabilia.
 
 ### Design principles (Phase 3+)
 
-- **One section, one primary purpose.** Separate distinct information into its own section rather than overcrowding one band.
+- **One focal point per composition & anti-redundancy (Phase 5.1+).** Design for human attention, not database completeness. Establish one primary focal point per project and subordinate all other details. Never display category eyebrows (`MARKETING · CONTENT · CAMPAIGNS`), redundant organization labels, or public CV provenance notes (`"My CV reports..."`) on homepage spreads; keep detailed outcomes, methodology, and secondary metrics in the case study.
+- **No decorative dividers, mats, or hard section seams (Phase 5.1+).** Do not use horizontal separator lines between headers, spreads, focus rows, or adjacent homepage sections, and do not wrap authentic artwork (`mimu.jpg`) in decorative frames or mats. Group content through whitespace, scale, typography, and alignment. Keep the homepage on a continuous Warm Ivory (`#fff9f5`) canvas with mirrored fold washes (`ellipse 72vw 48vh at bottom left` -> `top left`, `#f2bccb88`).
+- **Wide desktop editorial measure (Phase 5.1+).** Homepage editorial bands use `min(86vw, 1540px)` on desktop (`>= 1024px`) so large imagery has breathing room while reading paragraphs stay capped around `38ch–42ch`.
+- **Single-tab-stop project links & un-underlined actions (Phase 5.1+).** When a case study exists, use one semantic `<Link>` inside the project `<h3>` with a stretched `::after` hit area covering the spread so visual, title, and `"Explore project"` cue operate as one keyboard tab stop without nested anchors. Homepage editorial action links (`"Explore all projects"`, `"Explore project"`, `"Explore <focus> projects"`, owner-approved wording) omit persistent underlines and directional arrows, revealing a subtle bottom rule on hover/focus.
 - **Visual continuity between sections.** Carry paper, surface tones, typography, and selective blush/peach washes deliberately across transitions rather than hard stacking unrelated templates.
 - **Intentional per-section composition.** Give each section its own spatial layout; avoid repetitive cards and generic AI-generated layouts.
-- **Motion must serve the content.** Keep entrances, scroll depth, and pointer responses scoped and readable, never decorative noise.
-- **Preserve authentic photography.** Never alter, upscale, or invent photography or logos.
+- **Motion must serve the content.** Keep entrances, scroll depth, and pointer responses scoped and readable, never decorative noise, and never dim readable text opacity across rest or scroll states.
+- **Preserve authentic photography.** Never alter, upscale, crop embedded reporting captions unnecessarily, or invent photography or logos.
 - **Hero as quality benchmark.** The owner-approved Phase 2.5 hero and masthead (`1f47562`) are frozen and serve as the quality bar for subsequent sections.
 
 ### Retired legacy requirements
@@ -315,18 +318,24 @@ Four main bands plus the colophon footer, each with a distinct spatial compositi
    Scrolling back restores both. Reduced motion uses the complete, static drawings.
    Match the blush and ivory across the fold directly into Selected Work.
 
-2. **Selected Work (Phase 5 alternating editorial spreads, `data-motion-scope="self"`):**
-   - Begins at the exact hero fold, continuing the Hero's bottom-left Blush Pink radial wash (`rgba(242, 188, 203, 0.42)`) into Warm Ivory (`var(--color-bg)`) with no dividing border or gap.
-   - Header: oversized Newsreader `<h2>` (`Selected <em>work</em>`) alongside standfirst `"Brands, channels, communities."` and `"View all work (N)"`.
-   - Alternating spreads via `<ProjectVisual>` and `projectArtDirection.js` (no numbered rows, no tiny `4:3` thumbnails, no generic grey placeholder boxes):
-     - **Lead / Reversed spreads (`7/5` and `5/7` asymmetric splits):** e.g., Alfamart (deep plum `#402c35` editorial folio plate showing sourced `360K+` and `900+` metrics when no photo is approved) and IKOM Channel (`3:2` blush broadcast plate).
-     - **Feature Showcase (`12-col` stage):** frames MiMu's untouched authentic `16:9` artwork (`public/images/projects/mimu.jpg`) on a `--color-surface` blush mat with a `5/7` editorial caption bar beneath.
-     - **Text-Led Broadsheet (`textLed: true`):** full-width `--color-surface-warm` (`#faefe8`) spread (Hunterstarr) with zero empty image frame and an editorial stack of sourced metrics (`5.2M+`, `79K+`, `10K+`) with attribution notes.
-   - Interactive affordance: projects with real case studies (`hasCaseStudy(project)`) link cleanly from visual plate, `<h3>` title, and action link; non-case-study production entries render factual inline summaries without fake click/hover states.
-   - Motion (`useSelectedWorkMotion`): reversible scrubbed fold handoff (`top 96%` to `top 34%`) on header and first spread (`y` + `clipPath` + `scale` without dimming text opacity), plus once-on-enter reveals and subtle desktop image parallax on subsequent spreads.
+2. **Selected Work (Phase 5.1 wide editorial spreads, `data-motion-scope="self"`):**
+   - Begins at the exact hero fold, continuing the Hero's exact bottom-left Blush Pink radial wash (`radial-gradient(ellipse 72vw 48vh at top left, #f2bccb88, transparent), var(--color-bg)`) with zero dividing border, zero gap, and `< 2` RGB channel delta across the fold seam.
+   - Uses a wide desktop editorial shell (`width: min(86vw, 1540px)` on `>= 1024px`).
+   - Header: oversized Newsreader `<h2>` (`Selected <em>work</em>`) paired with one right-aligned un-underlined action link (`"Explore all projects"` -> `/work`, no count, no bottom header rule, no duplicate footer link).
+   - Four uncluttered, distinct spreads with zero category eyebrows, zero CV attribution prose, and zero decorative image borders/mats (each rendering Heading -> Role in muted secondary IBM Plex Sans -> concise 1-paragraph description -> `"Explore project"` cue):
+     - **Alfamart (`7.5 / 4.5` lead split):** Frameless deep-plum focal visual (`360K+ Views on a single recruitment post`) or authentic recruitment feed (`1800 / 1431` native ratio) paired with concise role and summary.
+     - **MiMu (`10-col` unframed feature):** Authentic `800 × 450` (`16:9`) brand artwork sitting directly on Warm Ivory without a mat or border, paired below with `"Building a matcha brand"`, provisional `"Co-Founder · Brand & Marketing"` role, concise description, and `"Explore project"`.
+     - **Hunterstarr (`6 / 6` open typographic statement):** Zero surrounding box or metric rules; oversized Newsreader `5.2M+` with `"Views on a single content item"` left, `"Hunterstarr"` / `"Creative Marketing"` / concise description / `"Explore project"` right.
+     - **IKOM Channel (`4.5 / 7.5` reversed split):** Copy left paired with frameless blush focal visual (`1.5M+ Edited content impressions`) or authentic reporting photograph at native `723 / 379` ratio right so embedded reporting captions stay unclipped.
+   - Interactive affordance: projects with real case studies (`hasCaseStudy(project)`) expose one semantic `<Link>` inside `<h3>` with a stretched `::after` hit area; non-case-study production entries render plain headings without fake links or hover cues.
+   - Motion (`useSelectedWorkMotion`): subtle vertical poise (`y: 18 -> 0`) keeping all text and visuals at `opacity: 1` at rest, during rapid scroll, and under reduced motion.
 
-3. **Creative Disciplines (`#disciplines`, recessed `--color-surface` typographic rows, `data-motion-scope="self"`):**
-   - Presents the four primary areas (**Branding**, **Content**, **Marketing**, **Campaigns**) as full-width interactive editorial links to `/work?discipline=<id>`, pairing oversized Newsreader display titles (`clamp(2.15rem, 4.5vw, 3.9rem)`) with plain-language service summaries and live tabular project counts. No cards, icons, tool walls, or skill bars.
+3. **Creative Disciplines (`#disciplines`, two-region wide interactive focus spread, `data-motion-scope="self"`):**
+   - Sits directly on the continuous Warm Ivory (`#fff9f5`) canvas with zero background band seam, zero row dividers, zero eyebrow label, and zero project counts.
+   - Understated IBM Plex Sans `<h2>` (`"Explore by focus"`).
+   - Wide `6 / 6` split inside `min(86vw, 1540px)`:
+     - Left: four large interactive Newsreader `<button type="button" aria-pressed>` controls (**Branding**, **Content**, **Marketing**, **Campaigns**) that update the preview on mouse hover, keyboard focus, or touch tap without navigating unexpectedly on first tap.
+     - Right (`aria-live="polite"`): displays only the active discipline's contextual description, optional authentic matching project visual (no invented images or empty boxes), quiet `"In practice:"` project reference, and an explicit `"Explore <focus> projects"` link to `/work?discipline=<id>`.
 
 4. **Contact Band (`#contact`, `data-motion-scope="self"`):**
    - Warm Ivory ground with a subtle bottom-right peach-to-blush corner wash echoing the Hero. Oversized Newsreader closing statement (`Have a role or project <em>in mind?</em>`), large `mailto:` address link, primary `"Email Nazwa"` button, secondary `"Copy email"` button with `aria-live="polite"` feedback, and right-column direct channels (`LinkedIn`, `Instagram`, `Resume (PDF)`).

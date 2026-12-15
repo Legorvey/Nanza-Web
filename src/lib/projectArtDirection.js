@@ -1,15 +1,25 @@
 const BASE_ART_DIRECTION = {
   mimu: {
     tone: 'blush',
-    layout: 'gallery',
+    layout: 'feature',
     kicker: 'Brand identity & retail',
     aspect: '16 / 9',
+    preserveNaturalAspect: true,
+    homeTitle: 'Building a matcha brand',
+    homeDescription:
+      'Brand identity, packaging, content and promotional direction for an urban matcha venture.',
   },
   'ikom-channel': {
     tone: 'blush',
     layout: 'reversed',
     kicker: 'Broadcast & digital news',
-    aspect: '3 / 2',
+    aspect: '723 / 379',
+    preserveNaturalAspect: true,
+    homeTitle: 'IKOM Channel',
+    homeDescription:
+      'News production, on-camera reporting and editorial coordination.',
+    homeFocalMetric: '1.5M+',
+    homeFocalQualifier: 'Edited content impressions',
   },
   'opsy-store': {
     tone: 'peach',
@@ -18,10 +28,13 @@ const BASE_ART_DIRECTION = {
     aspect: '4 / 3',
   },
   'mealth-wellness': {
-    tone: 'blush',
-    layout: 'split',
+    tone: 'peach',
+    layout: 'lead',
     kicker: 'Wellness community marketing',
     aspect: '4 / 3',
+    homeTitle: 'Mealth Wellness',
+    homeDescription:
+      'Instagram content strategy and promotional concepts for a wellness community.',
   },
   'kpm-telkom': {
     tone: 'ivory',
