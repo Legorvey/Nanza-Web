@@ -38,7 +38,9 @@ function isLoopbackRequest(req) {
     host.startsWith('127.0.0.1:') ||
     host === '127.0.0.1' ||
     host.startsWith('localhost:') ||
-    host === 'localhost';
+    host === 'localhost' ||
+    host.startsWith('[::1]:') ||
+    host === '[::1]';
   return isLoopbackIp && isLocalHost;
 }
 

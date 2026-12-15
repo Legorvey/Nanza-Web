@@ -1,3 +1,37 @@
+# Phase 5.4 owner review
+
+Enforced mandatory authentic project photography/artwork on the homepage on `dev` from `2fbcf6b`. Removed `Hunterstarr` from Home Selected Work (`featured: false` while preserving all 9 projects in `/work` and `/work/hunterstarr`), removed text-only fallbacks from Home, added a one-time `"Enable local review photos"` authorization button in Selected Work when local candidate media is not yet enabled, and confirmed all three homepage projects (`Alfamart`, `MiMu`, `IKOM Channel`) visibly render their authentic imagery in the browser.
+
+*(Media-enabled homepage desktop/mobile captures and continuous scroll recording were verified locally in gitignored `screenshots/local-private/phase-5.4/` and remain excluded from Git per privacy rules.)*
+
+### 1. Summary of Phase 5.4 changes
+
+- **Homepage featured list (`src/content/projects/_drafts/hunterstarr.js`):**
+  - Set `featured: false` so Home displays strictly three image-backed projects in order: **Alfamart**, **MiMu**, **IKOM Channel**, while **Hunterstarr** remains intact in the 9-project `/work` archive and `/work/hunterstarr`.
+- **Mandatory image-only Selected Work & one-time media authorization (`src/components/sections/SelectedWork.jsx`, `src/components/sections/SelectedWork.css`, `vite.config.js`):**
+  - Filtered Selected Work to `Boolean(project?.cover?.src) && !project.textLed` and removed the text-only fallback branch on Home.
+  - Added a dev-only one-time `"Enable local review photos"` control in Selected Work (shown only before local candidate media is enabled; hidden once authorized and stripped from production builds).
+  - Updated `vite.config.js` `isLoopbackRequest` to also accept IPv6 loopback host `[::1]`.
+
+### 2. Exact modified files
+
+- **Modified:** `src/content/projects/_drafts/hunterstarr.js`, `src/components/sections/SelectedWork.jsx`, `src/components/sections/SelectedWork.css`, `vite.config.js`, `DESIGN.md`, `HANDOFF.md`.
+- **Frozen (verified untouched):** `Hero.*`, `Header.*`, `artwork/*`, `ContactBlock.*`, `Footer.*`, `Work.*`, `CaseStudy.*`, `About.*`, `Capabilities.*`, `DisciplineIllustration.jsx`, `src/content/projects/[!_]*.js`, `public/images/*`, `package.json`.
+
+### 3. Browser, media, & production isolation verification
+
+- **Lint & build:** `npm.cmd run lint` (`0` warnings, `0` errors across `91` files), `npm.cmd run build` (`128` modules, `vite build` succeeded), `DIST_LEAK: 0`.
+- **Media-enabled local dev (`http://127.0.0.1:5176/`, zero query params):**
+  - Initial load showed `.selected-work__media-auth-btn` (`initialAuthPromptVisible: true`); clicking `"Enable local review photos"` persisted authorization across `/ -> /work -> /work/hunterstarr -> /` and full `page.reload()` (`authPromptGoneAfterEnable: true`).
+  - Verified `/work` rendered `9 projects` including `Hunterstarr`, and `/work/hunterstarr` rendered `1` `<h1>` (`Social-first fashion marketing`).
+  - Verified Home rendered strictly 3 spreads with `0` text-only spreads, `0` metric boxes, and `Hunterstarr` absent (`hunterstarrOnHome: 0`):
+    - **Alfamart** (`/work/alfamart`): `complete: true`, `1800×1431` (rendered `634×504`).
+    - **MiMu** (`/work/mimu`): `complete: true`, `800×450` (rendered `729×410`).
+    - **IKOM Channel** (`/work/ikom-channel`): `complete: true`, `723×379` (rendered `668×350`).
+  - Verified all 3 project links navigated to valid routes (`1` `<h1>` each), `mobile390Overflow: false`, and `0` console/page errors.
+- **Production `vite preview` (`http://127.0.0.1:4176/`):**
+  - Verified Hero freeze across `360×800`, `390×844`, `768×1024`, `1280×800`, `1440×900`, and `1920×1080` (`headerHeight: 72`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `overflowX: false`, `prodSpreads: 1` for approved `MiMu`, `prodSpreadLinks: 0`, `devAuthNotice: 0`, `folioRects: 0`, `devFooterControls: 0`, `0` console/page errors).
+
 # Phase 5.3 owner review
 
 Refined homepage art direction, spatial balance, and authentic visual presentation on `dev` from `bf7266e`. Removed all oversized metric rectangles, tightened visual-right copy placement (`MiMu`) toward its artwork, converted `Hunterstarr` to a compact text-led editorial spread, replaced repeated outlined `Explore project` buttons with unboxed editorial text actions, and removed the pink box behind Creative Disciplines so the reused hero illustrations sit directly on the Warm Ivory canvas. Frozen Hero (`1f47562`), Header, Contact, Footer, Work archive, Case Study template, About page, and production `src/content/projects/` records remain untouched.

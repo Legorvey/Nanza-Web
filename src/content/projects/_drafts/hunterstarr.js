@@ -28,7 +28,7 @@ export default {
       note: 'Established audience, not follower growth.',
     },
   ],
-  featured: true,
+  featured: false,
   order: 3,
   published: false,
   story: {

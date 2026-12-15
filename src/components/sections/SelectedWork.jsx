@@ -2,6 +2,11 @@ import { useRef } from 'react';
 import { Link } from 'react-router';
 import { hasCaseStudy } from '../../lib/content.js';
 import { supportsPageTransition } from '../../lib/navigation.js';
+import {
+  isCandidateMediaActive,
+  isDraftPreviewActive,
+  toggleCandidateMedia,
+} from '../../lib/previewState.js';
 import { getProjectArtDirection } from '../../lib/projectArtDirection.js';
 import { ProjectVisual } from '../ui/ProjectVisual.jsx';
 import './SelectedWork.css';
@@ -12,7 +17,13 @@ export function SelectedWork({ projects = [] }) {
 
   useSelectedWorkMotion(sectionRef);
 
-  if (!projects.length) return null;
+  const visibleProjects = projects.filter(
+    (project) => Boolean(project?.cover?.src) && !project.textLed,
+  );
+  const showDevMediaAuth =
+    import.meta.env.DEV && isDraftPreviewActive() && !isCandidateMediaActive();
+
+  if (!visibleProjects.length && !showDevMediaAuth) return null;
 
   return (
     <section
@@ -37,12 +48,24 @@ export function SelectedWork({ projects = [] }) {
           </Link>
         </header>
 
+        {showDevMediaAuth ? (
+          <div className="selected-work__media-auth">
+            <p className="selected-work__media-auth-text">
+              Local candidate photographs for Alfamart and IKOM Channel are held behind localhost authorization.
+            </p>
+            <button
+              type="button"
+              className="selected-work__media-auth-btn"
+              onClick={toggleCandidateMedia}
+            >
+              Enable local review photos
+            </button>
+          </div>
+        ) : null}
+
         <div className="selected-work__spreads">
-          {projects.map((project, index) => {
+          {visibleProjects.map((project, index) => {
             const art = getProjectArtDirection(project);
-            const hasImage = Boolean(project.cover?.src);
-            const useTextLed =
-              !hasImage || Boolean(project.textLed) || art.homeLayout === 'text-led';
             const layout =
               art.homeLayout === 'visual-right' ? 'visual-right' : 'visual-left';
             const caseReady = hasCaseStudy(project);
@@ -57,77 +80,6 @@ export function SelectedWork({ projects = [] }) {
               (item) => item && item.value && item.label,
             );
             const achievementStyle = art.achievementStyle || 'pair';
-
-            const identityGroup = (
-              <div className="spread__identity">
-                <h3 className="spread__title">
-                  {caseReady ? (
-                    <Link
-                      to={caseUrl}
-                      viewTransition={supportsPageTransition()}
-                      className="spread__link"
-                      aria-label={`Explore ${displayTitle} project`}
-                    >
-                      {displayTitle}
-                    </Link>
-                  ) : (
-                    displayTitle
-                  )}
-                </h3>
-                <p className="spread__role">{project.role}</p>
-                {period ? (
-                  <p className="spread__period tabular-nums">{period}</p>
-                ) : null}
-              </div>
-            );
-
-            const contributionGroup = (
-              <div className="spread__contribution">
-                {paragraphs.map((text, pIdx) => (
-                  <p key={pIdx} className="spread__desc">
-                    {text}
-                  </p>
-                ))}
-
-                {achievements.length > 0 ? (
-                  <ul
-                    className={`spread__achievements spread__achievements--${achievementStyle}`}
-                  >
-                    {achievements.map((item, aIdx) => (
-                      <li key={`${item.value}-${aIdx}`} className="spread__achievement">
-                        <span className="spread__achievement-value tabular-nums">
-                          {item.value}
-                        </span>
-                        <span className="spread__achievement-label">{item.label}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            );
-
-            const actionGroup = caseReady ? (
-              <div className="spread__action-wrap">
-                <span className="home-action spread__cta" aria-hidden="true">
-                  Explore project
-                </span>
-              </div>
-            ) : null;
-
-            if (useTextLed) {
-              return (
-                <article
-                  key={project.slug}
-                  className={`spread spread--text-led spread--${project.slug} ${caseReady ? 'is-interactive' : ''}`}
-                >
-                  <div className="spread__text-identity">{identityGroup}</div>
-                  <div className="spread__text-body" data-spread-copy>
-                    {contributionGroup}
-                    {actionGroup}
-                  </div>
-                </article>
-              );
-            }
 
             return (
               <article
@@ -146,9 +98,57 @@ export function SelectedWork({ projects = [] }) {
                 </div>
 
                 <div className="spread__copy" data-spread-copy>
-                  {identityGroup}
-                  {contributionGroup}
-                  {actionGroup}
+                  <div className="spread__identity">
+                    <h3 className="spread__title">
+                      {caseReady ? (
+                        <Link
+                          to={caseUrl}
+                          viewTransition={supportsPageTransition()}
+                          className="spread__link"
+                          aria-label={`Explore ${displayTitle} project`}
+                        >
+                          {displayTitle}
+                        </Link>
+                      ) : (
+                        displayTitle
+                      )}
+                    </h3>
+                    <p className="spread__role">{project.role}</p>
+                    {period ? (
+                      <p className="spread__period tabular-nums">{period}</p>
+                    ) : null}
+                  </div>
+
+                  <div className="spread__contribution">
+                    {paragraphs.map((text, pIdx) => (
+                      <p key={pIdx} className="spread__desc">
+                        {text}
+                      </p>
+                    ))}
+
+                    {achievements.length > 0 ? (
+                      <ul
+                        className={`spread__achievements spread__achievements--${achievementStyle}`}
+                      >
+                        {achievements.map((item, aIdx) => (
+                          <li key={`${item.value}-${aIdx}`} className="spread__achievement">
+                            <span className="spread__achievement-value tabular-nums">
+                              {item.value}
+                            </span>
+                            <span className="spread__achievement-label">{item.label}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </div>
+
+                  {caseReady ? (
+                    <div className="spread__action-wrap">
+                      <span className="home-action spread__cta" aria-hidden="true">
+                        Explore project
+                      </span>
+                    </div>
+                  ) : null}
                 </div>
               </article>
             );
