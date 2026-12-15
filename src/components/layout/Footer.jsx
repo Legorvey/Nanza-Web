@@ -126,7 +126,7 @@ export function Footer() {
                   key={social.href}
                   href={social.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="living-footer__link"
                 >
                   {social.label}
@@ -136,7 +136,7 @@ export function Footer() {
               <a
                 href={siteConfig.resume.href}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="living-footer__link"
               >
                 {siteConfig.resume.label}

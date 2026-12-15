@@ -54,6 +54,12 @@ function protectStagingAndDrafts() {
       projectRoot = config.root || process.cwd();
     },
     configureServer(server) {
+      const reviewRoot = path.resolve(
+        projectRoot,
+        'Nazwa-Website-Content-Pack',
+        'assets',
+        'review',
+      );
       server.middlewares.use((req, res, next) => {
         const rawUrl = req.url || '';
         const pathname = rawUrl.split('?')[0];
@@ -61,10 +67,15 @@ function protectStagingAndDrafts() {
         try {
           decoded = decodeURIComponent(pathname);
         } catch {
-          decoded = pathname;
+          res.statusCode = 400;
+          res.end('Bad request');
+          return;
         }
 
-        if (/nazwa-website-content-pack/i.test(decoded)) {
+        if (
+          /nazwa-website-content-pack/i.test(pathname) ||
+          /nazwa-website-content-pack/i.test(decoded)
+        ) {
           res.statusCode = 403;
           res.end('Forbidden');
           return;
@@ -76,6 +87,11 @@ function protectStagingAndDrafts() {
             res.end('Forbidden');
             return;
           }
+          if (req.method !== 'GET' && req.method !== 'HEAD') {
+            res.statusCode = 405;
+            res.end('Method not allowed');
+            return;
+          }
           const key = decoded.slice(LOCAL_REVIEW_PREFIX.length);
           if (!key || key.includes('..') || !Object.hasOwn(CANDIDATE_MEDIA_WHITELIST, key)) {
             res.statusCode = 404;
@@ -83,14 +99,32 @@ function protectStagingAndDrafts() {
             return;
           }
           const resolved = path.resolve(projectRoot, CANDIDATE_MEDIA_WHITELIST[key]);
-          if (!fs.existsSync(resolved)) {
+          if (!resolved.startsWith(reviewRoot + path.sep)) {
+            res.statusCode = 403;
+            res.end('Forbidden');
+            return;
+          }
+          let stats;
+          try {
+            stats = fs.lstatSync(resolved);
+          } catch {
+            res.statusCode = 404;
+            res.end('Not found');
+            return;
+          }
+          if (!stats.isFile()) {
             res.statusCode = 404;
             res.end('Not found');
             return;
           }
           res.statusCode = 200;
           res.setHeader('Content-Type', 'image/jpeg');
+          res.setHeader('X-Content-Type-Options', 'nosniff');
           res.setHeader('Cache-Control', 'no-store');
+          if (req.method === 'HEAD') {
+            res.end();
+            return;
+          }
           fs.createReadStream(resolved).pipe(res);
           return;
         }
@@ -122,6 +156,9 @@ export default defineConfig({
         '**/.git/**',
         '**/Nazwa-Website-Content-Pack/**',
         '**/Nazwa-Website-Content-Pack.zip',
+        '**/living-fur-footer-reference.txt',
+        '**/nanza-N-brand-assets/**',
+        '**/nanza-N-brand-assets.zip',
       ],
     },
   },

@@ -61,15 +61,12 @@ export function Header() {
   };
 
   return (
-    <header
-      id="top"
-      className="site-header fixed top-0 left-0 right-0 z-30 w-full px-4 pt-4 pb-2 sm:px-6 sm:pt-5"
-    >
-      <div className="site-header__capsule glass glass-grain shadow-soft mx-auto flex w-full max-w-[1280px] items-center justify-between gap-4 rounded-full px-5 py-2 sm:px-7">
+    <header id="top" className="site-header">
+      <div className="site-header__capsule glass glass-grain shadow-soft">
         <Link
           to="/"
           viewTransition={supportsPageTransition()}
-          className="site-wordmark inline-flex min-h-[40px] items-center whitespace-nowrap font-sans text-[15px] font-semibold tracking-tight text-ink no-underline transition-colors duration-200 hover:text-slate2 sm:text-base"
+          className="site-wordmark"
         >
           <img
             src="/images/favicon.png"
@@ -84,17 +81,17 @@ export function Header() {
 
         <nav
           ref={navRef}
-          className="site-nav hidden sm:flex sm:items-center"
+          className="site-nav"
           aria-label={layoutCopy.primary}
         >
-          <ul className="site-nav__list m-0 flex list-none items-center gap-7 p-0">
+          <ul className="site-nav__list">
             {siteConfig.nav.map((item) => (
               <li key={item.to}>
                 {item.to.includes('#') ? (
                   <Link
                     to={item.to}
                     viewTransition={supportsPageTransition()}
-                    className="site-nav__link inline-flex min-h-[40px] items-center font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-slate2 no-underline transition-colors duration-200 hover:text-ink"
+                    className="site-nav__link"
                   >
                     {item.label}
                   </Link>
@@ -104,9 +101,7 @@ export function Header() {
                     to={item.to}
                     data-nav-link
                     className={({ isActive }) =>
-                      isActive
-                        ? 'site-nav__link is-active relative inline-flex min-h-[40px] items-center font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-ink no-underline transition-colors duration-200'
-                        : 'site-nav__link relative inline-flex min-h-[40px] items-center font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-slate2 no-underline transition-colors duration-200 hover:text-ink'
+                      isActive ? 'site-nav__link is-active' : 'site-nav__link'
                     }
                   >
                     {item.label}
@@ -118,11 +113,11 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden sm:flex sm:items-center">
+        <div className="site-header__cta-wrap">
           <Link
             to={contactTo}
             viewTransition={supportsPageTransition()}
-            className="site-nav__cta btn-dark inline-flex min-h-[40px] items-center justify-center whitespace-nowrap rounded-full px-5 font-sans text-[12px] font-medium uppercase tracking-[0.06em] text-white no-underline transition-all duration-200 hover:opacity-90"
+            className="site-nav__cta btn-dark"
             onClick={handleContactClick}
           >
             {layoutCopy.contactCta}
@@ -132,7 +127,7 @@ export function Header() {
         <button
           ref={toggleRef}
           type="button"
-          className="menu-toggle inline-flex min-h-[40px] items-center justify-center rounded-full px-4 font-sans text-[12px] font-medium uppercase tracking-[0.06em] text-ink transition-colors duration-200 hover:bg-white/50 sm:hidden"
+          className="menu-toggle"
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() =>
@@ -148,19 +143,19 @@ export function Header() {
       <nav
         ref={drawerRef}
         id="mobile-nav"
-        className={`mobile-nav glass-deep shadow-float mx-auto mt-2.5 w-full max-w-[1280px] rounded-3xl p-4 sm:hidden ${menuOpen ? 'is-open' : ''}`}
+        className={`mobile-nav glass-deep shadow-float ${menuOpen ? 'is-open' : ''}`}
         inert={!menuOpen}
         aria-hidden={!menuOpen}
         aria-label={layoutCopy.mobile}
       >
-        <ul className="mobile-nav__list m-0 flex list-none flex-col gap-1 p-0">
+        <ul className="mobile-nav__list">
           {siteConfig.nav.map((item) => (
             <li key={item.to}>
               {item.to.includes('#') ? (
                 <Link
                   viewTransition={supportsPageTransition()}
                   to={item.to}
-                  className="mobile-nav__link flex min-h-[44px] items-center rounded-2xl px-4 font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-slate2 no-underline transition-colors duration-200 hover:bg-white/40 hover:text-ink"
+                  className="mobile-nav__link"
                   onClick={closeMenu}
                 >
                   {item.label}
@@ -172,8 +167,8 @@ export function Header() {
                   onClick={closeMenu}
                   className={({ isActive }) =>
                     isActive
-                      ? 'mobile-nav__link is-active flex min-h-[44px] items-center rounded-2xl bg-white/50 px-4 font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-ink no-underline transition-colors duration-200'
-                      : 'mobile-nav__link flex min-h-[44px] items-center rounded-2xl px-4 font-sans text-[13px] font-medium uppercase tracking-[0.06em] text-slate2 no-underline transition-colors duration-200 hover:bg-white/40 hover:text-ink'
+                      ? 'mobile-nav__link is-active'
+                      : 'mobile-nav__link'
                   }
                 >
                   {item.label}
@@ -181,11 +176,11 @@ export function Header() {
               )}
             </li>
           ))}
-          <li className="pt-2">
+          <li className="mobile-nav__cta-item">
             <Link
               viewTransition={supportsPageTransition()}
               to={contactTo}
-              className="mobile-nav__cta btn-dark flex min-h-[44px] w-full items-center justify-center rounded-full px-5 font-sans text-[12px] font-medium uppercase tracking-[0.06em] text-white no-underline transition-all duration-200 hover:opacity-90"
+              className="mobile-nav__cta btn-dark"
               onClick={(event) => handleContactClick(event, { fromMobile: true })}
             >
               {layoutCopy.contactCta}

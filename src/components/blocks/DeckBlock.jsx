@@ -1,9 +1,11 @@
 import { TextLink } from '../ui/TextLink.jsx';
 import './DeckBlock.css';
 import { mediaCopy } from '../../content/interface.js';
+import { getSafeHref } from '../../lib/safeUrl.js';
 
 export function DeckBlock({ url, label = mediaCopy.deck, note }) {
-  if (!url) return null;
+  const safeUrl = getSafeHref(url);
+  if (!safeUrl) return null;
   return (
     <div className="block-deck">
       <div className="block-deck__meta">
@@ -13,13 +15,9 @@ export function DeckBlock({ url, label = mediaCopy.deck, note }) {
       </div>
 
       <div className="block-deck__action">
-        {url ? (
-          <TextLink href={url} external>
-            {mediaCopy.openDocument}
-          </TextLink>
-        ) : (
-          <span className="block-deck__pending">Document pending</span>
-        )}
+        <TextLink href={safeUrl} external>
+          {mediaCopy.openDocument}
+        </TextLink>
       </div>
     </div>
   );

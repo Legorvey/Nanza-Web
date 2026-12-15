@@ -9,33 +9,63 @@ const RATIO_CSS = {
   '4:5': 'var(--ratio-4-5)',
 };
 
-function getEmbedUrl(rawUrl) {
-  if (!rawUrl) return null;
+const YOUTUBE_HOSTS = new Set([
+  'youtu.be',
+  'www.youtu.be',
+  'youtube.com',
+  'www.youtube.com',
+  'm.youtube.com',
+  'youtube-nocookie.com',
+  'www.youtube-nocookie.com',
+]);
+const VIMEO_HOSTS = new Set(['vimeo.com', 'www.vimeo.com', 'player.vimeo.com']);
+const YOUTUBE_ID_RE = /^[A-Za-z0-9_-]{6,32}$/;
+const VIMEO_ID_RE = /^\d{1,16}$/;
 
-  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(rawUrl)) {
-    return { kind: 'file', src: rawUrl };
+function getEmbedUrl(rawUrl) {
+  if (typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return null;
+
+  if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
+    if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+      return { kind: 'file', src: trimmed };
+    }
+    try {
+      const parsedFile = new URL(trimmed);
+      if (parsedFile.protocol === 'https:') {
+        return { kind: 'file', src: trimmed };
+      }
+    } catch {
+      return null;
+    }
+    return null;
   }
 
   try {
-    const parsed = new URL(rawUrl);
-    if (parsed.hostname.includes('youtu.be')) {
-      const id = parsed.pathname.replace('/', '');
-      return id
-        ? { kind: 'iframe', src: `https://www.youtube.com/embed/${id}` }
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase();
+
+    if (host === 'youtu.be' || host === 'www.youtu.be') {
+      const id = parsed.pathname.split('/').filter(Boolean)[0] || '';
+      return YOUTUBE_ID_RE.test(id)
+        ? { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${id}` }
         : null;
     }
-    if (parsed.hostname.includes('youtube.com')) {
-      if (parsed.pathname.startsWith('/embed/')) {
-        return { kind: 'iframe', src: rawUrl };
-      }
-      const id = parsed.searchParams.get('v');
-      return id
-        ? { kind: 'iframe', src: `https://www.youtube.com/embed/${id}` }
+
+    if (YOUTUBE_HOSTS.has(host)) {
+      const id = parsed.pathname.startsWith('/embed/')
+        ? parsed.pathname.split('/').filter(Boolean)[1] || ''
+        : parsed.searchParams.get('v') || '';
+      return YOUTUBE_ID_RE.test(id)
+        ? { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${id}` }
         : null;
     }
-    if (parsed.hostname.includes('vimeo.com')) {
-      const id = parsed.pathname.split('/').filter(Boolean).pop();
-      return id
+
+    if (VIMEO_HOSTS.has(host)) {
+      const id = parsed.pathname.split('/').filter(Boolean).pop() || '';
+      return VIMEO_ID_RE.test(id)
         ? { kind: 'iframe', src: `https://player.vimeo.com/video/${id}` }
         : null;
     }
@@ -70,6 +100,7 @@ export function VideoBlock({
             src={media.src}
             title={title}
             loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />

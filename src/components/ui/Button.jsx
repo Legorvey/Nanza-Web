@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import './Button.css';
 import { layoutCopy } from '../../content/interface.js';
 import { supportsPageTransition } from '../../lib/navigation.js';
+import { getSafeHref } from '../../lib/safeUrl.js';
 
 export function Button({
   variant = 'primary',
@@ -26,13 +27,14 @@ export function Button({
     );
   }
 
-  if (href) {
+  const safeHref = getSafeHref(href);
+  if (safeHref) {
     return (
       <a
-        href={href}
+        href={safeHref}
         className={classes}
         target={external ? '_blank' : undefined}
-        rel={external ? 'noreferrer' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
         {...props}
       >
         {children}

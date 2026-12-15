@@ -11,6 +11,7 @@ import { hasCaseStudy } from '../lib/content.js';
 import { getDisciplineLabel } from '../lib/disciplines.js';
 import { supportsPageTransition } from '../lib/navigation.js';
 import { getProjectArtDirection } from '../lib/projectArtDirection.js';
+import { isSafeHref } from '../lib/safeUrl.js';
 import {
   STORY_STAGES,
   getAdjacentProjects,
@@ -44,7 +45,7 @@ export default function CaseStudy() {
   const hasMetrics = Array.isArray(project.metrics) && project.metrics.length > 0;
   const promoteMetricsToHero = !hasCoverImage && hasMetrics;
   const validLinks = (project.links || []).filter(
-    (item) => item?.href && item?.label,
+    (item) => item?.label && isSafeHref(item?.href),
   );
   const galleryItems = Array.isArray(project.gallery) ? project.gallery : [];
 
