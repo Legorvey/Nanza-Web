@@ -1,3 +1,34 @@
+# Phase 5.5 owner review
+
+Refined Selected Work grid alignment and Explore by focus spatial balance on `dev` from `dbe6f02`, preserving all content, typography, palette, authentic imagery, and approved Hero/Navbar/Contact/Footer/Work/CaseStudy/About sections untouched.
+
+*(Media-enabled desktop `1440×900`, `1680×950`, mobile `390×844`, and individual spread/focus captures were inspected locally in gitignored `screenshots/local-private/phase-5.5/` and remain excluded from Git.)*
+
+### 1. Summary of Phase 5.5 changes
+
+- **Common two-column editorial grid & outer-edge CTA alignment (`src/components/sections/SelectedWork.css`):**
+  - Replaced per-project column ratios and inward `.spread__copy` offsets with a shared `repeat(2, minmax(0, 1fr))` editorial grid and `clamp(3rem, 5vw, 5rem)` central gutter (`72px` at `1440px`), aligning `Alfamart`, `MiMu`, and `IKOM Channel` to identical outer rails (`86px` left, `1354px` right) and equal `598px` columns.
+  - Maintained alternating layout (`Alfamart` visual-left, `MiMu` visual-right, `IKOM Channel` visual-left) with `-3px` top cap-height alignment and native image proportions (`1800×1431`, `800×450`, `723×379`).
+  - Aligned `"Explore project"` toward the outer edge on desktop (`right-rail` on image-left spreads, `left-rail` on image-right spreads) and left-aligned on `< 1024px`.
+- **Three-region Explore by focus layout (`src/components/sections/Capabilities.css`):**
+  - Recomposed desktop (`>= 1024px`) into a `40 / 25 / 35` horizontal three-column editorial layout (`40fr / 60fr` outer split containing `25fr / 35fr` inside `.focus-panel`): focus buttons left (`487px`), centered hero illustration in the middle (`283px`), and supporting summary + `"In practice:"` + `"Explore <focus> projects"` right (`396px`), with a stable `256px` panel height across all 4 states.
+  - Recomposes cleanly on tablet (`768px–1023px`, 2-column `5fr / 7fr`) and mobile (`< 768px`, single-column stack).
+
+### 2. Exact modified files
+
+- **Modified:** `src/components/sections/SelectedWork.css`, `src/components/sections/Capabilities.css`, `DESIGN.md`, `HANDOFF.md`.
+- **Frozen (verified untouched):** `Hero.*`, `Header.*`, `artwork/*`, `SelectedWork.jsx`, `Capabilities.jsx`, `DisciplineIllustration.jsx`, `ContactBlock.*`, `Footer.*`, `Work.*`, `CaseStudy.*`, `About.*`, `src/content/*`, `public/images/*`, `package.json`, `vite.config.js`.
+
+### 3. Verification & Hero freeze evidence
+
+- **Lint & build:** `npm.cmd run lint` (`0` warnings, `0` errors across `91` files), `npm.cmd run build` (`128` modules, `vite build` succeeded), `DIST_LEAK: 0`.
+- **Media-enabled local dev (`1440×900`, `1680×950`, `390×844`):**
+  - `Alfamart` (`598×475`), `MiMu` (`598×336`), and `IKOM Channel` (`598×313`) all loaded cleanly (`imgComplete: true`) on shared `86px`–`1354px` rails with `72px` central gutters, `-3px` top delta, and outer-edge CTA alignment.
+  - `Explore by focus` verified `threeHorizontalColumns: true` and `panelHeight: 256` across `Branding`, `Content`, `Marketing`, and `Campaigns`.
+  - `wide1680Overflow: false`, `mobile390Overflow: false`, `0` console/page errors.
+- **Production `vite preview` (`360×800`, `390×844`, `768×1024`, `1280×800`, `1440×900`, `1920×1080`):**
+  - Hero freeze verified (`headerHeight: 72`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `overflowX: false`, `0` console/page errors).
+
 # Phase 5.4 owner review
 
 Enforced mandatory authentic project photography/artwork on the homepage on `dev` from `2fbcf6b`. Removed `Hunterstarr` from Home Selected Work (`featured: false` while preserving all 9 projects in `/work` and `/work/hunterstarr`), removed text-only fallbacks from Home, added a one-time `"Enable local review photos"` authorization button in Selected Work when local candidate media is not yet enabled, and confirmed all three homepage projects (`Alfamart`, `MiMu`, `IKOM Channel`) visibly render their authentic imagery in the browser.

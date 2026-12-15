@@ -137,7 +137,7 @@
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5) clamp(2rem, 3.6vw, 3.5rem);
+  gap: var(--space-5) clamp(3rem, 5vw, 5rem);
   align-items: start;
 }
 
@@ -153,6 +153,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
 }
 
 .spread__identity {
@@ -214,7 +215,7 @@
 
 .spread__desc {
   margin: 0;
-  max-width: 46ch;
+  max-width: 50ch;
   font-size: clamp(0.96875rem, 0.95rem + 0.12vw, 1.03125rem);
   line-height: 1.62;
   color: var(--color-ink);
@@ -273,46 +274,11 @@
   font-size: 0.9375rem;
 }
 
-/* Supporting typographic evidence inside text-led compositions (Hunterstarr) */
-.spread__achievements--featured {
-  margin-top: 0.5rem;
-}
-
-.spread__achievements--featured .spread__achievement {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem 0.9rem;
-}
-
-.spread__achievements--featured .spread__achievement-value {
-  font-size: clamp(2.15rem, 3.2vw, 2.95rem);
-  line-height: 0.94;
-}
-
-.spread__achievements--featured .spread__achievement-label {
-  max-width: 34ch;
-  font-size: 0.9375rem;
-}
-
 .spread__action-wrap {
-  margin-top: clamp(1.5rem, 2.2vw, 2.125rem);
-}
-
-/* Compact text-led spread (Hunterstarr and media-off fallbacks) */
-.spread--text-led {
-  padding-block: clamp(0.5rem, 1.5vw, 1.25rem);
-}
-
-.spread--text-led .spread__text-body {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 38rem;
-}
-
-.spread--text-led .spread__contribution {
-  margin-top: 0;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: clamp(1.5rem, 2.2vw, 2.125rem);
 }
 
 /* Controlled hover & focus feedback: highlight action and media without turning headings rose */
@@ -337,45 +303,31 @@
   }
 }
 
-@media (min-width: 768px) {
-  .spread--text-led {
-    grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
-  }
-}
-
 @media (min-width: 1024px) {
+  .spread {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .spread__title {
     margin-top: -0.06em;
   }
 
-  .spread--visual-left {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5.5fr);
-  }
-
-  .spread--visual-left.spread--ikom-channel {
-    grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr);
-  }
-
-  .spread--visual-left .spread__copy {
-    max-width: 31rem;
-    justify-self: start;
-  }
-
-  .spread--visual-right {
-    grid-template-columns: minmax(0, 4.8fr) minmax(0, 7.2fr);
+  .spread--visual-left .spread__action-wrap {
+    justify-content: flex-end;
   }
 
   .spread--visual-right .spread__copy {
     grid-column: 1;
     grid-row: 1;
-    width: 100%;
-    max-width: 29rem;
-    justify-self: end;
   }
 
   .spread--visual-right .spread__visual {
     grid-column: 2;
     grid-row: 1;
+  }
+
+  .spread--visual-right .spread__action-wrap {
+    justify-content: flex-start;
   }
 }
 
