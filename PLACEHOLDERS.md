@@ -29,8 +29,8 @@ All 9 records from `Nazwa-Website-Content-Pack` are staged in `src/content/proje
 - [ ] [TODO: confirm] **Current availability:** No availability line is published until confirmed.
 - [ ] [TODO: confirm] **HR / Human Capital:** Leave out unless confirmed with supporting work.
 - [ ] [TODO: confirm] **Instagram link suitability** (`https://instagram.com/nanza.azhhr`) for the professional portfolio.
-- [ ] [TODO: confirm] **Custom brand mark and favicon:** Keep existing placeholder favicon until the approved custom mark arrives.
-- [ ] [TODO: confirm] **Production canonical domain** for `public/sitemap.xml` (currently `https://example.com`).
+- [x] **Custom brand mark and favicon:** Approved `N.` mark integrated across `Header`, `Footer`, and `index.html` (`/images/favicon.png`, `/favicon.ico`, `/apple-touch-icon.png`).
+- [ ] [TODO: confirm] **Production canonical domain:** Placeholder `public/sitemap.xml` (`https://example.com`) was removed before release; generate `public/sitemap.xml` and update `public/robots.txt` once the live production domain is confirmed.
 
 ## Approved assets
 

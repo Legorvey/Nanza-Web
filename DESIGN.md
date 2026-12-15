@@ -428,3 +428,8 @@ For copy, buzzword, and content-truth bans, see `AGENTS.md §7` and `AGENTS.md �
 - **Navbar:** Rendered at `36px × 36px` on desktop (`>= 640px`) and `30px × 30px` on mobile (`< 640px`) immediately to the left of the `Nazwa Az Zahra` wordmark with an `11px` gap, sharing the single homepage `<Link>` tab stop (`alt=""`). No extra glass surface, border, shadow, or animation wrapper.
 - **Footer:** Rendered at `42px × 42px` on desktop (`>= 640px`) and `34px × 34px` on mobile (`< 640px`) alongside the `Nazwa Az Zahra` footer wordmark (`0.75rem` gap), without altering the living fur engine.
 - **Browser identity:** `index.html` declares `/images/favicon.png` (`type="image/png"`), `/favicon.ico` (`sizes="any"`), and `/apple-touch-icon.png` (`rel="apple-touch-icon"`).
+
+## 12. Production Header & Asset Delivery (Phase 8)
+
+- **Zero external runtime CSS/JS CDNs:** Removed the `cdn.tailwindcss.com` Play CDN script and inline `tailwind.config` from `index.html`; `Header.jsx` and `Header.css` now render the exact approved floating glass capsule navbar, dark CTA pill, and mobile drawer using bundled vanilla CSS with identical typography, spacing, colors, and transitions.
+- **Security & static caching headers:** `vercel.json` and `public/_headers` enforce strict `Content-Security-Policy` (`script-src 'self'`, `object-src 'none'`, `frame-ancestors 'none'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS, and immutable caching for hashed `/assets/*`.

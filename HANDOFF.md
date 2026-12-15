@@ -1,3 +1,33 @@
+# Phase 8 owner review — MVP release candidate, security audit & production readiness
+
+Completed production-readiness hardening, security review, public documentation, and release verification on `dev`, preserving all owner in-progress working tree edits untouched.
+
+### 1. Summary of Phase 8 changes
+
+- **Missing Living Fur runtime files tracked (`src/components/layout/living-fur/{furAudio.js,furPalette.js,useLivingFurEngine.js}`, `public/images/footer/fur-blush.webp`):**
+  - Committed the required Living Fur Footer runtime module and artwork already imported by `Footer.jsx` so clean checkouts build cleanly.
+- **Tailwind Play CDN removed with 1:1 vanilla CSS parity (`index.html`, `src/components/layout/Header.jsx`, `src/components/layout/Header.css`, `src/styles/base.css`):**
+  - Eliminated the runtime `cdn.tailwindcss.com` script and inline Tailwind config, migrating `Header.jsx` classes into `Header.css` (`0` computed style/bounding-box diffs vs pre-removal baseline).
+  - Added `overflow-x: clip` on `body` and Open Graph / Twitter metadata (`og:site_name`, `twitter:title`, `twitter:description`).
+- **Frontend URL & dev-middleware hardening (`src/lib/safeUrl.js`, `src/components/blocks/VideoBlock.jsx`, `src/components/blocks/DeckBlock.jsx`, `src/pages/CaseStudy.jsx`, `src/components/layout/Footer.jsx`, `src/components/ui/Button.jsx`, `src/components/ui/TextLink.jsx`, `vite.config.js`):**
+  - Added `getSafeHref` / `isSafeHref` scheme validation (`https:`, `http:`, `mailto:`, single-slash relative paths) for dynamic links and document decks; tightened `VideoBlock` to exact `https:` host allowlists, validated video IDs, canonical `youtube-nocookie.com` / `player.vimeo.com` embeds, and `referrerPolicy="strict-origin-when-cross-origin"`; upgraded external links to `rel="noopener noreferrer"`.
+  - Hardened Vite dev-only middleware (`protectStagingAndDrafts`): `400` on malformed URI encoding, `405` on non-GET/HEAD requests, symlink-safe `lstatSync().isFile()` and `reviewRoot` boundary check, `X-Content-Type-Options: nosniff`, and expanded `server.fs.deny`.
+- **Deployment security headers, crawler rules & dependency audit (`vercel.json`, `public/_headers`, `public/robots.txt`, removed `public/sitemap.xml`, `package-lock.json`, `.gitignore`):**
+  - Configured strict CSP (`script-src 'self'`), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, HSTS, and immutable `/assets/*` caching for both Vercel and Cloudflare Pages.
+  - Blocked `/preview`, `/production`, and `/prototype/` in `public/robots.txt`, removed placeholder `https://example.com` `public/sitemap.xml`, updated `.gitignore` to exclude private content-pack/brand-asset staging and secret patterns, and updated `vite` (`8.4.3`) / `source-map-js` (`1.2.2`) so `npm audit` and `npm audit --omit=dev` both report `0` vulnerabilities.
+- **Public documentation (`README.md`, `DESIGN.md`, `PLACEHOLDERS.md`, `HANDOFF.md`):**
+  - Rewrote `README.md` with the approved `N.` brand mark, verified stack badges, architecture, local setup, and Vercel + Cloudflare Pages deployment instructions.
+
+### 2. Verification summary & remaining owner blockers
+
+- **Lint, build & audit:** `npm run lint` (`0` warnings, `0` errors across `95` files), `npm run build` (`130` modules), `npm audit` (`0` vulnerabilities), `dist/` leak scan (`0` matches), `AGENTS.md §11` slop scan (`0` matches).
+- **Browser, CSP, responsive & Living Fur performance QA:**
+  - `0` CSP violations, `0` third-party network requests, `0` console/page/request errors across Chromium (`360×800` to `1920×1080`) and Edge (`1280×800`); `headerParity` `0` diffs; Living Fur Footer averaged `16.67ms` frame pacing on scroll/idle (`18.81ms` interactive) and paused cleanly offscreen (`offscreenPaused: true`); reduced-motion fallback verified.
+- **Release blockers requiring owner decision before public launch:**
+  1. Promote approved project drafts (`src/content/projects/_drafts/*.js`, currently `published: false`) and owner-approved imagery (`Nazwa-Website-Content-Pack/assets/review/`, currently `owner_review_required`) — production currently shows only 1 project (`MiMu`) on Home and 0 case study pages.
+  2. Restore `<ContactBlock />` on `Home.jsx` / `About.jsx` or update navbar `/#contact` and `/about#contact` targets (owner uncommitted edit currently comments out `<ContactBlock />`).
+  3. Confirm public `Resume.pdf` metadata/content, MiMu official title (`CBO` vs `CEO`), canonical production domain, and `1200×630` `og:image`.
+
 # Phase 7B owner review
 
 Integrated the approved **N.** personal brand identity and favicon assets across `Header`, `Footer`, and `index.html` on `dev`.
