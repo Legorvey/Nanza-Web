@@ -1,6 +1,6 @@
 .focus-section {
   background-color: var(--color-bg);
-  padding-block: clamp(3.25rem, 5.5vw, 5rem);
+  padding-block: clamp(3rem, 5vw, 4.5rem);
 }
 
 .focus-section__shell {
@@ -74,42 +74,30 @@
     transform 280ms var(--ease-standard);
 }
 
-.focus-list__btn::before {
-  content: '';
-  width: 0;
-  height: 1.5px;
-  margin-right: 0;
-  background-color: var(--color-accent-interactive);
-  opacity: 0;
-  transition:
-    width 260ms var(--ease-standard),
-    margin-right 260ms var(--ease-standard),
-    opacity var(--duration-fast) var(--ease-standard);
-}
-
 .focus-list__btn:hover,
 .focus-list__btn:focus-visible {
   color: var(--color-ink);
 }
 
 .focus-list__btn.is-active {
-  color: var(--color-ink);
+  color: var(--color-accent-interactive);
   font-style: italic;
 }
 
-.focus-list__btn.is-active::before {
-  width: 1.35rem;
-  margin-right: 0.75rem;
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .focus-list__btn.is-active {
+    transform: translateX(12px);
+  }
 }
 
 .focus-panel {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--space-5);
-  padding: clamp(1.5rem, 3.2vw, 2.5rem);
-  background-color: var(--color-surface);
+  gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
 }
 
 .focus-panel__stage {
@@ -117,7 +105,7 @@
   align-items: center;
   justify-content: flex-start;
   width: 100%;
-  height: clamp(8.5rem, 13vw, 11.5rem);
+  height: clamp(11.5rem, 16.5vw, 14.5rem);
 }
 
 .focus-panel__illustration-wrap {
@@ -136,7 +124,7 @@
   display: block;
   width: auto;
   height: 100%;
-  max-width: 13.5rem;
+  max-width: 18.5rem;
   overflow: visible;
   stroke: var(--ink);
   stroke-width: 2.15;
@@ -200,19 +188,18 @@
 
 @media (min-width: 900px) {
   .focus-section__grid {
-    grid-template-columns: 5fr 7fr;
+    grid-template-columns: minmax(0, 4.8fr) minmax(0, 7.2fr);
     align-items: start;
   }
 
   .focus-panel {
     min-height: 24.5rem;
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .focus-list__btn,
-  .focus-list__btn::before,
   .focus-panel__project-link {
     transition: none;
   }

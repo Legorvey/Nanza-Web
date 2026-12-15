@@ -17,10 +17,9 @@ const BASE_ART_DIRECTION = {
   'ikom-channel': {
     tone: 'blush',
     layout: 'reversed',
-    homeLayout: 'visual-left',
+    homeLayout: 'text-led',
     kicker: 'Broadcast & digital news',
     aspect: '723 / 379',
-    folioAspect: '16 / 10',
     preserveNaturalAspect: true,
     homeTitle: 'IKOM Channel',
     homeDescription:
@@ -29,8 +28,6 @@ const BASE_ART_DIRECTION = {
       'News production and multimedia content for IKOM Channel to increase audience engagement through digital reporting and video.',
       'Produced content reaching 100,000+ views and 1.5 million impressions.',
     ],
-    homeFocalMetric: '1.5M+',
-    homeFocalQualifier: 'Edited content impressions',
   },
   'opsy-store': {
     tone: 'peach',
@@ -41,10 +38,9 @@ const BASE_ART_DIRECTION = {
   'mealth-wellness': {
     tone: 'peach',
     layout: 'lead',
-    homeLayout: 'visual-right',
+    homeLayout: 'text-led',
     kicker: 'Wellness community marketing',
     aspect: '4 / 3',
-    folioAspect: '4 / 3',
     homeTitle: 'Mealth Wellness',
     homeDescription:
       'Instagram content strategy and promotional concepts for a wellness community.',

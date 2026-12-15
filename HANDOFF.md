@@ -1,3 +1,46 @@
+# Phase 5.3 owner review
+
+Refined homepage art direction, spatial balance, and authentic visual presentation on `dev` from `bf7266e`. Removed all oversized metric rectangles, tightened visual-right copy placement (`MiMu`) toward its artwork, converted `Hunterstarr` to a compact text-led editorial spread, replaced repeated outlined `Explore project` buttons with unboxed editorial text actions, and removed the pink box behind Creative Disciplines so the reused hero illustrations sit directly on the Warm Ivory canvas. Frozen Hero (`1f47562`), Header, Contact, Footer, Work archive, Case Study template, About page, and production `src/content/projects/` records remain untouched.
+
+[Home desktop 1440 (no candidate media)](screenshots/phase-5.3/home-desktop-1440-full.png) · [Home mobile 390 (no candidate media)](screenshots/phase-5.3/home-mobile-390-full.png) · [MiMu spread](screenshots/phase-5.3/spread-mimu.png) · [Hunterstarr spread](screenshots/phase-5.3/spread-hunterstarr.png) · [Branding focus](screenshots/phase-5.3/disciplines-branding.png) · [Content focus](screenshots/phase-5.3/disciplines-content.png) · [Marketing focus](screenshots/phase-5.3/disciplines-marketing.png) · [Campaigns focus](screenshots/phase-5.3/disciplines-campaigns.png) · [Continuous scroll recording](screenshots/phase-5.3/home-scroll.webm)
+
+*(Note: full media-enabled captures with Alfamart and IKOM Channel candidate photographs were inspected locally in gitignored `screenshots/local-private/phase-5.3/` and remain excluded from Git.)*
+
+### 1. Summary of Phase 5.3 changes
+
+- **Eliminated metric rectangles (`SelectedWork.jsx`, `SelectedWork.css`, `src/content/_drafts/artDirection.js`, `src/lib/projectArtDirection.js`):**
+  - Removed `hideWhenFolio` and stopped rendering `<ProjectVisual minimal>` colored metric boxes when a project lacks an image or candidate media is off.
+  - Image-less projects (`Hunterstarr`, plus `Alfamart` / `IKOM Channel` when candidate media is off, and production image-less entries) now render as compact, two-column `.spread--text-led` compositions directly on Warm Ivory.
+- **Spatial composition, visual gutter & per-project art direction (`SelectedWork.css`, `SelectedWork.jsx`, `useSelectedWorkMotion.js`):**
+  - Applied deliberate 3-group spacing inside `.spread__copy` (`10px` heading-to-role, `6px` role-to-date, `24–30px` identity-to-description, `18px` between paragraphs, `24–30px` description-to-achievements, `24–36px` to action).
+  - **Alfamart (`6 / 5.5` visual-left):** Authentic Instagram recruitment feed (`1800×1431`, rendered `634×504`, `topDeltaPx: -3`, `bottomDeltaPx: 6`, `gutterPx: 52`).
+  - **MiMu (`4.8 / 7.2` visual-right):** Positioned left-aligned copy inward via `justify-self: end` directly beside the `52px` visual gutter (`800×450`, rendered `729×410`, `topDeltaPx: -3`, `bottomDeltaPx: 26`, `gutterPx: 52`), with `"1st Faculty Funding Award"` styled as an inline editorial distinction.
+  - **Hunterstarr (`4.2 / 7.8` compact text-led):** `392px` tall (shorter than image-led spreads) with `5.2M+` (`Views on the highest-performing content item`) integrated inside `.spread__contribution`.
+  - **IKOM Channel (`6.6 / 5.4` visual-left):** Authentic reporting photograph (`723×379`, rendered `668×350`, `topDeltaPx: -3`, `gutterPx: 52`) keeping lower-third and ticker captions unclipped, paired with `100K+` views and `1.5M+` impressions.
+- **Editorial text actions & controlled hover feedback (`SelectedWork.css`):**
+  - Replaced outlined `.home-action` buttons with unboxed Functional Rose text actions revealing a `1.5px` bottom rule and shifting to Dark Ink on hover/focus; removed rose hover color on project `<h3>` titles so attention flows to the intended action and subtle `1.022` image zoom.
+- **Canvas-native Creative Disciplines (`Capabilities.css`):**
+  - Removed the `.focus-panel` pink background and padding, scaled hero artwork objects directly on Warm Ivory (`svgHeight: 232px`, `panelHeight: 414px` across all 4 states), removed the horizontal dash `::before` marker, and marked `.is-active` with Functional Rose, italic type, and a `12px` fine-pointer shift.
+
+### 2. Exact modified & added files
+
+- **Added:** `screenshots/phase-5.3/{home-desktop-1440-full,home-mobile-390-full,spread-mimu,spread-hunterstarr,disciplines-branding,disciplines-content,disciplines-marketing,disciplines-campaigns}.png`, `screenshots/phase-5.3/home-scroll.webm`.
+- **Modified:** `src/content/_drafts/artDirection.js`, `src/lib/projectArtDirection.js`, `src/components/sections/SelectedWork.jsx`, `src/components/sections/SelectedWork.css`, `src/components/sections/useSelectedWorkMotion.js`, `src/components/sections/Capabilities.css`, `DESIGN.md`, `HANDOFF.md`.
+- **Frozen (verified untouched):** `Hero.*`, `Header.*`, `artwork/*`, `ContactBlock.*`, `Footer.*`, `Work.*`, `CaseStudy.*`, `About.*`, `src/content/projects/[!_]*.js`, `public/images/*`, `package.json`.
+
+### 3. Verification, isolation & Anti-Slop Delivery Gate evidence
+
+- **Lint & build:** `npm.cmd run lint` (`0` warnings, `0` errors across `91` files), `npm.cmd run build` (`128` modules, `vite build` succeeded).
+- **Slop & production leak scans:** `AGENTS.md §11` scan returned `EM_DASH: 0`, `BANNED: 0`, `LEGACY: 0`, `DEAD_LINKS_TODO: 0`, `SHADOW_COUNT: 2` (`box-shadow: none` in `Header.css`), and `DIST_LEAK: 0`.
+- **Media-enabled local dev QA (`1440×900`, `1680×950`, `390×844`):**
+  - Persistent candidate media toggle survived `/ -> /work -> /` navigation and full page reloads.
+  - `Alfamart` (`1800×1431`), `MiMu` (`800×450`), and `IKOM Channel` (`723×379`) loaded cleanly at native aspect ratios with `0` console/page errors and `overflowX: false` across desktop (`1440`, `1680`) and mobile (`390`).
+  - Default no-media dev & production builds confirmed `metricRectCount: 0` and `focusPanelBg: rgba(0, 0, 0, 0)`.
+- **Production Hero freeze (`vite preview`, 6 viewports):** `headerHeight: 72`, `heroBottom === viewportHeight`, `selectedWorkTop === viewportHeight`, `overflowX: false`, `prodSpreads: 3`, `prodSpreadLinks: 0`, `metricRectCount: 0`, `devFooterControls: 0` across `360×800`, `390×844`, `768×1024`, `1280×800`, `1440×900`, and `1920×1080`.
+- **Routes, keyboard & reduced motion:** `/work/alfamart`, `/work/mimu`, `/work/hunterstarr`, `/work/ikom-channel` each rendered `1` `<h1>`; `Tab` traversal hit 1 stop per spread; `prefers-reduced-motion: reduce` set transitions to `1e-05s` with full opacity.
+- **Anti-Slop Delivery Gate (`during`, dial `ENERGY 3 / RHYTHM 3 / MOTION 2`):** PASS across Hard Gate (`R-02`/`R-03`/`R-17`/`R-25`/`R-26`/`R-32`/`R-35`/`R-38`/`R-39`/`R-40`), Purpose-Gate (`R-01`, `R-06`, `R-19`, `R-22`), Liveliness, and Craftsmanship Locks (`C-1`..`C-5`, `R-05`, `R-11`, `R-15`, `R-16`, `R-20`, `R-29`, `R-30`, `R-31`).
+- **Not measured:** Lighthouse scores, Core Web Vitals, physical mobile hardware, Firefox, and Safari.
+
 # Phase 5.2 owner review
 
 Refined homepage editorial composition, project information density, scroll pacing, and Creative Disciplines focus exploration on `dev` from `65329c8`, and fixed the local review workflow so opening localhost immediately shows the 9-project draft set (`Alfamart`, `MiMu`, `Hunterstarr`, `IKOM Channel`) while keeping production isolation intact. Frozen Hero (`1f47562`), Header, Contact, Footer layout, Work archive, Case Study template, About page, and production `src/content/projects/` records remain untouched.
